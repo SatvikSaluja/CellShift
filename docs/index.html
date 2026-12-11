@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CellShift · Response generalization</title>
+<style>
+:root{--ink:#172921;--muted:#53665c;--green:#135b48;--paper:#f9f8f2;--line:#d9ded5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1120px,calc(100% - 36px));margin:auto}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:4px}nav{display:flex;gap:18px;flex-wrap:wrap}.brand{font-weight:750;text-decoration:none}
+.hero{padding:clamp(25px,6vw,68px) 0 30px;max-width:850px}.eyebrow{font-size:.85rem;color:var(--green);font-weight:700}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.07}h1{font-size:clamp(2.7rem,7vw,5.5rem);margin:.16em 0 .26em;letter-spacing:-.055em}h2{font-size:2.3rem;margin:0 0 14px}
+p{margin:0 0 15px}.lede{color:var(--muted);font-size:1.1rem}.notice{padding:12px 16px;background:#e9f0e8;border-left:4px solid var(--green);margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:40px}.stats div{border:1px solid var(--line);padding:16px;background:var(--white)}.stats dd{margin:4px 0;font-size:1.38rem;font-weight:700}.stats dt,figcaption{color:var(--muted);font-size:.88rem}
+section{border-top:1px solid var(--line);padding:29px 0 36px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:var(--white);text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:10px 14px;white-space:nowrap}th{background:#e7ede6}tbody tr:hover{background:#f1f5ef}
+figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}img{display:block;width:100%;height:auto}figcaption{padding:8px 12px}
+.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}input[type=search]{padding:8px;border:1px solid #75857c;background:white;color:var(--ink);font:inherit;max-width:100%}footer{padding:20px 0 35px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">CellShift</a><nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reliability">Reliability</a><a href="#atlas">Failure atlas</a><a href="CellShift-report.pdf">Research report</a></nav></header>
+<main>
+<div class="hero"><p class="eyebrow">Synthetic fixture</p><h1>A virtual cell that knows when it is wrong</h1>
+<p class="lede">Predicting expression changes for held-out cellular context × perturbation pairs and testing whether risk estimates identify the largest errors.</p>
+<p class="notice">Synthetic demonstration. All figures and metrics on this page come from simulated expression.</p></div>
+<dl class="stats"><div><dt>Test pairs</dt><dd>46</dd></div><div><dt>Lowest average RMSE</dt><dd>Low-rank ensemble</dd></div><div><dt>Coverage at fixed threshold</dt><dd>80%</dd></div><div><dt>Risk–error Spearman ρ</dt><dd>0.2448</dd></div></dl>
+<section id="benchmark"><h2>Prediction accuracy</h2><p>Mean metrics over held-out pairs. The ensemble minus same-perturbation mean RMSE difference and paired 95% bootstrap interval are -0.0708 [-0.0902, -0.0519].</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>RMSE</th>
+      <th>MAE</th>
+      <th>Top-50 MAE</th>
+      <th>Top-50 sign accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Low-rank ensemble</td>
+      <td>0.2521</td>
+      <td>0.2007</td>
+      <td>0.2575</td>
+      <td>0.9852</td>
+    </tr>
+    <tr>
+      <td>Ridge</td>
+      <td>0.2751</td>
+      <td>0.2201</td>
+      <td>0.3266</td>
+      <td>0.9891</td>
+    </tr>
+    <tr>
+      <td>Additive</td>
+      <td>0.3208</td>
+      <td>0.2577</td>
+      <td>0.3252</td>
+      <td>0.9726</td>
+    </tr>
+    <tr>
+      <td>Same perturbation mean</td>
+      <td>0.3229</td>
+      <td>0.2591</td>
+      <td>0.3282</td>
+      <td>0.9709</td>
+    </tr>
+    <tr>
+      <td>Control</td>
+      <td>0.5800</td>
+      <td>0.4630</td>
+      <td>0.9217</td>
+      <td>0.0000</td>
+    </tr>
+  </tbody>
+</table></div><figure><img src="contexts.png" alt="Mean model error grouped by target context"></figure></section>
+<section id="reliability"><h2>Reliability and context shift</h2><p>Lower-risk predictions are retained first. The calibration-set threshold yielded a retained mean RMSE of 0.2303 on test.</p><figure><img src="reliability.png" alt="Risk–coverage curves and a scatter plot of context distance versus test error"></figure></section>
+<section id="atlas"><h2>Failure atlas</h2><p>Positive values indicate that the ensemble had higher RMSE than the same-perturbation mean. The risk marker uses the threshold fixed on calibration pairs.</p><figure><img src="atlas.png" alt="Heatmap of paired RMSE differences, with crosses on flagged pairs"></figure>
+<div class="filters"><label>Find a pair <input id="query" type="search" placeholder="Context or perturbation"></label><label><input id="flagged" type="checkbox"> Flagged only</label><output id="count" aria-live="polite"></output></div>
+<div class="scroll"><table id="pairs"><thead><tr><th>Context</th><th>Perturbation</th><th>Ensemble RMSE</th><th>Δ RMSE</th><th>Predicted risk</th><th>Status</th></tr></thead><tbody><tr data-flagged="false"><td>Sim-B</td><td>Sim-042</td><td>0.1745</td><td>+0.0360</td><td>0.2596</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-061</td><td>0.2058</td><td>+0.0359</td><td>0.2589</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-037</td><td>0.2095</td><td>+0.0337</td><td>0.2723</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-B</td><td>Sim-032</td><td>0.1891</td><td>+0.0297</td><td>0.2741</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-088</td><td>0.4995</td><td>+0.0205</td><td>0.2236</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-025</td><td>0.2366</td><td>+0.0139</td><td>0.2491</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-079</td><td>0.2584</td><td>+0.0075</td><td>0.2529</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-B</td><td>Sim-069</td><td>0.2218</td><td>+0.0067</td><td>0.3051</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-000</td><td>0.5236</td><td>+0.0045</td><td>0.2070</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-016</td><td>0.1657</td><td>+0.0020</td><td>0.2437</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-001</td><td>0.4377</td><td>-0.0226</td><td>0.2185</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-054</td><td>0.1462</td><td>-0.0275</td><td>0.2605</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-028</td><td>0.1465</td><td>-0.0324</td><td>0.2131</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-A</td><td>Sim-047</td><td>0.4025</td><td>-0.0340</td><td>0.2852</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-B</td><td>Sim-036</td><td>0.1571</td><td>-0.0390</td><td>0.2025</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-009</td><td>0.2815</td><td>-0.0392</td><td>0.2408</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-057</td><td>0.2518</td><td>-0.0395</td><td>0.2512</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-053</td><td>0.3367</td><td>-0.0428</td><td>0.2390</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-065</td><td>0.1933</td><td>-0.0561</td><td>0.2396</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-005</td><td>0.1883</td><td>-0.0592</td><td>0.2217</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-024</td><td>0.2211</td><td>-0.0603</td><td>0.2277</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-B</td><td>Sim-008</td><td>0.2069</td><td>-0.0610</td><td>0.2844</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-021</td><td>0.3964</td><td>-0.0616</td><td>0.2636</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-085</td><td>0.2517</td><td>-0.0637</td><td>0.2236</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-052</td><td>0.1149</td><td>-0.0641</td><td>0.1809</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-007</td><td>0.1848</td><td>-0.0651</td><td>0.2389</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-039</td><td>0.2887</td><td>-0.0753</td><td>0.2219</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-082</td><td>0.2134</td><td>-0.0768</td><td>0.2718</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-071</td><td>0.1811</td><td>-0.0903</td><td>0.2165</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-070</td><td>0.2309</td><td>-0.1058</td><td>0.2423</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-078</td><td>0.1400</td><td>-0.1069</td><td>0.2064</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-017</td><td>0.1792</td><td>-0.1079</td><td>0.2424</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-067</td><td>0.1812</td><td>-0.1218</td><td>0.2342</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-D</td><td>Sim-014</td><td>0.4806</td><td>-0.1263</td><td>0.2923</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-049</td><td>0.2159</td><td>-0.1264</td><td>0.2290</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-C</td><td>Sim-022</td><td>0.3197</td><td>-0.1287</td><td>0.2820</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-068</td><td>0.1902</td><td>-0.1304</td><td>0.2359</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-020</td><td>0.1597</td><td>-0.1422</td><td>0.2376</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-073</td><td>0.1356</td><td>-0.1462</td><td>0.2516</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-064</td><td>0.2107</td><td>-0.1493</td><td>0.2709</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-C</td><td>Sim-023</td><td>0.1717</td><td>-0.1586</td><td>0.2885</td><td>Flagged</td></tr>
+<tr data-flagged="false"><td>Sim-C</td><td>Sim-033</td><td>0.1965</td><td>-0.1681</td><td>0.2305</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-A</td><td>Sim-041</td><td>0.2369</td><td>-0.1768</td><td>0.2411</td><td>Retained</td></tr>
+<tr data-flagged="false"><td>Sim-D</td><td>Sim-019</td><td>0.1787</td><td>-0.1784</td><td>0.2594</td><td>Retained</td></tr>
+<tr data-flagged="true"><td>Sim-A</td><td>Sim-076</td><td>0.3806</td><td>-0.1799</td><td>0.2854</td><td>Flagged</td></tr>
+<tr data-flagged="true"><td>Sim-A</td><td>Sim-013</td><td>0.7043</td><td>-0.1811</td><td>0.3175</td><td>Flagged</td></tr></tbody></table></div></section>
+</main>
+<footer><a href="summary.json">Run manifest</a><a href="splits.csv">Split manifest</a><a href="benchmark.csv">Benchmark CSV</a><a href="failure_atlas.csv">Failure atlas CSV</a></footer>
+<script>
+const query = document.querySelector('#query');
+const flagged = document.querySelector('#flagged');
+const rows = [...document.querySelectorAll('#pairs tbody tr')];
+function filterPairs() {
+  const search = query.value.trim().toLowerCase();
+  let count = 0;
+  for (const row of rows) {
+    const label = row.cells[0].textContent + ' ' + row.cells[1].textContent;
+    row.hidden = !label.toLowerCase().includes(search) || (flagged.checked && row.dataset.flagged !== 'true');
+    if (!row.hidden) count++;
+  }
+  document.querySelector('#count').textContent = count + ' / ' + rows.length + ' pairs';
+}
+query.addEventListener('input', filterPairs);
+flagged.addEventListener('change', filterPairs);
+filterPairs();
+</script>
+</body></html>

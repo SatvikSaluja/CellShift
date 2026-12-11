@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CellShift · Response generalization</title>
+<style>
+:root{--ink:#172921;--muted:#53665c;--green:#135b48;--paper:#f9f8f2;--line:#d9ded5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1120px,calc(100% - 36px));margin:auto}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:4px}nav{display:flex;gap:18px;flex-wrap:wrap}.brand{font-weight:750;text-decoration:none}
+.hero{padding:clamp(25px,6vw,68px) 0 30px;max-width:850px}.eyebrow{font-size:.85rem;color:var(--green);font-weight:700}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.07}h1{font-size:clamp(2.7rem,7vw,5.5rem);margin:.16em 0 .26em;letter-spacing:-.055em}h2{font-size:2.3rem;margin:0 0 14px}
+p{margin:0 0 15px}.lede{color:var(--muted);font-size:1.1rem}.notice{padding:12px 16px;background:#e9f0e8;border-left:4px solid var(--green);margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:40px}.stats div{border:1px solid var(--line);padding:16px;background:var(--white)}.stats dd{margin:4px 0;font-size:1.38rem;font-weight:700}.stats dt,figcaption{color:var(--muted);font-size:.88rem}
+section{border-top:1px solid var(--line);padding:29px 0 36px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:var(--white);text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:10px 14px;white-space:nowrap}th{background:#e7ede6}tbody tr:hover{background:#f1f5ef}
+figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}img{display:block;width:100%;height:auto}figcaption{padding:8px 12px}
+.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}input[type=search]{padding:8px;border:1px solid #75857c;background:white;color:var(--ink);font:inherit;max-width:100%}footer{padding:20px 0 35px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">CellShift</a><nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reliability">Reliability</a><a href="#atlas">Failure atlas</a><a href="CellShift-report.pdf">Research report</a></nav></header>
+<main>
+<div class="hero"><p class="eyebrow">@@DATASET@@</p><h1>A virtual cell that knows when it is wrong</h1>
+<p class="lede">Predicting expression changes for held-out cellular context × perturbation pairs and testing whether risk estimates identify the largest errors.</p>
+<p class="notice">@@NOTICE@@</p></div>
+<dl class="stats"><div><dt>Test pairs</dt><dd>@@NTEST@@</dd></div><div><dt>Lowest average RMSE</dt><dd>@@BEST@@</dd></div><div><dt>Coverage at fixed threshold</dt><dd>@@COVERAGE@@</dd></div><div><dt>Risk–error Spearman ρ</dt><dd>@@RHO@@</dd></div></dl>
+<section id="benchmark"><h2>Prediction accuracy</h2><p>Mean metrics over held-out pairs. The ensemble minus same-perturbation mean RMSE difference and paired 95% bootstrap interval are @@DELTA@@.</p><div class="scroll">@@TABLE@@</div><figure><img src="contexts.png" alt="Mean model error grouped by target context"></figure></section>
+<section id="reliability"><h2>Reliability and context shift</h2><p>Lower-risk predictions are retained first. The calibration-set threshold yielded a retained mean RMSE of @@RETAINED@@ on test.</p><figure><img src="reliability.png" alt="Risk–coverage curves and a scatter plot of context distance versus test error"></figure></section>
+<section id="atlas"><h2>Failure atlas</h2><p>Positive values indicate that the ensemble had higher RMSE than the same-perturbation mean. The risk marker uses the threshold fixed on calibration pairs.</p><figure><img src="atlas.png" alt="Heatmap of paired RMSE differences, with crosses on flagged pairs"></figure>
+<div class="filters"><label>Find a pair <input id="query" type="search" placeholder="Context or perturbation"></label><label><input id="flagged" type="checkbox"> Flagged only</label><output id="count" aria-live="polite"></output></div>
+<div class="scroll"><table id="pairs"><thead><tr><th>Context</th><th>Perturbation</th><th>Ensemble RMSE</th><th>Δ RMSE</th><th>Predicted risk</th><th>Status</th></tr></thead><tbody>@@ROWS@@</tbody></table></div></section>
+</main>
+<footer><a href="summary.json">Run manifest</a><a href="splits.csv">Split manifest</a><a href="benchmark.csv">Benchmark CSV</a><a href="failure_atlas.csv">Failure atlas CSV</a></footer>
+<script>
+const query = document.querySelector('#query');
+const flagged = document.querySelector('#flagged');
+const rows = [...document.querySelectorAll('#pairs tbody tr')];
+function filterPairs() {
+  const search = query.value.trim().toLowerCase();
+  let count = 0;
+  for (const row of rows) {
+    const label = row.cells[0].textContent + ' ' + row.cells[1].textContent;
+    row.hidden = !label.toLowerCase().includes(search) || (flagged.checked && row.dataset.flagged !== 'true');
+    if (!row.hidden) count++;
+  }
+  document.querySelector('#count').textContent = count + ' / ' + rows.length + ' pairs';
+}
+query.addEventListener('input', filterPairs);
+flagged.addEventListener('change', filterPairs);
+filterPairs();
+</script>
+</body></html>

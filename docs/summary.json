@@ -1,0 +1,70 @@
+{
+  "dataset": "Synthetic fixture",
+  "synthetic": true,
+  "source_sha256": null,
+  "seed": 20261211,
+  "parameters": {
+    "download": null,
+    "inspect": null,
+    "synthetic": true,
+    "input": null,
+    "context": null,
+    "treatment": null,
+    "control": null,
+    "scale": null,
+    "layer": null,
+    "dose_column": null,
+    "dose": null,
+    "single_dose_confirmed": false,
+    "seed": 20261211,
+    "min_cells": 20,
+    "members": 8,
+    "out": "runs/synthetic"
+  },
+  "software": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "jax": "0.11.2",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "genes": 180,
+  "controls_by_context": {
+    "Sim-A": 80,
+    "Sim-B": 80,
+    "Sim-C": 80,
+    "Sim-D": 80
+  },
+  "counts": {
+    "calibration": 22,
+    "test": 46,
+    "train": 270,
+    "tune": 22
+  },
+  "ridge": {
+    "alpha": 0.1,
+    "interaction_scale": 0.25
+  },
+  "rank": 8,
+  "ensemble_members": 8,
+  "best_model": "Low-rank ensemble",
+  "paired_delta": -0.0707603245973587,
+  "paired_interval": [
+    -0.09019279293715954,
+    -0.05187713280320167
+  ],
+  "flag_cutoff": 0.2727838456630707,
+  "large_error_cutoff": 0.3104138672351837,
+  "flagged": 9,
+  "coverage": 0.8043478260869565,
+  "retained_rmse": 0.2302868515253067,
+  "flagged_rmse": 0.3419044017791748,
+  "flag_precision": 0.5555555555555556,
+  "flag_recall": 0.5,
+  "large_error_prevalence": 0.21739130434782608,
+  "average_precision": 0.4949652156628901,
+  "spearman": 0.24477335800185013,
+  "distance_spearman": 0.1364281161196255
+}
