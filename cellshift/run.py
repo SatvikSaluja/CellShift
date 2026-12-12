@@ -1,4 +1,7 @@
 import argparse
+import time
+import jax
+from .analysis import distributions, gene_set_errors, permutation_test, select_panel
 import hashlib
 import importlib.metadata
 import json
@@ -63,6 +66,12 @@ def fit_router(features, loss_difference, seed):
 
 
 def benchmark(args):
+    started = time.perf_counter()
+    backend = jax.default_backend()
+    if args.require_gpu and backend != "gpu":
+        raise RuntimeError("GPU requested but JAX did not initialize a GPU backend")
+    if args.permutations < 0:
+        raise ValueError("Permutation count must be nonnegative")
     if args.members < 2 or args.min_cells < 1:
         raise ValueError("Use at least two ensemble members and one cell per group")
     if args.synthetic:
@@ -78,7 +87,13 @@ def benchmark(args):
         dataset = load_h5ad(args.input, args.context, args.treatment, args.control, args.scale, args.dose_column, args.dose, args.layer, args.batch_column)
         with args.input.open("rb") as source:
             digest = hashlib.file_digest(source, "sha256").hexdigest()
-    y, labels, sizes, contexts, state, genes = aggregate(*dataset, args.min_cells)
+    extras = {}
+    source_only = args.holdout_context if args.panel_size is not None else None
+    if args.panel_size is not None:
+        dataset, extras["panel"] = select_panel(dataset, source_only, args.panel_size)
+    y, labels, sizes, contexts, state, genes = aggregate(
+        *dataset, args.min_cells, args.representation, source_only)
+    extras["states"] = pd.DataFrame(state, index=contexts).rename_axis("context").reset_index()
     partition = (leave_context_out(labels, args.holdout_context, args.seed)
                  if args.holdout_context else make_split(labels, args.seed))
     train, tune, cal, test = (partition == name for name in ("train", "tune", "calibration", "test"))
@@ -185,9 +200,20 @@ def benchmark(args):
         "average_precision": float(average_precision_score(large, atlas.risk)) if large.any() and (~large).any() else None,
         "spearman": correlation(atlas.risk), "distance_spearman": correlation(atlas.distance),
     }
+    if args.distributions:
+        extras["distributions"] = distributions(dataset, labels[test], {k: v[test] for k, v in preds.items()})
+    if args.gene_sets:
+        extras["gene_sets"] = gene_set_errors(args.gene_sets, genes, y[test], preds[LOW_RANK][test])
+        summary["gene_sets_sha256"] = hashlib.sha256(args.gene_sets.read_bytes()).hexdigest()
+    if args.permutations:
+        summary["negative_control"] = permutation_test(y[test], preds[LOW_RANK][test], labels[test],
+                                                       args.permutations, args.seed)
+    summary["compute"] = {"jax_backend": backend, "device": jax.devices()[0].device_kind,
+                          "analysis_seconds": time.perf_counter() - started}
+    summary["analysis_tables"] = list(extras)
     args.out.mkdir(parents=True, exist_ok=True)
     for name, frame in {
-        "splits": meta, "pair_metrics": metrics, "benchmark": metrics_summary.reset_index(),
+        **extras, "splits": meta, "pair_metrics": metrics, "benchmark": metrics_summary.reset_index(),
         "failure_atlas": atlas, "top_gene_errors": top_genes, "program_loadings": gene_programs,
         "risk_coverage": all_curves,
         "context_metrics": metrics.groupby(["context", "model"], as_index=False)[["rmse", "top50_direction"]].mean(),
@@ -221,6 +247,12 @@ def main():
     parser.add_argument("--dose-column")
     parser.add_argument("--dose")
     parser.add_argument("--single-dose-confirmed", action="store_true")
+    parser.add_argument("--representation", choices=["pca", "projection", "autoencoder", "constant"], default="pca")
+    parser.add_argument("--panel-size", type=int, help="Select genes by source control variance")
+    parser.add_argument("--distributions", action="store_true")
+    parser.add_argument("--gene-sets", type=Path, help="CSV with gene_set and gene columns")
+    parser.add_argument("--permutations", type=int, default=0)
+    parser.add_argument("--require-gpu", action="store_true")
     parser.add_argument("--seed", type=int, default=20261211)
     parser.add_argument("--min-cells", type=int, default=20)
     parser.add_argument("--members", type=int, default=8)

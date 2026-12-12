@@ -16,10 +16,23 @@ p{margin:0 0 15px}.lede{color:var(--muted);font-size:1.1rem}.notice{padding:12px
 section{border-top:1px solid var(--line);padding:29px 0 36px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:var(--white);text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:10px 14px;white-space:nowrap}th{background:#e7ede6}tbody tr:hover{background:#f1f5ef}
 figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}img{display:block;width:100%;height:auto}figcaption{padding:8px 12px}
 .filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}input[type=search]{padding:8px;border:1px solid #75857c;background:white;color:var(--ink);font:inherit;max-width:100%}footer{padding:20px 0 35px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+
+header{position:sticky;top:0;background:var(--paper);z-index:1}
+section{scroll-margin-top:108px}
+.brand{font-size:1.4rem;letter-spacing:-.045em}
+.stats div,figure{border-radius:10px}
+select,button{font:inherit;background:white;border:1px solid #849c90;border-radius:5px;padding:8px;max-width:100%}
+#pairs tbody tr{cursor:pointer}
+#pairs tbody tr[data-flagged=true] td:nth-child(6){color:#9b361b;font-weight:700}
+#pairs tbody tr[hidden]{display:none}
+#atlas .scroll{max-height:520px}
+thead{position:sticky;top:0}
+#genes td:last-child{font-weight:bold}
+@media(max-width:700px){header{position:static}section{scroll-margin-top:10px}nav{font-size:14px;gap:12px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#">CellShift</a><nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reliability">Reliability</a><a href="#atlas">Failure atlas</a><a href="CellShift-report.pdf">Research report</a></nav></header>
+<header><a class="brand" href="#">CellShift</a><nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reliability">Reliability</a><a href="#residuals">Gene errors</a><a href="#atlas">Failure atlas</a><a href="CellShift-report.pdf">Research report</a></nav></header>
 <main>
 <div class="hero"><p class="eyebrow">@@DATASET@@</p><h1>A virtual cell that knows when it is wrong</h1>
 <p class="lede">Predicting expression changes for held-out cellular context × perturbation pairs and testing whether risk estimates identify the largest errors.</p>
@@ -30,21 +43,60 @@ figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}
 <section id="routing"><h2>Choosing a predictor</h2>
 <p>The router estimates ensemble RMSE minus shrunken-transfer RMSE using calibration pairs only. It chose the ensemble for @@ROUTE_PAIRS@@ of @@NTEST@@ test pairs. Routed minus always-shrunken RMSE and paired 95% interval were @@ROUTE_DELTA@@. A hindsight oracle could reach @@ORACLE_DELTA@@ relative to always using shrunken transfer.</p></section>
 <section id="atlas"><h2>Failure atlas</h2><p>Positive values indicate that the ensemble had higher RMSE than the same-perturbation mean. The risk marker uses the threshold fixed on calibration pairs.</p><figure><img src="atlas.png" alt="Heatmap of paired RMSE differences, with crosses on flagged pairs"></figure>
-<div class="filters"><label>Find a pair <input id="query" type="search" placeholder="Context or perturbation"></label><label><input id="flagged" type="checkbox"> Flagged only</label><output id="count" aria-live="polite"></output></div>
+<div class="filters"><label>Find a pair <input id="query" type="search" placeholder="Context or perturbation"></label><label><input id="flagged" type="checkbox"> Flagged only</label><label>Predictor <select id="predictor"><option value="">All</option><option>Ensemble</option><option>Shrunken transfer</option></select></label>
+<output id="count" aria-live="polite"></output></div>
 <div class="scroll"><table id="pairs"><thead><tr><th>Context</th><th>Perturbation</th><th>Ensemble RMSE</th><th>Δ RMSE</th><th>Predicted risk</th><th>Status</th><th>Estimated ensemble Δ vs. shrunken transfer</th><th>Selected predictor</th></tr></thead><tbody>@@ROWS@@</tbody></table></div></section>
+@@ANALYSIS@@
+<section id="residuals"><h2>Gene-level errors</h2>
+<p>Explore the ten largest observed shifts for a test pair. Residuals equal the ensemble prediction minus the observed shift.</p>
+<label>Test pair <select id="pair"></select></label>
+<div class="scroll"><table id="genes"><thead><tr><th>Gene</th><th>Observed</th><th>Ensemble</th><th>Transfer mean</th><th>Residual</th></tr></thead><tbody></tbody></table></div></section>
 <p class="lede">@@FEATURE_NOTE@@</p>
 </main>
-<footer><a href="summary.json">Run manifest</a><a href="splits.csv">Split manifest</a><a href="benchmark.csv">Benchmark CSV</a><a href="failure_atlas.csv">Failure atlas CSV</a><a href="top_gene_errors.csv">Gene-level errors</a><a href="program_loadings.csv">Program loadings</a></footer>
+<footer>@@EXTRA@@<a href="summary.json">Run manifest</a><a href="splits.csv">Split manifest</a><a href="benchmark.csv">Benchmark CSV</a><a href="failure_atlas.csv">Failure atlas CSV</a><a href="top_gene_errors.csv">Gene-level errors</a><a href="program_loadings.csv">Program loadings</a></footer>
 <script>
 const query = document.querySelector('#query');
 const flagged = document.querySelector('#flagged');
 const rows = [...document.querySelectorAll('#pairs tbody tr')];
+const geneData = @@GENES@@;
+const pair = document.querySelector('#pair');
+const predictor = document.querySelector('#predictor');
+function showGenes() {
+  const [context, drug] = JSON.parse(pair.value);
+  const body = document.querySelector('#genes tbody');
+  body.replaceChildren();
+  for (const gene of geneData.filter(g => g.context === context && g.perturbation === drug)) {
+    const row = body.insertRow();
+    row.insertCell().textContent = gene.gene;
+    for (const value of [gene.observed_effect, gene.predicted_effect, gene.transfer_effect,
+                         gene.predicted_effect - gene.observed_effect]) {
+      row.insertCell().textContent = value.toFixed(4);
+    }
+  }
+}
+for (const row of rows) {
+  const key = [row.cells[0].textContent, row.cells[1].textContent];
+  const option = new Option(key.join(' / '), JSON.stringify(key));
+  pair.add(option);
+  row.tabIndex = 0;
+  function inspectPair() {
+    pair.value = option.value;
+    showGenes();
+    document.querySelector('#residuals').scrollIntoView();
+    pair.focus({preventScroll:true});
+  }
+  row.addEventListener('click', inspectPair);
+  row.addEventListener('keydown', event => { if (event.key === 'Enter') inspectPair(); });
+}
+pair.addEventListener('change', showGenes);
+showGenes();
+predictor.addEventListener('change', filterPairs);
 function filterPairs() {
   const search = query.value.trim().toLowerCase();
   let count = 0;
   for (const row of rows) {
     const label = row.cells[0].textContent + ' ' + row.cells[1].textContent;
-    row.hidden = !label.toLowerCase().includes(search) || (flagged.checked && row.dataset.flagged !== 'true');
+    row.hidden = (predictor.value && row.cells[7].textContent !== predictor.value) || !label.toLowerCase().includes(search) || (flagged.checked && row.dataset.flagged !== 'true');
     if (!row.hidden) count++;
   }
   document.querySelector('#count').textContent = count + ' / ' + rows.length + ' pairs';

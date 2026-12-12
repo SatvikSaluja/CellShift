@@ -7,7 +7,7 @@ import urllib.request
 import h5py
 import numpy as np
 from scipy.sparse import csr_matrix, issparse
-from sklearn.decomposition import PCA
+from .analysis import encode
 
 URL = "https://zenodo.org/records/14607156/files/sciplex3.h5ad.gz"
 MD5 = "963e324e2a1605b4e7c0cf7e36c925ca"
@@ -90,11 +90,11 @@ def load_h5ad(path, context_col, treatment_col, controls, scale, dose_col=None, 
     return matrix, context[keep], treatment[keep], control[keep], genes, batch[keep] if batch_col else None
 
 
-def aggregate(matrix, context, treatment, control, genes, batch, min_cells):
+def aggregate(matrix, context, treatment, control, genes, batch, min_cells, representation='pca', held_out=None):
     contexts = np.unique(context)
     if len(contexts) < 2:
         raise ValueError("At least two contexts are required")
-    control_idx = np.flatnonzero(control)
+    control_idx = np.flatnonzero(control if held_out is None else control & (context != held_out))
     if any(np.sum(control & (context == c)) < min_cells for c in contexts):
         raise ValueError("Each context must have sufficient matched control cells")
     # Fit the baseline representation using vehicle cells only.
@@ -102,11 +102,8 @@ def aggregate(matrix, context, treatment, control, genes, batch, min_cells):
     fit_idx = np.random.default_rng(19).choice(len(control_idx), min(3000, len(control_idx)), replace=False)
     fit_matrix = control_matrix[fit_idx]
     fit_matrix = fit_matrix.toarray() if issparse(fit_matrix) else fit_matrix
-    encoder = PCA(n_components=min(16, *fit_matrix.shape), svd_solver="randomized", random_state=19)
-    encoder.fit(fit_matrix)
     baselines = np.stack([np.asarray(matrix[control & (context == c)].mean(axis=0)).ravel() for c in contexts])
-    states = encoder.transform(baselines)
-    states /= max(float(np.sqrt(np.mean(states**2))), 1e-8)
+    states = encode(fit_matrix, baselines, representation)
     effects, labels, sizes = [], [], []
     for name in contexts:
         in_context = context == name

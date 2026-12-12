@@ -63,3 +63,31 @@ For another H5AD, use `python -m cellshift.run --inspect FILE` and `python -m ce
 - **Limitations.** The release provides 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on that panel, this split, and these three cell lines. The benchmark estimates mean response transfer with available vehicle profiles. The cell-line holdouts use target vehicle profiles. New compounds and external replication remain open.
 
 CellShift is an independent experiment motivated by [MVCBench](https://www.nature.com/articles/s41467-026-80303-3) and [Wei et al.'s context generalization benchmark](https://www.nature.com/articles/s41592-025-02980-0). The underlying sci-Plex experiment is from [Srivatsan et al.](https://doi.org/10.1126/science.aax6234).
+
+## Expanded experiments
+
+The published nine runs use the original PCA protocol. The expanded study below is available for future runs. Its additional analyses have been checked on small fixtures only.
+
+Use the existing H5AD at `data/sciplex3-scfate.h5ad` and run from the repository root.
+
+```sh
+python -m cellshift.study scripts/study.json --out runs/expanded --list
+python -m cellshift.study scripts/study.json --out runs/expanded
+```
+
+Open `runs/expanded/index.html` for a comparison and per-run dashboards. Use a fresh output directory for a new study. Add entries with distinct `id` values and their own H5AD command-line `args` in the JSON to repeat the benchmark independently on multiple datasets. Each entry needs a single time window and at least 20 transferable intervention identities. Each dataset trains its own models. Compare RMSE within a common panel and expression scale.
+
+- `--panel-size 1000` ranks genes by control variance. Under `--holdout-context` this option excludes the target line from panel selection and encoder fitting. Its controls are still available at inference. The supplied feature universe can reflect upstream selection. See `panel.csv` for selected genes and variance.
+- `--representation` accepts PCA (`pca`), a seeded Gaussian projection (`projection`), a shallow tanh reconstruction network (`autoencoder`), or zero states (`constant`) to ablate context information. Each run writes `states.csv`. The autoencoder maps control means into its hidden layer.
+- `--distributions` evaluates a translated control distribution for each model, using 19 marginal quantiles per gene from the 5th to the 95th percentile. The dashboard averages pair–batch errors equally. Translation preserves spread. The interquartile error quantifies unmodeled heterogeneity. Observations are unpaired. These diagnostics do not identify individual causal responses or drug resistance.
+- `--gene-sets FILE` accepts a CSV with columns `gene_set,gene` and one membership per row. The report lists matched panel coverage, ensemble error and signed bias for each overlapping set. These are descriptive diagnostics.
+- `--permutations 999` shuffles ensemble predictions within each test context, retaining the observations. The one-sided diagnostic uses a plus-one correction. Its interpretation assumes exchangeability within context.
+- `--require-gpu` requires an active JAX GPU backend. Install a compatible accelerator-enabled JAX environment on the cluster first. The JAX optimizer uses the selected device. Data processing and scikit-learn use CPU. The manifest records device and analysis time including input processing, excluding rendering.
+
+For Slurm, activate the environment in the submission shell. The supplied script uses one task per experiment. Adjust the array range using `--list` when changing the configuration. Request GPU resources through your cluster's scheduler and include `--require-gpu` in the dataset arguments when appropriate.
+
+```sh
+sbatch scripts/study.slurm scripts/study.json runs/cluster
+# After all tasks succeed
+python -m cellshift.study scripts/study.json --out runs/cluster --collect
+```

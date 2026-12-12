@@ -142,7 +142,8 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
             "For raw counts, each cell is library-normalized to 10,000 counts and log1p transformed. "
             "The outcome is the mean treated expression vector minus the mean matched vehicle vector in the target context. "
             "Processed inputs retain their supplied expression scale. " + matching,
-            "PCA fits exclusively on matched control cells. The mean control vector from each context is mapped into that "
+            f"Baseline representation: {summary['parameters'].get('representation', 'pca')}. "
+            "The mean vehicle vector from each context is mapped into that "
             "basis. Target-context control observations are available at prediction time.",
             "The control predictor outputs zero change. The transfer mean averages available training responses to the same "
             "intervention. Additive regression uses context and intervention indicators. Ridge regression additionally "
@@ -245,11 +246,37 @@ def make_site(root, summary, table, atlas):
                  "splits.csv", "summary.json", "top_gene_errors.csv", "program_loadings.csv",
                  "risk_coverage.csv", "context_metrics.csv", "CellShift-report.pdf"):
         shutil.copy2(root / name, site / name)
+    analysis = []
+    for key in summary.get("analysis_tables", []):
+        shutil.copy2(root / f"{key}.csv", site / f"{key}.csv")
+        analysis.append(f'<a href="{key}.csv">{key.replace("_", " ").title()} CSV</a>')
+    sections = []
+    if "distributions" in summary.get("analysis_tables", []):
+        quantiles = pd.read_csv(root / "distributions.csv")
+        columns = ["quantile_mae", "lower_tail_mae", "upper_tail_mae", "iqr_mae"]
+        grouped = quantiles.groupby("model")[columns].mean().reset_index()
+        sections.append("<h2>Response distributions</h2><p>Mean errors across pair–batch groups. Each model "
+                        "translates matched vehicle quantiles by its predicted mean shift. Translation preserves "
+                        "the interquartile range, so spread error is shared across models.</p>" +
+                        grouped.to_html(index=False, border=0, float_format=lambda x: f"{x:.4f}"))
+    if "gene_sets" in summary.get("analysis_tables", []):
+        sets = pd.read_csv(root / "gene_sets.csv")
+        sections.append("<h2>Gene-set errors</h2>" + sets.to_html(index=False, border=0, float_format=lambda x: f"{x:.4f}"))
+    if "negative_control" in summary:
+        null = summary["negative_control"]
+        sections.append(f"<h2>Within-context shuffle</h2><p>Ensemble RMSE {null['observed_rmse']:.4f}, "
+                        f"shuffled mean {null['shuffled_mean_rmse']:.4f}, lower-tail permutation "
+                        f"p = {null['p_lower']:.4g} over {null['permutations']} permutations.</p>")
     template = Path(__file__).with_name("site.html").read_text()
     stats = table.sort_values("rmse").rename(columns={
         "model": "Model", "rmse": "RMSE", "mae": "MAE",
         "top50_mae": "Top-50 MAE", "top50_direction": "Top-50 sign accuracy",
     })
+    template = template.replace("@@ANALYSIS@@", "".join(f'<section class="scroll">{part}</section>' for part in sections))
+    genes = pd.read_csv(root / "top_gene_errors.csv", keep_default_na=False,
+                        dtype={"gene": str, "context": str, "perturbation": str})
+    template = template.replace("@@GENES@@", genes.to_json(orient="records").replace("<", r"\u003c"))
+    template = template.replace("@@EXTRA@@", " ".join(analysis))
     rows = []
     for row in atlas.sort_values("rmse_delta", ascending=False).itertuples():
         rows.append(
@@ -289,9 +316,9 @@ def make_site(root, summary, table, atlas):
 def render(root):
     summary = json.loads((root / "summary.json").read_text())
     table = pd.read_csv(root / "benchmark.csv")
-    atlas = pd.read_csv(root / "failure_atlas.csv")
+    atlas = pd.read_csv(root / "failure_atlas.csv", dtype={"context": str, "perturbation": str}, keep_default_na=False)
     curves = pd.read_csv(root / "risk_coverage.csv")
     context = pd.read_csv(root / "context_metrics.csv")
     charts(root, atlas, curves, context, summary["synthetic"])
-    make_report(root, summary, table, atlas, pd.read_csv(root / "top_gene_errors.csv"))
+    make_report(root, summary, table, atlas, pd.read_csv(root / "top_gene_errors.csv", dtype={"context": str, "perturbation": str}, keep_default_na=False))
     make_site(root, summary, table, atlas)
