@@ -2,7 +2,7 @@
 
 A virtual cell that knows when it is wrong. CellShift predicts the mean transcriptional response for a held-out cell line × perturbation pair and tests whether a pre-outcome risk score identifies large errors.
 
-[Results and interactive failure atlas](https://satviksaluja.github.io/CellShift/) · [Five-page research report](docs/CellShift-report.pdf) · [Fixed split](docs/splits.csv) · [Run manifest](docs/summary.json)
+[Results and interactive failure atlas](https://satviksaluja.github.io/CellShift/) · [Six-page research report](docs/CellShift-report.pdf) · [Fixed split](docs/splits.csv) · [Run manifest](docs/summary.json) · [Nine-run validation](docs/validation.csv)
 
 ## Results
 
@@ -10,17 +10,24 @@ The sci-Plex3 benchmark held out **93 pairs** across A549, K562, and MCF7 at 10 
 
 | Predictor | Mean pair RMSE | Mean top-50 MAE | Top-50 sign accuracy |
 |---|---:|---:|---:|
-| Zero change | **0.0324** | 0.1536 | 0.000 |
+| Zero change | 0.0324 | 0.1536 | 0.000 |
 | Same-perturbation mean | 0.0386 | 0.1408 | 0.579 |
+| Shrunken transfer | **0.0320** | 0.1489 | 0.579 |
 | Additive | 0.0387 | 0.1291 | 0.670 |
 | Ridge | 0.0329 | 0.1315 | **0.689** |
 | Low-rank ensemble | 0.0337 | **0.1173** | 0.659 |
 
-The ensemble improved on same-perturbation transfer by **0.0049 RMSE** on average (paired bootstrap 95% interval for ensemble minus transfer mean, **−0.0072 to −0.0025**). Zero change had the lowest overall RMSE. The ensemble had the lowest error on the 50 strongest observed responses per pair.
+The ensemble improved on same-perturbation transfer by **0.0049 RMSE** on average (paired bootstrap 95% interval for ensemble minus transfer mean, **−0.0072 to −0.0025**). Shrunken transfer, which scales the same-perturbation mean toward zero using a tuning-only weight, had the lowest overall RMSE. The ensemble had the lowest error on the 50 strongest observed responses per pair.
 
 Calibrated risk ranked error with Spearman **ρ = 0.786**, compared with **0.774** for disagreement alone and **0.194** for baseline distance. The fixed calibration threshold retained **65 of 93** test pairs. Retained mean RMSE was **0.0223** and flagged mean RMSE was **0.0602**. Calibration caught **18 of 23** large-error pairs. The modest gap over disagreement alone limits the evidence for combining signals on this split.
 
 In the largest relative failure, A549 exposed to FLLL32, the ensemble overestimated the observed positive SQSTM1 shift. The atlas links the aggregate error to the measured and predicted gene-level effects.
+
+## Robustness and deployment
+
+Five additional pair splits and three full cell-line holdouts test whether the primary finding survives changes in evaluation. Shrunken transfer beats the low-rank ensemble on overall RMSE in **eight of nine** runs. With all treated responses from a target line held out, the calibration score still ranks error with Spearman **ρ = 0.845–0.878**. Target vehicle profiles are available in that protocol.
+
+Routing flagged predictions to shrunken transfer reduces RMSE relative to always using the ensemble in **eight of nine** runs and beats always using shrunken transfer in **one of nine**. Error ranking and the value of a fallback are separate empirical questions. The split repeats reuse observations and are descriptive. [Full results](docs/validation.csv)
 
 ## Reproduce
 
@@ -36,6 +43,8 @@ python -m unittest discover -s tests -v
 
 The script downloads the pinned 803 MB [sci-Plex3 release](https://huggingface.co/datasets/Angione-Lab/scFATE-datasets/tree/7ab32efe87b96222954bc63d4ea4f3cdbb95f5ca/sciplex3), verifies its SHA-256, and regenerates the report, webpage, split, test predictions, and analysis tables under `runs/sciplex3/`. Exact package versions for the checked run are in [the manifest](docs/summary.json).
 
+Run `./scripts/reproduce-validation.sh` to regenerate all nine experiments, the validation figure, and the six-page report.
+
 For a quick end-to-end check without a download, use the clearly labeled synthetic fixture.
 
 ```sh
@@ -47,7 +56,7 @@ For another H5AD, use `python -m cellshift.run --inspect FILE` and `python -m ce
 ## Evaluation
 
 - **Split.** Withhold complete pairs. Each withheld compound remains represented in another training cell line. The fixed seed assigns 370 training, 46 tuning, 46 calibration, and 93 test pairs. The three held-out partitions use distinct compound identities.
-- **Models.** Fit PCA to vehicle cells only. Compare zero change, same-perturbation transfer, additive regression, ridge regression, and an eight-member JAX ensemble that gates perturbation embeddings by the baseline state in an eight-dimensional response basis. Select ridge settings and ensemble rank using tuning pairs.
+- **Models.** Fit PCA to vehicle cells only. Compare zero change, same-perturbation transfer, shrunken transfer, additive regression, ridge regression, and an eight-member JAX ensemble that gates perturbation embeddings by the baseline state in an eight-dimensional response basis. Select ridge settings and ensemble rank using tuning pairs.
 - **Reliability.** Learn error risk from disagreement, baseline distance, and transferred response magnitude on calibration pairs. Freeze the threshold before testing. Compare risk–coverage curves with each individual signal and random retention.
 - **Limitations.** The release provides 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on that panel, this split, and these three cell lines. The benchmark estimates mean response transfer with available vehicle profiles. Entirely new cell lines, new compounds, and external replication remain open.
 

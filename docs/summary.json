@@ -50,15 +50,21 @@
   },
   "ridge": {
     "alpha": 0.1,
-    "interaction_scale": 0.25
+    "interaction_scale": 0.25,
+    "transfer_weight": 0.25
   },
   "rank": 8,
   "ensemble_members": 8,
-  "best_model": "Control",
+  "best_model": "Shrunken transfer",
   "paired_delta": -0.0048628501712426764,
   "paired_interval": [
     -0.007201373127757301,
     -0.002548304765473345
+  ],
+  "shrinkage_delta": 0.0016758272647240113,
+  "shrinkage_interval": [
+    -0.0005750511096011223,
+    0.004211890121514365
   ],
   "control_delta": 0.0013021637338175279,
   "control_interval": [

@@ -7,7 +7,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 
 from cellshift.data import aggregate, fixture, load_h5ad
-from cellshift.models import baselines, distances, make_split
+from cellshift.models import baselines, distances, leave_context_out, make_split
 from cellshift.run import risk_curve, score
 
 
@@ -26,6 +26,13 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(len(np.unique(self.perturbation[held])), held.sum())
         self.assertEqual(set(split), {"train", "tune", "calibration", "test"})
         self.assertTrue(np.isfinite(distances(self.context, self.perturbation, self.state, train)[held]).all())
+
+    def test_leave_context_out_uses_only_source_responses_for_fitting(self):
+        target = self.labels[:, 0] == "Sim-A"
+        split = leave_context_out(self.labels, "Sim-A", 20261211)
+        np.testing.assert_array_equal(split == "test", target)
+        self.assertFalse(np.isin(split[target], ["train", "tune", "calibration"]).any())
+        self.assertTrue(np.isin(self.perturbation[target], self.perturbation[split == "train"]).all())
 
     def test_test_labels_do_not_change_baseline_predictions(self):
         split = make_split(self.labels, 20261211)

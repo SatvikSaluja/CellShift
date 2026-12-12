@@ -25,6 +25,20 @@ def make_split(labels, seed):
     return partition
 
 
+def leave_context_out(labels, target, seed):
+    source = labels[:, 0] != target
+    candidates = ~source & np.isin(labels[:, 1], labels[source, 1])
+    if not candidates.any():
+        raise ValueError(f"No eligible target-context pairs for {target}")
+    source_split = make_split(labels[source], seed)
+    # Keep source test rows out of fitting. Only the unseen context is evaluated.
+    partition = np.full(len(labels), "excluded", dtype="U12")
+    partition[source] = np.where(source_split == "test", "excluded", source_split)
+    partition[candidates] = "test"
+    partition[candidates & ~np.isin(labels[:, 1], labels[partition == "train", 1])] = "excluded"
+    return partition
+
+
 def baselines(y, c, p, state, train, tune):
     position = np.arange(len(y))
     drug_onehot = p[:, None] == np.unique(p)
@@ -46,12 +60,18 @@ def baselines(y, c, p, state, train, tune):
     mean = np.broadcast_to(y[train].mean(axis=0), y.shape).copy()
     available = count > 0
     mean[available] = (same_drug[available] @ y[train]) / count[available, None]
+    # Tune the amount of shrinkage using only tuning pairs.
+    scales = np.linspace(0, 1, 21)
+    shrinkage = min(scales, key=lambda weight: np.sqrt(
+        np.mean((weight * mean[tune] - y[tune]) ** 2, axis=1)
+    ).mean())
     return {
+        "Shrunken transfer": shrinkage * mean,
         "Control": np.zeros_like(y),
         "Same perturbation mean": mean,
         "Additive": LinearRegression().fit(additive[train], y[train]).predict(additive),
         "Ridge": ridge.predict(features),
-    }, {"alpha": ridge.alpha, "interaction_scale": scale}
+    }, {"alpha": ridge.alpha, "interaction_scale": scale, "transfer_weight": float(shrinkage)}
 
 
 @jax.jit

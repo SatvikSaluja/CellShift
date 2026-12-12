@@ -66,7 +66,7 @@ def fmt(value):
     return "Unavailable" if value is None or pd.isna(value) else f"{value:.4f}"
 
 
-def make_report(root, summary, table, atlas, top_genes):
+def make_report(root, summary, table, atlas, top_genes, validation=None):
     dataset_description = (
         "Synthetic fixture. Every number and figure in this report comes from simulated data. "
         "The simulation exercises the benchmark and supports no biological conclusion."
@@ -78,12 +78,23 @@ def make_report(root, summary, table, atlas, top_genes):
     provenance = [f"Dataset release: {source_url}"] if source_url else []
     feature_note = summary["parameters"].get("feature_note")
     batch = summary["parameters"].get("batch_column")
+    target = summary["parameters"].get("holdout_context")
+    split_description = (
+        f"All treated observations from {target} are withheld from fitting and calibration. Its vehicle measurements "
+        "provide the target baseline. Tuning and calibration use held-out pairs in source cell lines. "
+        "The source split's test rows remain unused."
+        if target else
+        "The benchmark assigns at most one pair per perturbation to tuning, calibration or test. "
+        "Other eligible contexts for that perturbation remain in training. The seed fixes assignments. "
+        "Pair eligibility uses cell counts and metadata. Each retained intervention condition contributes equally to metrics."
+    )
     matching = (
         f"Vehicle expression is matched by cell line and {batch}, then weighted by treated cell counts across batches."
         if batch else "Vehicle expression is matched within the target context."
     )
     low, high = summary["paired_interval"]
     control_low, control_high = summary["control_interval"]
+    shrink_low, shrink_high = summary["shrinkage_interval"]
     signals = summary["rank_correlations"]
     area = summary["risk_coverage_area"]
     top_model = table.sort_values("top50_mae").iloc[0]
@@ -118,6 +129,8 @@ def make_report(root, summary, table, atlas, top_genes):
             f"The paired bootstrap 95% interval was [{low:+.4f}, {high:+.4f}]. "
             f"Against zero change, the difference was {summary['control_delta']:+.4f} "
             f"[{control_low:+.4f}, {control_high:+.4f}]. "
+            f"Against shrunken transfer, the difference was {summary['shrinkage_delta']:+.4f} "
+            f"[{shrink_low:+.4f}, {shrink_high:+.4f}]. "
             f"{top_model.model} had the lowest top-50 MAE ({top_model.top50_mae:.4f}).",
             *provenance,
             "Li et al. MVCBench. Nature Communications (2026). doi:10.1038/s41467-026-80303-3",
@@ -125,9 +138,7 @@ def make_report(root, summary, table, atlas, top_genes):
             "Nature Methods. doi:10.1038/s41592-025-02980-0",
         ], None),
         ("Design and models", [
-            "The benchmark assigns at most one pair per perturbation to tuning, calibration or test. "
-            "Other eligible contexts for that perturbation remain in training. The seed fixes assignments. "
-            "Pair eligibility uses cell counts and metadata. Each retained intervention condition contributes equally to metrics.",
+            split_description,
             "For raw counts, each cell is library-normalized to 10,000 counts and log1p transformed. "
             "The outcome is the mean treated expression vector minus the mean matched vehicle vector in the target context. "
             "Processed inputs retain their supplied expression scale. " + matching,
@@ -135,7 +146,7 @@ def make_report(root, summary, table, atlas, top_genes):
             "basis. Target-context control observations are available at prediction time.",
             "The control predictor outputs zero change. The transfer mean averages available training responses to the same "
             "intervention. Additive regression uses context and intervention indicators. Ridge regression additionally "
-            "uses baseline-state by intervention interactions.",
+            "uses baseline-state by intervention interactions. Shrunken transfer scales the same-perturbation mean toward zero using a single weight selected by tuning mean pair RMSE.",
             "The proposed predictor learns a training-only truncated SVD basis U for perturbation-response vectors. "
             "In that basis it fits a perturbation embedding z and a linear baseline-state gate g. "
             "The decoder computes U[z × (1 + g)]. Separate positive Bayesian-bootstrap weights perturb member fits "
@@ -184,6 +195,24 @@ def make_report(root, summary, table, atlas, top_genes):
             "calibration summary, gene-level errors, program loadings, dependency versions and the observed input hash when applicable.",
         ], "atlas.png"),
     ]
+    if validation is not None:
+        held_out = validation.iloc[6:]
+        pages.append(("Validation across splits and cell lines", [
+            "Five additional split seeds assess sensitivity to pair assignment. Each split fits and tunes its own models "
+            "and calibrates risk separately. The runs reuse observations, so their results are descriptive.",
+            "Three additional runs withhold all treated responses from one cell line at a time. Vehicle profiles from the "
+            "target line provide its baseline. Model fitting, tuning and risk calibration use source responses.",
+            *[
+                f"{row.experiment} included {row.test_pairs} pairs. {row.rmse_winner} had the lowest mean RMSE. "
+                f"The risk–error Spearman correlation was {row.risk_spearman:.3f}."
+                for row in held_out.itertuples()
+            ],
+            "Switching flagged predictions to shrunken transfer used the fixed calibration threshold. The hybrid "
+            f"reduced mean RMSE versus the ensemble in {sum(validation.fallback_minus_ensemble < 0)} of 9 runs and "
+            f"versus shrunken transfer alone in {sum(validation.fallback_minus_shrunken < 0)} of 9 runs.",
+            "The webpage includes a downloadable table for all nine runs. The three cell-line holdouts share a "
+            "dataset and gene panel. Their results assess transfer across cell lines within this experimental release.",
+        ], "site/validation.png"))
     with PdfPages(root / "CellShift-report.pdf", metadata={"Title": "CellShift research report", "Author": "CellShift"}) as pdf:
         for number, (title, paragraphs, plot) in enumerate(pages, start=1):
             fig = plt.figure(figsize=(8.27, 11.69), facecolor="white")
@@ -226,7 +255,10 @@ def make_site(root, summary, table, atlas):
         )
     notice = (
         "Synthetic demonstration. All figures and metrics on this page come from simulated expression."
-        if summary["synthetic"] else "Observed expression benchmark. Input provenance and configuration are in the run manifest."
+        if summary["synthetic"] else
+        f"All treated responses in {summary['parameters']['holdout_context']} were held out."
+        if summary["parameters"].get("holdout_context") else
+        "Observed expression benchmark. Input provenance and configuration are in the run manifest."
     )
     low, high = summary["paired_interval"]
     fields = {

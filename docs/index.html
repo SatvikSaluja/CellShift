@@ -19,12 +19,12 @@ figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#">CellShift</a><nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reliability">Reliability</a><a href="#atlas">Failure atlas</a><a href="CellShift-report.pdf">Research report</a></nav></header>
+<header><a class="brand" href="#">CellShift</a><nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reliability">Reliability</a><a href="#validation">Validation</a><a href="#atlas">Failure atlas</a><a href="CellShift-report.pdf">Research report</a></nav></header>
 <main>
 <div class="hero"><p class="eyebrow">sci-Plex3</p><h1>A virtual cell that knows when it is wrong</h1>
 <p class="lede">Predicting expression changes for held-out cellular context × perturbation pairs and testing whether risk estimates identify the largest errors.</p>
 <p class="notice">Observed expression benchmark. Input provenance and configuration are in the run manifest.</p></div>
-<dl class="stats"><div><dt>Test pairs</dt><dd>93</dd></div><div><dt>Lowest average RMSE</dt><dd>Control</dd></div><div><dt>Coverage at fixed threshold</dt><dd>70%</dd></div><div><dt>Risk–error Spearman ρ</dt><dd>0.7862</dd></div></dl>
+<dl class="stats"><div><dt>Test pairs</dt><dd>93</dd></div><div><dt>Lowest average RMSE</dt><dd>Shrunken transfer</dd></div><div><dt>Coverage at fixed threshold</dt><dd>70%</dd></div><div><dt>Risk–error Spearman ρ</dt><dd>0.7862</dd></div></dl>
 <section id="benchmark"><h2>Prediction accuracy</h2><p>Mean metrics over held-out pairs. The ensemble minus same-perturbation mean RMSE difference and paired 95% bootstrap interval are -0.0049 [-0.0072, -0.0025].</p><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -36,6 +36,13 @@ figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>Shrunken transfer</td>
+      <td>0.0320</td>
+      <td>0.0133</td>
+      <td>0.1489</td>
+      <td>0.5787</td>
+    </tr>
     <tr>
       <td>Control</td>
       <td>0.0324</td>
@@ -74,6 +81,7 @@ figure{margin:20px 0;background:white;border:1px solid var(--line);padding:10px}
   </tbody>
 </table></div><figure><img src="contexts.png" alt="Mean model error grouped by target context"></figure></section>
 <section id="reliability"><h2>Reliability and context shift</h2><p>Lower-risk predictions are retained first. The calibration-set threshold yielded a retained mean RMSE of 0.0223 on test. Flagged pairs had mean RMSE 0.0602.</p><figure><img src="reliability.png" alt="Risk–coverage curves and a scatter plot of context distance versus test error"></figure></section>
+<section id="validation"><h2>Validation beyond the primary split</h2><p><strong>Five additional pair splits.</strong> The ensemble had lower RMSE than shrunken transfer in 1 of 5 runs. Risk–error Spearman correlation ranged from 0.790 to 0.857. These splits reuse observations and summarize sensitivity to split assignment.</p><p><strong>Three held-out cell lines.</strong> The ensemble had lower RMSE than shrunken transfer in 0 of 3 runs. Risk–error Spearman correlation ranged from 0.845 to 0.878. Target vehicle profiles are available and all target treated responses are excluded from fitting and calibration.</p><p><strong>Fallback policy.</strong> The calibration threshold switches flagged cases to shrunken transfer. This reduced RMSE relative to always using the ensemble in 8 of 9 runs and relative to always using shrunken transfer in 1 of 9 runs.</p><figure><img src="validation.png" alt="Baseline deltas and error-ranking results across all nine runs"></figure><p><a href="validation.csv">Download the validation results</a></p></section>
 <section id="atlas"><h2>Failure atlas</h2><p>Positive values indicate that the ensemble had higher RMSE than the same-perturbation mean. The risk marker uses the threshold fixed on calibration pairs.</p><figure><img src="atlas.png" alt="Heatmap of paired RMSE differences, with crosses on flagged pairs"></figure>
 <div class="filters"><label>Find a pair <input id="query" type="search" placeholder="Context or perturbation"></label><label><input id="flagged" type="checkbox"> Flagged only</label><output id="count" aria-live="polite"></output></div>
 <div class="scroll"><table id="pairs"><thead><tr><th>Context</th><th>Perturbation</th><th>Ensemble RMSE</th><th>Δ RMSE</th><th>Predicted risk</th><th>Status</th></tr></thead><tbody><tr data-flagged="true"><td>A549</td><td>FLLL32</td><td>0.0980</td><td>+0.0511</td><td>0.0652</td><td>Flagged</td></tr>

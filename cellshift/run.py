@@ -13,7 +13,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from .data import aggregate, download, fixture, load_h5ad
-from .models import baselines, distances, ensemble, make_split
+from .models import baselines, distances, ensemble, leave_context_out, make_split
 
 LOW_RANK = "Low-rank ensemble"
 TRANSFER = "Same perturbation mean"
@@ -67,7 +67,8 @@ def benchmark(args):
         with args.input.open("rb") as source:
             digest = hashlib.file_digest(source, "sha256").hexdigest()
     y, labels, sizes, contexts, state, genes = aggregate(*dataset, args.min_cells)
-    partition = make_split(labels, args.seed)
+    partition = (leave_context_out(labels, args.holdout_context, args.seed)
+                 if args.holdout_context else make_split(labels, args.seed))
     train, tune, cal, test = (partition == name for name in ("train", "tune", "calibration", "test"))
     c = np.searchsorted(contexts, labels[:, 0])
     p = np.unique(labels[:, 1], return_inverse=True)[1]
@@ -76,7 +77,7 @@ def benchmark(args):
     dist = distances(c, p, state, train)
     transfer_strength = np.sqrt(np.mean(preds[TRANSFER] ** 2, axis=1))
     features = np.column_stack((disagreement, dist, transfer_strength))
-    scored = ~train
+    scored = tune | cal | test
     if not np.isfinite(features[scored]).all():
         raise ValueError("Each held-out pair must have a source with the same perturbation")
     errors = score(preds[LOW_RANK], y)["rmse"]
@@ -113,6 +114,7 @@ def benchmark(args):
     metrics_summary = metrics.groupby("model")[["rmse", "mae", "top50_mae", "top50_direction"]].mean()
     best = metrics_summary.rmse.idxmin()
     control_delta = atlas.rmse.to_numpy() - score(preds["Control"][test], y[test])["rmse"]
+    shrinkage_delta = atlas.rmse.to_numpy() - score(preds["Shrunken transfer"][test], y[test])["rmse"]
     all_curves = pd.concat(curves, ignore_index=True)
     orders = np.argsort(-np.abs(programs), axis=1)[:, :min(15, len(genes))]
     gene_programs = pd.DataFrame({"program": np.repeat(np.arange(rank) + 1, orders.shape[1]),
@@ -135,6 +137,8 @@ def benchmark(args):
         "counts": {name: int(np.sum(partition == name)) for name in np.unique(partition)},
         "ridge": ridge, "rank": rank, "ensemble_members": args.members, "best_model": best,
         "paired_delta": float(atlas.rmse_delta.mean()), "paired_interval": interval(atlas.rmse_delta.to_numpy(), args.seed),
+        "shrinkage_delta": float(shrinkage_delta.mean()),
+        "shrinkage_interval": interval(shrinkage_delta, args.seed),
         "control_delta": float(control_delta.mean()),
         "control_interval": interval(control_delta, args.seed),
         "rank_correlations": {name: correlation(atlas[name]) for name in ("risk", "distance", "disagreement", "transfer_strength")},
@@ -181,6 +185,7 @@ def main():
     parser.add_argument("--layer")
     parser.add_argument("--batch-column")
     parser.add_argument("--feature-note")
+    parser.add_argument("--holdout-context", help="Reserve all treated pairs from this context for testing")
     parser.add_argument("--dose-column")
     parser.add_argument("--dose")
     parser.add_argument("--single-dose-confirmed", action="store_true")
