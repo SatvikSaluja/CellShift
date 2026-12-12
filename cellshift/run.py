@@ -9,6 +9,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.linear_model import Ridge
 from sklearn.metrics import average_precision_score
+from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -50,6 +51,17 @@ def interval(delta, seed):
     return np.quantile(draws, [.025, .975]).tolist()
 
 
+def fit_router(features, loss_difference, seed):
+    """Use cross-fitted calibration predictions to choose a decision margin."""
+    model = make_pipeline(StandardScaler(), Ridge(alpha=10.0))
+    folds = KFold(n_splits=5, shuffle=True, random_state=seed)
+    out_of_fold = cross_val_predict(model, features, loss_difference, cv=folds)
+    margins = [0., *np.maximum(0., -np.quantile(out_of_fold, [.10, .25, .50])), np.inf]
+    # On ties, choose the more conservative policy.
+    margin = min(margins, key=lambda value: (loss_difference[out_of_fold < -value].sum(), -value))
+    return model.fit(features, loss_difference), margin
+
+
 def benchmark(args):
     if args.members < 2 or args.min_cells < 1:
         raise ValueError("Use at least two ensemble members and one cell per group")
@@ -84,6 +96,15 @@ def benchmark(args):
     calibrator = make_pipeline(StandardScaler(), Ridge(alpha=5.0)).fit(features[cal], errors[cal])
     risk = np.full(len(y), np.nan)
     risk[scored] = calibrator.predict(features[scored])
+    reference = preds["Shrunken transfer"]
+    model_gap = np.sqrt(np.mean((preds[LOW_RANK] - reference) ** 2, axis=1))
+    router_features = np.column_stack((features, model_gap))
+    calibration_delta = errors[cal] - score(reference[cal], y[cal])["rmse"]
+    router, margin = fit_router(router_features[cal], calibration_delta, args.seed)
+    expected_delta = router.predict(router_features[test])
+    use_ensemble = expected_delta < -margin
+    preds["Relative-error router"] = reference.copy()
+    preds["Relative-error router"][np.flatnonzero(test)[use_ensemble]] = preds[LOW_RANK][test][use_ensemble]
     cutoff = float(np.quantile(risk[cal], .75))
     failure_cutoff = float(np.quantile(errors[cal], .75))
     meta = pd.DataFrame({"context": labels[:, 0], "perturbation": labels[:, 1], "partition": partition, "cells": sizes})
@@ -92,6 +113,7 @@ def benchmark(args):
     atlas = meta[test].assign(
         rmse=errors[test], reference_rmse=baserr, rmse_delta=errors[test] - baserr,
         risk=risk[test], flagged=risk[test] > cutoff, large_error=errors[test] > failure_cutoff,
+        expected_delta=expected_delta, use_ensemble=use_ensemble,
         distance=dist[test], disagreement=disagreement[test], transfer_strength=transfer_strength[test],
     )
     top = np.argsort(-np.abs(y[test]), axis=1, kind="stable")[:, :min(10, len(genes))]
@@ -112,9 +134,12 @@ def benchmark(args):
         curves.append(pd.DataFrame({"signal": name, "coverage": coverage, "rmse": retained}))
     curves.append(pd.DataFrame({"signal": "Expected random retention", "coverage": coverage, "rmse": errors[test].mean()}))
     metrics_summary = metrics.groupby("model")[["rmse", "mae", "top50_mae", "top50_direction"]].mean()
-    best = metrics_summary.rmse.idxmin()
+    best = metrics_summary.drop(index="Relative-error router").rmse.idxmin()
     control_delta = atlas.rmse.to_numpy() - score(preds["Control"][test], y[test])["rmse"]
-    shrinkage_delta = atlas.rmse.to_numpy() - score(preds["Shrunken transfer"][test], y[test])["rmse"]
+    reference_error = score(reference[test], y[test])["rmse"]
+    shrinkage_delta = errors[test] - reference_error
+    routed_error = score(preds["Relative-error router"][test], y[test])["rmse"]
+    routing_delta = routed_error - reference_error
     all_curves = pd.concat(curves, ignore_index=True)
     orders = np.argsort(-np.abs(programs), axis=1)[:, :min(15, len(genes))]
     gene_programs = pd.DataFrame({"program": np.repeat(np.arange(rank) + 1, orders.shape[1]),
@@ -137,6 +162,13 @@ def benchmark(args):
         "counts": {name: int(np.sum(partition == name)) for name in np.unique(partition)},
         "ridge": ridge, "rank": rank, "ensemble_members": args.members, "best_model": best,
         "paired_delta": float(atlas.rmse_delta.mean()), "paired_interval": interval(atlas.rmse_delta.to_numpy(), args.seed),
+        "routing": {
+            "ensemble_pairs": int(use_ensemble.sum()),
+            "margin": None if np.isinf(margin) else float(margin),
+            "delta": float(routing_delta.mean()),
+            "interval": interval(routing_delta, args.seed),
+            "oracle_delta": float(np.minimum(shrinkage_delta, 0.).mean()),
+        },
         "shrinkage_delta": float(shrinkage_delta.mean()),
         "shrinkage_interval": interval(shrinkage_delta, args.seed),
         "control_delta": float(control_delta.mean()),

@@ -124,7 +124,7 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
             "The project takes its research motivation from MVCBench and complementary context-generalization "
             "benchmarks. The experiment isolates held-out pairs within a dataset with observed control states.",
             f"This run used {summary['genes']} expression features across {context_names}. Pair counts were {counts}. "
-            f"The lowest mean test RMSE belonged to {summary['best_model']}.",
+            f"Among base models, {summary['best_model']} had the lowest mean test RMSE.",
             f"The ensemble minus same-perturbation mean RMSE difference was {summary['paired_delta']:+.4f}. "
             f"The paired bootstrap 95% interval was [{low:+.4f}, {high:+.4f}]. "
             f"Against zero change, the difference was {summary['control_delta']:+.4f} "
@@ -166,6 +166,8 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
               for r in table.sort_values("rmse").itertuples()],
         ], "contexts.png"),
         ("Reliability and context shift", [
+            "The relative-error router regresses ensemble minus shrunken-transfer RMSE on the three risk features "
+            "and the distance between predictions. A cross-fitted margin governs when it selects the ensemble.",
             "Calibration regresses held-out RMSE on ensemble disagreement, nearest matched-source baseline distance, "
             "and the magnitude of the transferred response. The calibration partition sets both the flagging threshold "
             "and the definition of a large error at their respective 75th percentiles.",
@@ -203,13 +205,16 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
             "Three additional runs withhold all treated responses from one cell line at a time. Vehicle profiles from the "
             "target line provide its baseline. Model fitting, tuning and risk calibration use source responses.",
             *[
-                f"{row.experiment} included {row.test_pairs} pairs. {row.rmse_winner} had the lowest mean RMSE. "
+                f"{row.experiment} included {row.test_pairs} pairs. {row.rmse_winner} led the base models on mean RMSE. "
                 f"The risk–error Spearman correlation was {row.risk_spearman:.3f}."
                 for row in held_out.itertuples()
             ],
             "Switching flagged predictions to shrunken transfer used the fixed calibration threshold. The hybrid "
             f"reduced mean RMSE versus the ensemble in {sum(validation.fallback_minus_ensemble < 0)} of 9 runs and "
             f"versus shrunken transfer alone in {sum(validation.fallback_minus_shrunken < 0)} of 9 runs.",
+            f"The relative-error router beat shrunken transfer in {sum(validation.router_minus_shrunken < 0)} "
+            f"of {len(validation)} runs. Its margin was selected using out-of-fold predictions on the calibration set. "
+            "The hindsight oracle chooses the lower-error model for each test pair and estimates the available headroom.",
             "The webpage includes a downloadable table for all nine runs. The three cell-line holdouts share a "
             "dataset and gene panel. Their results assess transfer across cell lines within this experimental release.",
         ], "site/validation.png"))
@@ -251,7 +256,8 @@ def make_site(root, summary, table, atlas):
             f'<tr data-flagged="{str(row.flagged).lower()}"><td>{html.escape(str(row.context))}</td>'
             f'<td>{html.escape(str(row.perturbation))}</td><td>{row.rmse:.4f}</td>'
             f'<td>{row.rmse_delta:+.4f}</td><td>{row.risk:.4f}</td>'
-            f'<td>{"Flagged" if row.flagged else "Retained"}</td></tr>'
+            f'<td>{"Flagged" if row.flagged else "Retained"}</td>'
+            f'<td>{row.expected_delta:+.4f}</td><td>{"Ensemble" if row.use_ensemble else "Shrunken transfer"}</td></tr>'
         )
     notice = (
         "Synthetic demonstration. All figures and metrics on this page come from simulated expression."
@@ -261,7 +267,12 @@ def make_site(root, summary, table, atlas):
         "Observed expression benchmark. Input provenance and configuration are in the run manifest."
     )
     low, high = summary["paired_interval"]
+    routing = summary["routing"]
+    route_low, route_high = routing["interval"]
     fields = {
+        "ROUTE_PAIRS": str(routing["ensemble_pairs"]),
+        "ROUTE_DELTA": f"{routing['delta']:+.4f} [{route_low:+.4f}, {route_high:+.4f}]",
+        "ORACLE_DELTA": f"{routing['oracle_delta']:+.4f}",
         "NOTICE": notice, "DATASET": summary["dataset"], "BEST": summary["best_model"],
         "NTEST": str(summary["counts"]["test"]), "COVERAGE": f'{summary["coverage"]:.0%}',
         "RETAINED": fmt(summary["retained_rmse"]), "RHO": fmt(summary["spearman"]),

@@ -8,7 +8,7 @@ from scipy.sparse import csr_matrix
 
 from cellshift.data import aggregate, fixture, load_h5ad
 from cellshift.models import baselines, distances, leave_context_out, make_split
-from cellshift.run import risk_curve, score
+from cellshift.run import fit_router, risk_curve, score
 
 
 class DesignTests(unittest.TestCase):
@@ -52,6 +52,12 @@ class DesignTests(unittest.TestCase):
         batches = np.array(["1", "2", "2", "1", "2", "2"])
         effects, *_ = aggregate(matrix, contexts, treatments, treatments == "vehicle", np.array(["gene"]), batches, 1)
         np.testing.assert_allclose(effects, [[2.], [2.]])
+
+    def test_router_can_choose_to_never_use_ensemble(self):
+        features = np.arange(20, dtype=float).reshape(-1, 1)
+        router, margin = fit_router(features, np.full(len(features), 0.5), 42)
+        self.assertTrue(np.isinf(margin))
+        self.assertFalse((router.predict(features) < -margin).any())
 
     def test_scores_and_risk_curve(self):
         y = np.array([[0., 1., -2.], [0., 0., 0.]])

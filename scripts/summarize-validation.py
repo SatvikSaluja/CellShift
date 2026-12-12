@@ -39,6 +39,9 @@ for name, path in experiments:
         "risk_spearman": manifest["spearman"],
         "disagreement_spearman": manifest["rank_correlations"]["disagreement"],
         "coverage": manifest["coverage"],
+        "router_ensemble_pairs": manifest["routing"]["ensemble_pairs"],
+        "router_minus_shrunken": manifest["routing"]["delta"],
+        "oracle_minus_shrunken": manifest["routing"]["oracle_delta"],
         "fallback_rmse": fallback_rmse,
         "fallback_minus_ensemble": fallback_rmse - metrics.loc["Low-rank ensemble", "rmse"],
         "fallback_minus_shrunken": fallback_rmse - metrics.loc["Shrunken transfer", "rmse"],
@@ -46,10 +49,12 @@ for name, path in experiments:
 
 table = pd.DataFrame(records)
 table.to_csv(primary / "site" / "validation.csv", index=False)
-fig, (left, right) = plt.subplots(1, 2, figsize=(10, 4.2), layout="constrained")
+fig, (left, middle, right) = plt.subplots(1, 3, figsize=(14, 4.2), layout="constrained")
 for ax, columns, labels, title in (
     (left, ["ensemble_minus_transfer", "ensemble_minus_shrunken", "ensemble_minus_control"],
      ["Same-perturbation mean", "Shrunken transfer", "Zero change"], "Ensemble RMSE minus baseline"),
+    (middle, ["router_minus_shrunken", "fallback_minus_shrunken", "oracle_minus_shrunken"],
+     ["Relative-error router", "Absolute-risk fallback", "Hindsight oracle"], "Policy RMSE minus shrunken transfer"),
     (right, ["risk_spearman", "disagreement_spearman"], ["Calibrated risk", "Ensemble disagreement"],
      "Spearman correlation with error"),
 ):
@@ -79,7 +84,11 @@ section = (
     '<p><strong>Fallback policy.</strong> The calibration threshold switches flagged cases to shrunken transfer. '
     f'This reduced RMSE relative to always using the ensemble in {sum(table.fallback_minus_ensemble < 0)} of {len(table)} runs '
     f'and relative to always using shrunken transfer in {sum(table.fallback_minus_shrunken < 0)} of {len(table)} runs.</p>'
-    '<figure><img src="validation.png" alt="Baseline deltas and error-ranking results across all nine runs"></figure>'
+    '<p><strong>Relative-error router.</strong> '
+    f'It beat always-shrunken transfer in {sum(table.router_minus_shrunken < 0)} of {len(table)} runs. '
+    f'The largest increase in RMSE was {table.router_minus_shrunken.max():.4f}. '
+    'Shrunken transfer is the default for a new cell line. The CSV includes routing counts, observed gains and a hindsight oracle.</p>'
+    '<figure><img src="validation.png" alt="Baseline deltas, routing, and error-ranking results across all nine runs"></figure>'
     '<p><a href="validation.csv">Download the validation results</a></p></section>'
 )
 page = primary / "site" / "index.html"

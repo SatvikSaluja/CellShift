@@ -19,6 +19,7 @@
     "layer": null,
     "batch_column": "batch",
     "feature_note": "The source release supplies 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on the published feature panel.",
+    "holdout_context": null,
     "dose_column": "dose_character",
     "dose": "10000",
     "single_dose_confirmed": false,
@@ -61,6 +62,16 @@
     -0.007201373127757301,
     -0.002548304765473345
   ],
+  "routing": {
+    "ensemble_pairs": 39,
+    "margin": 0.0,
+    "delta": -0.0003281941903103707,
+    "interval": [
+      -0.0009613264979736111,
+      0.00020382609753257888
+    ],
+    "oracle_delta": -0.0018660435857191262
+  },
   "shrinkage_delta": 0.0016758272647240113,
   "shrinkage_interval": [
     -0.0005750511096011223,

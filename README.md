@@ -12,12 +12,13 @@ The sci-Plex3 benchmark held out **93 pairs** across A549, K562, and MCF7 at 10 
 |---|---:|---:|---:|
 | Zero change | 0.0324 | 0.1536 | 0.000 |
 | Same-perturbation mean | 0.0386 | 0.1408 | 0.579 |
-| Shrunken transfer | **0.0320** | 0.1489 | 0.579 |
+| Shrunken transfer | 0.0320 | 0.1489 | 0.579 |
 | Additive | 0.0387 | 0.1291 | 0.670 |
 | Ridge | 0.0329 | 0.1315 | **0.689** |
 | Low-rank ensemble | 0.0337 | **0.1173** | 0.659 |
+| Relative-error router | **0.0317** | 0.1443 | 0.606 |
 
-The ensemble improved on same-perturbation transfer by **0.0049 RMSE** on average (paired bootstrap 95% interval for ensemble minus transfer mean, **−0.0072 to −0.0025**). Shrunken transfer, which scales the same-perturbation mean toward zero using a tuning-only weight, had the lowest overall RMSE. The ensemble had the lowest error on the 50 strongest observed responses per pair.
+The ensemble improved on same-perturbation transfer by **0.0049 RMSE** on average (paired bootstrap 95% interval for ensemble minus transfer mean, **−0.0072 to −0.0025**). Shrunken transfer, which scales the same-perturbation mean toward zero using a tuning-only weight, had the lowest overall RMSE among the base predictors. The ensemble had the lowest error on the 50 strongest observed responses per pair.
 
 Calibrated risk ranked error with Spearman **ρ = 0.786**, compared with **0.774** for disagreement alone and **0.194** for baseline distance. The fixed calibration threshold retained **65 of 93** test pairs. Retained mean RMSE was **0.0223** and flagged mean RMSE was **0.0602**. Calibration caught **18 of 23** large-error pairs. The modest gap over disagreement alone limits the evidence for combining signals on this split.
 
@@ -27,7 +28,7 @@ In the largest relative failure, A549 exposed to FLLL32, the ensemble overestima
 
 Five additional pair splits and three full cell-line holdouts test whether the primary finding survives changes in evaluation. Shrunken transfer beats the low-rank ensemble on overall RMSE in **eight of nine** runs. With all treated responses from a target line held out, the calibration score still ranks error with Spearman **ρ = 0.845–0.878**. Target vehicle profiles are available in that protocol.
 
-Routing flagged predictions to shrunken transfer reduces RMSE relative to always using the ensemble in **eight of nine** runs and beats always using shrunken transfer in **one of nine**. Error ranking and the value of a fallback are separate empirical questions. The split repeats reuse observations and are descriptive. [Full results](docs/validation.csv)
+Routing flagged predictions to shrunken transfer reduces RMSE relative to always using the ensemble in **eight of nine** runs and beats always using shrunken transfer in **one of nine**. The relative-error router estimates the difference between the two predictors' errors before choosing. It selected the ensemble for 39 of 93 primary test pairs and lowered mean RMSE by 0.00033 versus always using shrunken transfer (paired 95% interval −0.00096 to +0.00020). Across all nine runs, it improved RMSE in three, tied in five, and increased RMSE by 0.0173 on the held-out A549 run. Use shrunken transfer as the default for a new cell line. The routed results measure an experimental policy. The split repeats reuse observations and are descriptive. [Full results](docs/validation.csv)
 
 ## Reproduce
 
@@ -58,6 +59,7 @@ For another H5AD, use `python -m cellshift.run --inspect FILE` and `python -m ce
 - **Split.** Withhold complete pairs. Each withheld compound remains represented in another training cell line. The fixed seed assigns 370 training, 46 tuning, 46 calibration, and 93 test pairs. The three held-out partitions use distinct compound identities.
 - **Models.** Fit PCA to vehicle cells only. Compare zero change, same-perturbation transfer, shrunken transfer, additive regression, ridge regression, and an eight-member JAX ensemble that gates perturbation embeddings by the baseline state in an eight-dimensional response basis. Select ridge settings and ensemble rank using tuning pairs.
 - **Reliability.** Learn error risk from disagreement, baseline distance, and transferred response magnitude on calibration pairs. Freeze the threshold before testing. Compare risk–coverage curves with each individual signal and random retention.
-- **Limitations.** The release provides 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on that panel, this split, and these three cell lines. The benchmark estimates mean response transfer with available vehicle profiles. Entirely new cell lines, new compounds, and external replication remain open.
+- **Routing.** Fit a second ridge model to the ensemble’s calibration RMSE minus shrunken-transfer RMSE. Select a nonnegative decision margin using five-fold out-of-fold calibration predictions, with an always-shrunken policy among the candidates. Compare against both fixed predictors, the absolute-risk fallback, and a hindsight oracle.
+- **Limitations.** The release provides 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on that panel, this split, and these three cell lines. The benchmark estimates mean response transfer with available vehicle profiles. The cell-line holdouts use target vehicle profiles. New compounds and external replication remain open.
 
 CellShift is an independent experiment motivated by [MVCBench](https://www.nature.com/articles/s41467-026-80303-3) and [Wei et al.'s context generalization benchmark](https://www.nature.com/articles/s41592-025-02980-0). The underlying sci-Plex experiment is from [Srivatsan et al.](https://doi.org/10.1126/science.aax6234).
