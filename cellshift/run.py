@@ -63,7 +63,7 @@ def benchmark(args):
             raise ValueError("Specify --dose-column and --dose together")
         if args.dose is None and not args.single_dose_confirmed:
             raise ValueError("Specify a fixed dose or confirm that the input has one dose per intervention")
-        dataset = load_h5ad(args.input, args.context, args.treatment, args.control, args.scale, args.dose_column, args.dose, args.layer)
+        dataset = load_h5ad(args.input, args.context, args.treatment, args.control, args.scale, args.dose_column, args.dose, args.layer, args.batch_column)
         with args.input.open("rb") as source:
             digest = hashlib.file_digest(source, "sha256").hexdigest()
     y, labels, sizes, contexts, state, genes = aggregate(*dataset, args.min_cells)
@@ -112,6 +112,8 @@ def benchmark(args):
     curves.append(pd.DataFrame({"signal": "Expected random retention", "coverage": coverage, "rmse": errors[test].mean()}))
     metrics_summary = metrics.groupby("model")[["rmse", "mae", "top50_mae", "top50_direction"]].mean()
     best = metrics_summary.rmse.idxmin()
+    control_delta = atlas.rmse.to_numpy() - score(preds["Control"][test], y[test])["rmse"]
+    all_curves = pd.concat(curves, ignore_index=True)
     orders = np.argsort(-np.abs(programs), axis=1)[:, :min(15, len(genes))]
     gene_programs = pd.DataFrame({"program": np.repeat(np.arange(rank) + 1, orders.shape[1]),
                                  "gene": genes[orders].ravel(),
@@ -125,7 +127,7 @@ def benchmark(args):
         return float(spearmanr(values, atlas.rmse).statistic)
 
     summary = {
-        "dataset": "Synthetic fixture" if args.synthetic else "Observed H5AD",
+        "dataset": "Synthetic fixture" if args.synthetic else args.dataset_name,
         "synthetic": args.synthetic, "source_sha256": digest, "seed": args.seed,
         "parameters": {name: str(value) if isinstance(value, Path) else value for name, value in vars(args).items()},
         "software": {name: importlib.metadata.version(name) for name in ("numpy", "pandas", "scipy", "scikit-learn", "jax", "h5py", "matplotlib")},
@@ -133,6 +135,10 @@ def benchmark(args):
         "counts": {name: int(np.sum(partition == name)) for name in np.unique(partition)},
         "ridge": ridge, "rank": rank, "ensemble_members": args.members, "best_model": best,
         "paired_delta": float(atlas.rmse_delta.mean()), "paired_interval": interval(atlas.rmse_delta.to_numpy(), args.seed),
+        "control_delta": float(control_delta.mean()),
+        "control_interval": interval(control_delta, args.seed),
+        "rank_correlations": {name: correlation(atlas[name]) for name in ("risk", "distance", "disagreement", "transfer_strength")},
+        "risk_coverage_area": all_curves.groupby("signal").rmse.mean().to_dict(),
         "flag_cutoff": cutoff, "large_error_cutoff": failure_cutoff,
         "flagged": int(flag.sum()), "coverage": float((~flag).mean()),
         "retained_rmse": float(atlas.loc[~flag, "rmse"].mean()) if (~flag).any() else None,
@@ -147,7 +153,7 @@ def benchmark(args):
     for name, frame in {
         "splits": meta, "pair_metrics": metrics, "benchmark": metrics_summary.reset_index(),
         "failure_atlas": atlas, "top_gene_errors": top_genes, "program_loadings": gene_programs,
-        "risk_coverage": pd.concat(curves, ignore_index=True),
+        "risk_coverage": all_curves,
         "context_metrics": metrics.groupby(["context", "model"], as_index=False)[["rmse", "top50_direction"]].mean(),
     }.items():
         frame.to_csv(args.out / f"{name}.csv", index=False)
@@ -166,11 +172,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--synthetic", action="store_true")
     mode.add_argument("--input", type=Path)
+    parser.add_argument("--dataset-name", default="Observed H5AD")
+    parser.add_argument("--source-url")
     parser.add_argument("--context")
     parser.add_argument("--treatment")
     parser.add_argument("--control", action="append")
     parser.add_argument("--scale", choices=["counts", "processed"])
     parser.add_argument("--layer")
+    parser.add_argument("--batch-column")
+    parser.add_argument("--feature-note")
     parser.add_argument("--dose-column")
     parser.add_argument("--dose")
     parser.add_argument("--single-dose-confirmed", action="store_true")

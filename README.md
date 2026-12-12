@@ -1,49 +1,54 @@
 # CellShift
 
-CellShift predicts a mean transcriptional response for a held-out cell context × perturbation pair and estimates the risk of a large prediction error before observing the response.
+A virtual cell that knows when it is wrong. CellShift predicts the mean transcriptional response for a held-out cell line × perturbation pair and tests whether a pre-outcome risk score identifies large errors.
 
-## Reproduce the demonstration
+[Results and interactive failure atlas](https://satviksaluja.github.io/CellShift/) · [Five-page research report](docs/CellShift-report.pdf) · [Fixed split](docs/splits.csv) · [Run manifest](docs/summary.json)
 
-Python 3.11 or later and a CPU are sufficient.
+## Results
+
+The sci-Plex3 benchmark held out **93 pairs** across A549, K562, and MCF7 at 10 µM. Vehicle expression was matched by cell line and batch. All metrics use the processed expression scale.
+
+| Predictor | Mean pair RMSE | Mean top-50 MAE | Top-50 sign accuracy |
+|---|---:|---:|---:|
+| Zero change | **0.0324** | 0.1536 | 0.000 |
+| Same-perturbation mean | 0.0386 | 0.1408 | 0.579 |
+| Additive | 0.0387 | 0.1291 | 0.670 |
+| Ridge | 0.0329 | 0.1315 | **0.689** |
+| Low-rank ensemble | 0.0337 | **0.1173** | 0.659 |
+
+The ensemble improved on same-perturbation transfer by **0.0049 RMSE** on average (paired bootstrap 95% interval for ensemble minus transfer mean, **−0.0072 to −0.0025**). Zero change had the lowest overall RMSE. The ensemble had the lowest error on the 50 strongest observed responses per pair.
+
+Calibrated risk ranked error with Spearman **ρ = 0.786**, compared with **0.774** for disagreement alone and **0.194** for baseline distance. The fixed calibration threshold retained **65 of 93** test pairs. Retained mean RMSE was **0.0223** and flagged mean RMSE was **0.0602**. Calibration caught **18 of 23** large-error pairs. The modest gap over disagreement alone limits the evidence for combining signals on this split.
+
+In the largest relative failure, A549 exposed to FLLL32, the ensemble overestimated the observed positive SQSTM1 shift. The atlas links the aggregate error to the measured and predicted gene-level effects.
+
+## Reproduce
+
+Python 3.12 and a CPU are sufficient.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+./scripts/reproduce-sciplex3.sh
+```
+
+The script downloads the pinned 803 MB [sci-Plex3 release](https://huggingface.co/datasets/Angione-Lab/scFATE-datasets/tree/7ab32efe87b96222954bc63d4ea4f3cdbb95f5ca/sciplex3), verifies its SHA-256, and regenerates the report, webpage, split, test predictions, and analysis tables under `runs/sciplex3/`. Exact package versions for the checked run are in [the manifest](docs/summary.json).
+
+For a quick end-to-end check without a download, use the clearly labeled synthetic fixture.
+
+```sh
 python -m cellshift.run --synthetic --out runs/synthetic
 ```
 
-Open `runs/synthetic/site/index.html` for the interactive failure atlas and `runs/synthetic/CellShift-report.pdf` for the five-page report. The demonstration uses a deterministic synthetic interaction model. Its metrics describe the fixture.
+For another H5AD, use `python -m cellshift.run --inspect FILE` and `python -m cellshift.run --help`. Specify the context, perturbation, vehicle labels, and expression scale. Provide a fixed dose or confirm that the input is already restricted to one dose per intervention. Use a single time window per run.
 
-## Run measured expression data
+## Evaluation
 
-The proposed first external benchmark is the curated [sci-Plex3 H5AD release](https://zenodo.org/records/14607156), based on [Srivatsan et al.](https://doi.org/10.1126/science.aax6234). The downloader checks the Zenodo archive checksum before installing the H5AD.
+- **Split.** Withhold complete pairs. Each withheld compound remains represented in another training cell line. The fixed seed assigns 370 training, 46 tuning, 46 calibration, and 93 test pairs. The three held-out partitions use distinct compound identities.
+- **Models.** Fit PCA to vehicle cells only. Compare zero change, same-perturbation transfer, additive regression, ridge regression, and an eight-member JAX ensemble that gates perturbation embeddings by the baseline state in an eight-dimensional response basis. Select ridge settings and ensemble rank using tuning pairs.
+- **Reliability.** Learn error risk from disagreement, baseline distance, and transferred response magnitude on calibration pairs. Freeze the threshold before testing. Compare risk–coverage curves with each individual signal and random retention.
+- **Limitations.** The release provides 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on that panel, this split, and these three cell lines. The benchmark estimates mean response transfer with available vehicle profiles. Entirely new cell lines, new compounds, and external replication remain open.
 
-```sh
-python -m cellshift.run --download data/sciplex3.h5ad
-python -m cellshift.run --inspect data/sciplex3.h5ad
-```
-
-Use the observation keys and exact dose value shown by inspection. Check the release's preprocessing documentation to select the expression scale. Vehicle labels repeat with multiple `--control` options when needed. Specify `--layer` to use a named matrix layer.
-
-```sh
-python -m cellshift.run --input data/sciplex3.h5ad \
-    --context CONTEXT_COLUMN --treatment TREATMENT_COLUMN --control VEHICLE_LABEL \
-    --scale processed --dose-column DOSE_COLUMN --dose DOSE_VALUE \
-    --out runs/sciplex3
-```
-
-Use `--scale counts` for raw counts, or `--single-dose-confirmed` for input already restricted to a single dose per intervention. Supply a single matching experiment or time window per run. The primary benchmark treats the supplied context label as the unit of control matching.
-
-## Evaluation protocol
-
-- Hold out complete pairs. Each intervention contributes at most one held-out pair and remains represented in another training context. The seed fixes pair assignment. Tuning, calibration, and test contain distinct held-out intervention identities.
-- Encode target and source baselines using PCA fitted to vehicle cells. Use observed-minus-vehicle means as response vectors.
-- Compare zero change, same-perturbation mean transfer, additive regression, tuned ridge, and a JAX low-rank gated ensemble. Select ridge settings and rank by tuning RMSE.
-- Fit a risk model on calibration pairs using ensemble disagreement, nearest same-perturbation source distance, and transferred response magnitude. Fix the abstention threshold on calibration pairs.
-- Evaluate macro pair RMSE and MAE, top-response error and sign accuracy, context-specific error, risk–coverage, and paired bootstrap intervals. Use observed responses for evaluation-time gene ranking only.
-
-Each run emits fixed split membership, test predictions, benchmark metrics, a failure atlas, gene-level errors, example program loadings, figures, dependency versions, a PDF report, and a static interactive site. The manifest records the input SHA-256 for H5AD runs. The site works locally and can be served by any static host.
-
-CellShift is an independent experiment motivated by [MVCBench](https://www.nature.com/articles/s41467-026-80303-3) and [Benchmarking algorithms for generalizable single-cell perturbation response prediction](https://www.nature.com/articles/s41592-025-02980-0). Biological conclusions require a measured-data run. The benchmark covers within-dataset pair transfer with available vehicle profiles.
+CellShift is an independent experiment motivated by [MVCBench](https://www.nature.com/articles/s41467-026-80303-3) and [Wei et al.'s context generalization benchmark](https://www.nature.com/articles/s41592-025-02980-0). The underlying sci-Plex experiment is from [Srivatsan et al.](https://doi.org/10.1126/science.aax6234).

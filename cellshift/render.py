@@ -66,7 +66,7 @@ def fmt(value):
     return "Unavailable" if value is None or pd.isna(value) else f"{value:.4f}"
 
 
-def make_report(root, summary, table, atlas):
+def make_report(root, summary, table, atlas, top_genes):
     dataset_description = (
         "Synthetic fixture. Every number and figure in this report comes from simulated data. "
         "The simulation exercises the benchmark and supports no biological conclusion."
@@ -74,7 +74,19 @@ def make_report(root, summary, table, atlas):
         "Observed data supplied through H5AD. Results apply to the dataset, expression scale, controls "
         "and intervention filter recorded in the run manifest."
     )
+    source_url = summary["parameters"].get("source_url")
+    provenance = [f"Dataset release: {source_url}"] if source_url else []
+    feature_note = summary["parameters"].get("feature_note")
+    batch = summary["parameters"].get("batch_column")
+    matching = (
+        f"Vehicle expression is matched by cell line and {batch}, then weighted by treated cell counts across batches."
+        if batch else "Vehicle expression is matched within the target context."
+    )
     low, high = summary["paired_interval"]
+    control_low, control_high = summary["control_interval"]
+    signals = summary["rank_correlations"]
+    area = summary["risk_coverage_area"]
+    top_model = table.sort_values("top50_mae").iloc[0]
     counts = ", ".join(f"{key} {value}" for key, value in sorted(summary["counts"].items()))
     context_names = ", ".join(sorted(summary["controls_by_context"]))
     worst = atlas.nlargest(3, "rmse_delta")
@@ -83,6 +95,14 @@ def make_report(root, summary, table, atlas):
         f"flagged {'yes' if r.flagged else 'no'}."
         for r in worst.itertuples()
     ]
+    largest = worst.iloc[0]
+    genes = top_genes[(top_genes.context == largest.context) & (top_genes.perturbation == largest.perturbation)]
+    example = genes.assign(error=(genes.observed_effect - genes.predicted_effect).abs()).nlargest(1, "error").iloc[0]
+    gene_example = (
+        f"For {largest.context} / {largest.perturbation}, {example.gene} shifted by "
+        f"{example.observed_effect:+.3f}. The ensemble predicted {example.predicted_effect:+.3f} "
+        f"and the transfer mean predicted {example.transfer_effect:+.3f} on the same expression scale."
+    )
     pages = [
         ("CellShift", [
             "A virtual cell that knows when it is wrong",
@@ -95,7 +115,11 @@ def make_report(root, summary, table, atlas):
             f"This run used {summary['genes']} expression features across {context_names}. Pair counts were {counts}. "
             f"The lowest mean test RMSE belonged to {summary['best_model']}.",
             f"The ensemble minus same-perturbation mean RMSE difference was {summary['paired_delta']:+.4f}. "
-            f"The paired bootstrap 95% interval was [{low:+.4f}, {high:+.4f}].",
+            f"The paired bootstrap 95% interval was [{low:+.4f}, {high:+.4f}]. "
+            f"Against zero change, the difference was {summary['control_delta']:+.4f} "
+            f"[{control_low:+.4f}, {control_high:+.4f}]. "
+            f"{top_model.model} had the lowest top-50 MAE ({top_model.top50_mae:.4f}).",
+            *provenance,
             "Li et al. MVCBench. Nature Communications (2026). doi:10.1038/s41467-026-80303-3",
             "Benchmarking algorithms for generalizable single-cell perturbation response prediction. "
             "Nature Methods. doi:10.1038/s41592-025-02980-0",
@@ -106,7 +130,7 @@ def make_report(root, summary, table, atlas):
             "Pair eligibility uses cell counts and metadata. Each retained intervention condition contributes equally to metrics.",
             "For raw counts, each cell is library-normalized to 10,000 counts and log1p transformed. "
             "The outcome is the mean treated expression vector minus the mean matched vehicle vector in the target context. "
-            "Processed inputs retain their supplied expression scale.",
+            "Processed inputs retain their supplied expression scale. " + matching,
             "PCA fits exclusively on matched control cells. The mean control vector from each context is mapped into that "
             "basis. Target-context control observations are available at prediction time.",
             "The control predictor outputs zero change. The transfer mean averages available training responses to the same "
@@ -138,6 +162,9 @@ def make_report(root, summary, table, atlas):
             f"{fmt(summary['distance_spearman'])} for baseline distance alone. The flagging rule retained "
             f"{summary['coverage']:.0%} of pairs with mean RMSE {fmt(summary['retained_rmse'])}. "
             f"Flagged pairs had mean RMSE {fmt(summary['flagged_rmse'])}.",
+            f"Disagreement alone gave Spearman {fmt(signals['disagreement'])}. Transferred response magnitude gave "
+            f"{fmt(signals['transfer_strength'])}. Area under the discrete risk–coverage curve was "
+            f"{fmt(area['Calibrated risk'])} for calibrated risk and {fmt(area['Ensemble disagreement'])} for disagreement.",
             f"Flag precision was {fmt(summary['flag_precision'])}, recall was {fmt(summary['flag_recall'])}, "
             f"and test large-error prevalence was {fmt(summary['large_error_prevalence'])}. "
             "Random retention has expected mean RMSE equal to the full test mean at each coverage.",
@@ -146,11 +173,13 @@ def make_report(root, summary, table, atlas):
             "The atlas shows error relative to the same-perturbation mean. A positive difference identifies "
             "pairs where the ensemble produced larger RMSE. Crosses show predictions marked unreliable before evaluation.",
             *examples,
+            gene_example,
             "The accompanying tables link each pair to its largest observed expression changes and predicted directions. "
             "High-loading genes from one ensemble member support inspection of its statistical programs.",
             "Cell-type and cell-line conclusions are conditional on the input data. The design evaluates mean expression "
             "shifts. It leaves single-cell distributions, entirely new interventions, external datasets, independent "
-            "batch replication and causal program validation open.",
+            "batch replication and causal program validation open. Baseline distance has limited resolution with three cell lines.",
+            *([feature_note] if feature_note else []),
             "Reproducibility files include the partition manifest, all pair metrics, test prediction arrays, "
             "calibration summary, gene-level errors, program loadings, dependency versions and the observed input hash when applicable.",
         ], "atlas.png"),
@@ -178,7 +207,9 @@ def make_report(root, summary, table, atlas):
 def make_site(root, summary, table, atlas):
     site = root / "site"
     site.mkdir(exist_ok=True)
-    for name in ("atlas.png", "contexts.png", "reliability.png", "benchmark.csv", "failure_atlas.csv", "splits.csv", "summary.json", "CellShift-report.pdf"):
+    for name in ("atlas.png", "contexts.png", "reliability.png", "benchmark.csv", "failure_atlas.csv",
+                 "splits.csv", "summary.json", "top_gene_errors.csv", "program_loadings.csv",
+                 "risk_coverage.csv", "context_metrics.csv", "CellShift-report.pdf"):
         shutil.copy2(root / name, site / name)
     template = Path(__file__).with_name("site.html").read_text()
     stats = table.sort_values("rmse").rename(columns={
@@ -203,6 +234,8 @@ def make_site(root, summary, table, atlas):
         "NTEST": str(summary["counts"]["test"]), "COVERAGE": f'{summary["coverage"]:.0%}',
         "RETAINED": fmt(summary["retained_rmse"]), "RHO": fmt(summary["spearman"]),
         "DELTA": f'{summary["paired_delta"]:+.4f} [{low:+.4f}, {high:+.4f}]',
+        "FLAGGED": fmt(summary["flagged_rmse"]),
+        "FEATURE_NOTE": summary["parameters"].get("feature_note") or "",
     }
     for name, value in fields.items():
         template = template.replace(f"@@{name}@@", html.escape(value))
@@ -217,5 +250,5 @@ def render(root):
     curves = pd.read_csv(root / "risk_coverage.csv")
     context = pd.read_csv(root / "context_metrics.csv")
     charts(root, atlas, curves, context, summary["synthetic"])
-    make_report(root, summary, table, atlas)
+    make_report(root, summary, table, atlas, pd.read_csv(root / "top_gene_errors.csv"))
     make_site(root, summary, table, atlas)

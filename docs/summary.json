@@ -1,25 +1,31 @@
 {
-  "dataset": "Synthetic fixture",
-  "synthetic": true,
-  "source_sha256": null,
+  "dataset": "sci-Plex3",
+  "synthetic": false,
+  "source_sha256": "3d28f89add1e0a0feb8f50fcb8516fd374b08680ab265721289f0feb32431ef3",
   "seed": 20261211,
   "parameters": {
     "download": null,
     "inspect": null,
-    "synthetic": true,
-    "input": null,
-    "context": null,
-    "treatment": null,
-    "control": null,
-    "scale": null,
+    "synthetic": false,
+    "input": "data/sciplex3-scfate.h5ad",
+    "dataset_name": "sci-Plex3",
+    "source_url": "https://huggingface.co/datasets/Angione-Lab/scFATE-datasets/tree/7ab32efe87b96222954bc63d4ea4f3cdbb95f5ca/sciplex3",
+    "context": "cell_type",
+    "treatment": "condition",
+    "control": [
+      "control"
+    ],
+    "scale": "processed",
     "layer": null,
-    "dose_column": null,
-    "dose": null,
+    "batch_column": "batch",
+    "feature_note": "The source release supplies 2,000 preselected highly variable genes. Its upstream feature selection may include held-out observations. Results are conditional on the published feature panel.",
+    "dose_column": "dose_character",
+    "dose": "10000",
     "single_dose_confirmed": false,
     "seed": 20261211,
     "min_cells": 20,
     "members": 8,
-    "out": "runs/synthetic"
+    "out": "runs/sciplex3"
   },
   "software": {
     "numpy": "2.5.3",
@@ -30,18 +36,17 @@
     "h5py": "3.16.0",
     "matplotlib": "3.11.2"
   },
-  "genes": 180,
+  "genes": 2000,
   "controls_by_context": {
-    "Sim-A": 80,
-    "Sim-B": 80,
-    "Sim-C": 80,
-    "Sim-D": 80
+    "A549": 3287,
+    "K562": 3359,
+    "MCF7": 6358
   },
   "counts": {
-    "calibration": 22,
-    "test": 46,
-    "train": 270,
-    "tune": 22
+    "calibration": 46,
+    "test": 93,
+    "train": 370,
+    "tune": 46
   },
   "ridge": {
     "alpha": 0.1,
@@ -49,22 +54,40 @@
   },
   "rank": 8,
   "ensemble_members": 8,
-  "best_model": "Low-rank ensemble",
-  "paired_delta": -0.0707603245973587,
+  "best_model": "Control",
+  "paired_delta": -0.0048628501712426764,
   "paired_interval": [
-    -0.09019279293715954,
-    -0.05187713280320167
+    -0.007201373127757301,
+    -0.002548304765473345
   ],
-  "flag_cutoff": 0.2727838456630707,
-  "large_error_cutoff": 0.3104138672351837,
-  "flagged": 9,
-  "coverage": 0.8043478260869565,
-  "retained_rmse": 0.2302868515253067,
-  "flagged_rmse": 0.3419044017791748,
-  "flag_precision": 0.5555555555555556,
-  "flag_recall": 0.5,
-  "large_error_prevalence": 0.21739130434782608,
-  "average_precision": 0.4949652156628901,
-  "spearman": 0.24477335800185013,
-  "distance_spearman": 0.1364281161196255
+  "control_delta": 0.0013021637338175279,
+  "control_interval": [
+    -0.0011240240276106325,
+    0.003957651196572946
+  ],
+  "rank_correlations": {
+    "risk": 0.7862194503297424,
+    "distance": 0.19413400471341732,
+    "disagreement": 0.7739548208051087,
+    "transfer_strength": 0.6891617677777445
+  },
+  "risk_coverage_area": {
+    "Baseline distance": 0.03131920184256219,
+    "Calibrated risk": 0.020298255028299322,
+    "Ensemble disagreement": 0.02056317309351934,
+    "Expected random retention": 0.03370883634747633,
+    "Transferred effect magnitude": 0.021457263551686086
+  },
+  "flag_cutoff": 0.03804394012009585,
+  "large_error_cutoff": 0.04373552424979037,
+  "flagged": 28,
+  "coverage": 0.6989247311827957,
+  "retained_rmse": 0.022298881552003665,
+  "flagged_rmse": 0.06019623140839501,
+  "flag_precision": 0.6428571428571429,
+  "flag_recall": 0.782608695652174,
+  "large_error_prevalence": 0.24731182795698925,
+  "average_precision": 0.8214107259896952,
+  "spearman": 0.7862194503297424,
+  "distance_spearman": 0.19413400471341732
 }

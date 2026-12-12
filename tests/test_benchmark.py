@@ -38,6 +38,14 @@ class DesignTests(unittest.TestCase):
         for name in before:
             np.testing.assert_allclose(before[name], after[name])
 
+    def test_batch_matching_removes_vehicle_batch_offset(self):
+        matrix = np.array([[1.], [8.], [10.], [2.], [7.], [9.]], dtype=np.float32)
+        contexts = np.array(["A", "A", "A", "B", "B", "B"])
+        treatments = np.array(["vehicle", "vehicle", "drug", "vehicle", "vehicle", "drug"])
+        batches = np.array(["1", "2", "2", "1", "2", "2"])
+        effects, *_ = aggregate(matrix, contexts, treatments, treatments == "vehicle", np.array(["gene"]), batches, 1)
+        np.testing.assert_allclose(effects, [[2.], [2.]])
+
     def test_scores_and_risk_curve(self):
         y = np.array([[0., 1., -2.], [0., 0., 0.]])
         result = score(np.array([[0., 1., 2.], [0., 0., 0.]]), y)
@@ -67,9 +75,10 @@ class H5ADTests(unittest.TestCase):
                 data.attrs["shape"] = matrix.shape
                 for key in ("data", "indices", "indptr"):
                     data[key] = getattr(matrix, key)
-            x, context, treatment, controls, genes = load_h5ad(
+            x, context, treatment, controls, genes, batch = load_h5ad(
                 path, "line", "treatment", ["dmso"], "counts", "dose", "1",
             )
+        self.assertIsNone(batch)
         np.testing.assert_array_equal(context, ["A", "A", "B"])
         np.testing.assert_array_equal(treatment, ["DMSO", "drug", "DMSO"])
         np.testing.assert_array_equal(controls, [True, False, True])

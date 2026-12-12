@@ -56,7 +56,7 @@ def read_matrix(node):
     raise ValueError(f"Unsupported H5AD matrix encoding: {encoding}")
 
 
-def load_h5ad(path, context_col, treatment_col, controls, scale, dose_col=None, dose=None, layer=None):
+def load_h5ad(path, context_col, treatment_col, controls, scale, dose_col=None, dose=None, layer=None, batch_col=None):
     with h5py.File(path) as file:
         obs = file["obs"]
         if context_col not in obs or treatment_col not in obs:
@@ -68,6 +68,9 @@ def load_h5ad(path, context_col, treatment_col, controls, scale, dose_col=None, 
         if dose_col is not None:
             doses = strings(obs[dose_col])
             keep &= control | (doses == dose)
+        batch = strings(obs[batch_col]) if batch_col else None
+        if batch_col and (batch[keep] == "").any():
+            raise ValueError("Selected cells have missing batch labels")
         genes = strings(file["var"][file["var"].attrs.get("_index", "_index")])
         matrix = read_matrix(file["X"] if layer is None else file["layers"][layer])
     matrix = matrix[keep].astype(np.float32)
@@ -84,10 +87,10 @@ def load_h5ad(path, context_col, treatment_col, controls, scale, dose_col=None, 
             np.log1p(matrix.data, out=matrix.data)
         else:
             matrix = np.log1p(matrix * factors[:, None])
-    return matrix, context[keep], treatment[keep], control[keep], genes
+    return matrix, context[keep], treatment[keep], control[keep], genes, batch[keep] if batch_col else None
 
 
-def aggregate(matrix, context, treatment, control, genes, min_cells):
+def aggregate(matrix, context, treatment, control, genes, batch, min_cells):
     contexts = np.unique(context)
     if len(contexts) < 2:
         raise ValueError("At least two contexts are required")
@@ -105,13 +108,25 @@ def aggregate(matrix, context, treatment, control, genes, min_cells):
     states = encoder.transform(baselines)
     states /= max(float(np.sqrt(np.mean(states**2))), 1e-8)
     effects, labels, sizes = [], [], []
-    for index, name in enumerate(contexts):
-        for drug in np.unique(treatment[(context == name) & ~control]):
-            group = (context == name) & (treatment == drug) & ~control
-            if group.sum() >= min_cells:
-                effects.append(np.asarray(matrix[group].mean(axis=0)).ravel() - baselines[index])
-                labels.append((name, drug))
-                sizes.append(group.sum())
+    for name in contexts:
+        in_context = context == name
+        strata = np.unique(batch[in_context]) if batch is not None else [None]
+        masks = [in_context if value is None else in_context & (batch == value) for value in strata]
+        controls = []
+        for mask in masks:
+            reference = mask & control
+            if not reference.any():
+                raise ValueError(f"Missing matched vehicle cells in a batch for {name}")
+            controls.append(np.asarray(matrix[reference].mean(axis=0)).ravel())
+        for drug in np.unique(treatment[in_context & ~control]):
+            group = in_context & (treatment == drug) & ~control
+            n_treated = group.sum()
+            if n_treated < min_cells:
+                continue
+            reference = sum((group & mask).sum() * mean for mask, mean in zip(masks, controls))
+            effects.append(np.asarray(matrix[group].mean(axis=0)).ravel() - reference / n_treated)
+            labels.append((name, drug))
+            sizes.append(n_treated)
     if not labels:
         raise ValueError("No treated pairs meet the cell-count threshold")
     return np.asarray(effects), np.asarray(labels), np.asarray(sizes), contexts, states, genes
@@ -139,4 +154,4 @@ def fixture():
             context.extend([name] * n)
             treatment.extend(["vehicle" if i == -1 else f"Sim-{i:03d}"] * n)
             is_control.extend([i == -1] * n)
-    return np.concatenate(matrix), np.asarray(context), np.asarray(treatment), np.asarray(is_control), genes
+    return np.concatenate(matrix), np.asarray(context), np.asarray(treatment), np.asarray(is_control), genes, None
