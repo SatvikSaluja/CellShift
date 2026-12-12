@@ -1,0 +1,554 @@
+context,perturbation,partition,cells
+B cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,test,225
+B cells,ABT-199 (GDC-0199),train,30
+B cells,AMD-070 (hydrochloride),train,219
+B cells,AT 7867,train,348
+B cells,AT13387,train,194
+B cells,AVL-292,train,283
+B cells,AZ628,train,228
+B cells,AZD-8330,train,308
+B cells,AZD3514,tune,244
+B cells,AZD4547,test,281
+B cells,Alogliptin,train,226
+B cells,Amiodarone,train,255
+B cells,Atorvastatin,tune,267
+B cells,Azacitidine,train,269
+B cells,BAY 61-3606,test,203
+B cells,BAY 87-2243,train,260
+B cells,BI-D1870,train,246
+B cells,BMS-265246,test,409
+B cells,BMS-536924,train,201
+B cells,BMS-777607,test,272
+B cells,BX 912,train,218
+B cells,Bosutinib,train,222
+B cells,Buspirone,test,299
+B cells,CC-401,train,303
+B cells,CEP-37440,train,337
+B cells,CGM-097,train,243
+B cells,CHIR-99021,train,288
+B cells,Cabozantinib,train,313
+B cells,Canertinib,train,306
+B cells,Ceritinib,train,285
+B cells,Chlorpheniramine,train,294
+B cells,Clemastine,train,324
+B cells,Clomipramine,train,236
+B cells,Clotrimazole,train,257
+B cells,Colchicine,train,147
+B cells,Colforsin,train,223
+B cells,Crizotinib,test,215
+B cells,Dactolisib,train,209
+B cells,Dasatinib,calibration,174
+B cells,Decitabine,test,246
+B cells,Defactinib,train,260
+B cells,Desloratadine,train,258
+B cells,Disulfiram,train,190
+B cells,Dovitinib,calibration,261
+B cells,Doxorubicin,train,185
+B cells,FK 866,test,228
+B cells,Flutamide,train,215
+B cells,Foretinib,train,247
+B cells,GLPG0634,train,278
+B cells,GO-6976,train,230
+B cells,GSK-1070916,tune,276
+B cells,GSK256066,train,270
+B cells,GW843682X,train,282
+B cells,Ganetespib (STA-9090),train,238
+B cells,HMN-214,train,359
+B cells,HYDROXYUREA,train,235
+B cells,I-BET151,train,173
+B cells,IKK Inhibitor VII,train,180
+B cells,IMD-0354,train,132
+B cells,IN1451,train,81
+B cells,Idelalisib,train,240
+B cells,Imatinib,train,252
+B cells,Isoniazid,train,242
+B cells,Ixabepilone,tune,276
+B cells,K-02288,test,231
+B cells,Ketoconazole,train,237
+B cells,LDN 193189,train,292
+B cells,LY2090314,train,228
+B cells,Lamivudine,train,232
+B cells,Lapatinib,test,334
+B cells,Linagliptin,train,221
+B cells,MGCD-265,train,243
+B cells,MK-5108,calibration,280
+B cells,Masitinib,calibration,268
+B cells,Methotrexate,test,367
+B cells,Midostaurin,train,207
+B cells,Mometasone Furoate,train,182
+B cells,Mubritinib (TAK 165),train,236
+B cells,Navitoclax,train,50
+B cells,Nefazodone,train,185
+B cells,Nilotinib,train,203
+B cells,O-Demethylated Adapalene,train,255
+B cells,OSI-930,test,264
+B cells,Oxybenzone,tune,249
+B cells,PD-0325901,test,262
+B cells,PF-03814735,train,251
+B cells,PF-04691502,test,177
+B cells,PRT-062607,train,225
+B cells,Palbociclib,train,244
+B cells,Penfluridol,train,259
+B cells,Perhexiline,train,226
+B cells,Phenylbutazone,calibration,313
+B cells,Pitavastatin Calcium,train,281
+B cells,Pomalidomide,train,291
+B cells,Porcn Inhibitor III,train,282
+B cells,Prednisolone,train,226
+B cells,Proscillaridin A;Proscillaridin-A,train,371
+B cells,Protriptyline,train,220
+B cells,Quizartinib,train,309
+B cells,R428,train,219
+B cells,RG7090,train,268
+B cells,RG7112,train,341
+B cells,RN-486,test,226
+B cells,RVX-208,train,242
+B cells,Raloxifene,train,234
+B cells,Resminostat,train,259
+B cells,Ricolinostat,test,295
+B cells,Riociguat,train,256
+B cells,Ruxolitinib,train,205
+B cells,SB525334,test,256
+B cells,SCH-58261,train,265
+B cells,SLx-2119,tune,292
+B cells,STK219801,test,279
+B cells,Saracatinib,train,253
+B cells,Scriptaid,train,247
+B cells,Selumetinib,train,254
+B cells,Sgc-cbp30,train,267
+B cells,Sunitinib,train,242
+B cells,TGX 221,train,269
+B cells,TIE2 Kinase Inhibitor,train,273
+B cells,TL_HRAS26,calibration,217
+B cells,TPCA-1,train,217
+B cells,TR-14035,train,254
+B cells,Tacalcitol,train,258
+B cells,Tamatinib,tune,247
+B cells,Tipifarnib,train,235
+B cells,Tivantinib,test,217
+B cells,Tivozanib,train,231
+B cells,Topotecan,train,314
+B cells,Tosedostat,test,219
+B cells,Trametinib,train,309
+B cells,UNII-BXU45ZH6LI,train,98
+B cells,Vandetanib,train,219
+B cells,Vanoxerine,train,244
+B cells,Vardenafil,train,245
+B cells,Vorinostat,train,227
+B cells,YK 4-279,train,270
+Myeloid cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,29
+Myeloid cells,ABT-199 (GDC-0199),test,402
+Myeloid cells,ABT737,train,228
+Myeloid cells,AMD-070 (hydrochloride),tune,242
+Myeloid cells,AT 7867,train,367
+Myeloid cells,AVL-292,train,133
+Myeloid cells,AZ628,train,77
+Myeloid cells,AZD-8330,test,109
+Myeloid cells,AZD3514,train,229
+Myeloid cells,AZD4547,train,234
+Myeloid cells,Alogliptin,train,259
+Myeloid cells,Amiodarone,test,256
+Myeloid cells,Atorvastatin,train,258
+Myeloid cells,Azacitidine,train,327
+Myeloid cells,BAY 61-3606,train,177
+Myeloid cells,BAY 87-2243,tune,242
+Myeloid cells,BI-D1870,train,262
+Myeloid cells,BMS-265246,train,432
+Myeloid cells,BMS-536924,train,53
+Myeloid cells,BMS-777607,train,197
+Myeloid cells,BX 912,train,169
+Myeloid cells,Bosutinib,train,101
+Myeloid cells,Buspirone,train,460
+Myeloid cells,CC-401,test,363
+Myeloid cells,CEP-37440,train,422
+Myeloid cells,CGM-097,train,240
+Myeloid cells,CHIR-99021,calibration,254
+Myeloid cells,Cabozantinib,tune,292
+Myeloid cells,Canertinib,train,173
+Myeloid cells,Ceritinib,train,257
+Myeloid cells,Chlorpheniramine,test,269
+Myeloid cells,Clemastine,train,318
+Myeloid cells,Clomipramine,train,297
+Myeloid cells,Clotrimazole,train,281
+Myeloid cells,Colchicine,tune,262
+Myeloid cells,Colforsin,test,319
+Myeloid cells,Crizotinib,train,113
+Myeloid cells,Dactolisib,train,87
+Myeloid cells,Dasatinib,train,47
+Myeloid cells,Decitabine,train,266
+Myeloid cells,Defactinib,test,249
+Myeloid cells,Desloratadine,test,295
+Myeloid cells,Disulfiram,train,173
+Myeloid cells,Dovitinib,train,170
+Myeloid cells,Doxorubicin,train,129
+Myeloid cells,FK 866,train,195
+Myeloid cells,Flutamide,train,210
+Myeloid cells,Foretinib,train,85
+Myeloid cells,GLPG0634,train,171
+Myeloid cells,GO-6976,train,199
+Myeloid cells,GSK-1070916,train,319
+Myeloid cells,GSK256066,train,509
+Myeloid cells,GW843682X,calibration,299
+Myeloid cells,Ganetespib (STA-9090),test,29
+Myeloid cells,HMN-214,train,451
+Myeloid cells,HYDROXYUREA,train,221
+Myeloid cells,I-BET151,train,126
+Myeloid cells,IKK Inhibitor VII,train,67
+Myeloid cells,IMD-0354,test,140
+Myeloid cells,IN1451,calibration,158
+Myeloid cells,Idelalisib,train,129
+Myeloid cells,Imatinib,train,257
+Myeloid cells,Isoniazid,train,216
+Myeloid cells,Ixabepilone,train,255
+Myeloid cells,K-02288,train,328
+Myeloid cells,Ketoconazole,train,175
+Myeloid cells,LDN 193189,train,315
+Myeloid cells,LY2090314,calibration,397
+Myeloid cells,Lamivudine,train,229
+Myeloid cells,Lapatinib,train,358
+Myeloid cells,Linagliptin,calibration,228
+Myeloid cells,MGCD-265,train,226
+Myeloid cells,MK-5108,train,356
+Myeloid cells,Masitinib,train,312
+Myeloid cells,Methotrexate,train,423
+Myeloid cells,Midostaurin,calibration,233
+Myeloid cells,Mometasone Furoate,train,160
+Myeloid cells,Mubritinib (TAK 165),train,294
+Myeloid cells,Navitoclax,train,265
+Myeloid cells,Nefazodone,calibration,263
+Myeloid cells,Nilotinib,train,118
+Myeloid cells,O-Demethylated Adapalene,train,201
+Myeloid cells,OSI-930,train,330
+Myeloid cells,Oxybenzone,train,287
+Myeloid cells,PD-0325901,train,109
+Myeloid cells,PF-03814735,calibration,101
+Myeloid cells,PF-04691502,train,46
+Myeloid cells,PRT-062607,test,74
+Myeloid cells,Palbociclib,test,230
+Myeloid cells,Penfluridol,test,291
+Myeloid cells,Perhexiline,tune,60
+Myeloid cells,Phenylbutazone,train,321
+Myeloid cells,Pitavastatin Calcium,tune,260
+Myeloid cells,Pomalidomide,test,340
+Myeloid cells,Porcn Inhibitor III,train,317
+Myeloid cells,Prednisolone,train,271
+Myeloid cells,Proscillaridin A;Proscillaridin-A,test,153
+Myeloid cells,Protriptyline,train,268
+Myeloid cells,Quizartinib,train,271
+Myeloid cells,R428,train,207
+Myeloid cells,RG7090,calibration,296
+Myeloid cells,RG7112,train,462
+Myeloid cells,RN-486,train,221
+Myeloid cells,RVX-208,train,234
+Myeloid cells,Raloxifene,train,222
+Myeloid cells,Resminostat,tune,161
+Myeloid cells,Ricolinostat,train,345
+Myeloid cells,Riociguat,train,278
+Myeloid cells,Ruxolitinib,train,94
+Myeloid cells,SB525334,train,378
+Myeloid cells,SCH-58261,train,312
+Myeloid cells,SLx-2119,train,411
+Myeloid cells,STK219801,train,357
+Myeloid cells,Saracatinib,train,212
+Myeloid cells,Scriptaid,test,102
+Myeloid cells,Selumetinib,train,127
+Myeloid cells,Sgc-cbp30,test,306
+Myeloid cells,Sunitinib,train,198
+Myeloid cells,TGX 221,train,204
+Myeloid cells,TIE2 Kinase Inhibitor,train,308
+Myeloid cells,TL_HRAS26,train,208
+Myeloid cells,TPCA-1,train,43
+Myeloid cells,TR-14035,calibration,269
+Myeloid cells,Tacalcitol,train,400
+Myeloid cells,Tamatinib,train,45
+Myeloid cells,Tipifarnib,train,312
+Myeloid cells,Tivantinib,train,201
+Myeloid cells,Tivozanib,test,290
+Myeloid cells,Topotecan,train,324
+Myeloid cells,Tosedostat,train,240
+Myeloid cells,Trametinib,train,146
+Myeloid cells,UNII-BXU45ZH6LI,train,28
+Myeloid cells,Vandetanib,test,229
+Myeloid cells,Vanoxerine,tune,288
+Myeloid cells,Vardenafil,train,266
+Myeloid cells,Vorinostat,train,108
+Myeloid cells,YK 4-279,train,327
+NK cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,131
+NK cells,ABT-199 (GDC-0199),train,115
+NK cells,ABT737,train,54
+NK cells,AMD-070 (hydrochloride),train,116
+NK cells,AT 7867,train,151
+NK cells,AT13387,train,78
+NK cells,AVL-292,train,131
+NK cells,AZ628,train,109
+NK cells,AZD-8330,train,127
+NK cells,AZD3514,train,105
+NK cells,AZD4547,train,92
+NK cells,Alogliptin,test,122
+NK cells,Amiodarone,train,112
+NK cells,Atorvastatin,train,122
+NK cells,Azacitidine,train,117
+NK cells,BAY 61-3606,train,84
+NK cells,BAY 87-2243,train,114
+NK cells,BI-D1870,train,78
+NK cells,BMS-265246,train,129
+NK cells,BMS-387032,train,80
+NK cells,BMS-536924,calibration,119
+NK cells,BMS-777607,train,104
+NK cells,BX 912,test,102
+NK cells,Bosutinib,tune,111
+NK cells,Buspirone,train,147
+NK cells,CC-401,train,122
+NK cells,CEP-37440,tune,147
+NK cells,CGM-097,train,84
+NK cells,CHIR-99021,train,129
+NK cells,Cabozantinib,train,119
+NK cells,Canertinib,train,129
+NK cells,Ceritinib,train,131
+NK cells,Chlorpheniramine,train,127
+NK cells,Clemastine,test,134
+NK cells,Clomipramine,train,137
+NK cells,Clotrimazole,tune,121
+NK cells,Colchicine,train,100
+NK cells,Colforsin,train,120
+NK cells,Crizotinib,train,98
+NK cells,Dactolisib,test,115
+NK cells,Dasatinib,train,63
+NK cells,Decitabine,train,102
+NK cells,Defactinib,train,102
+NK cells,Desloratadine,train,111
+NK cells,Disulfiram,tune,103
+NK cells,Dovitinib,train,93
+NK cells,Doxorubicin,train,102
+NK cells,FK 866,train,100
+NK cells,Flutamide,train,77
+NK cells,Foretinib,tune,93
+NK cells,GLPG0634,train,121
+NK cells,GO-6976,train,100
+NK cells,GSK-1070916,train,138
+NK cells,GSK256066,test,140
+NK cells,GW843682X,train,110
+NK cells,Ganetespib (STA-9090),train,106
+NK cells,HMN-214,train,139
+NK cells,HYDROXYUREA,train,115
+NK cells,I-BET151,train,83
+NK cells,IKK Inhibitor VII,train,86
+NK cells,IMD-0354,train,65
+NK cells,IN1451,train,35
+NK cells,Idelalisib,calibration,98
+NK cells,Imatinib,test,83
+NK cells,Isoniazid,train,93
+NK cells,Ixabepilone,train,117
+NK cells,K-02288,train,126
+NK cells,Ketoconazole,train,84
+NK cells,LDN 193189,train,141
+NK cells,LY2090314,train,118
+NK cells,Lamivudine,tune,120
+NK cells,Lapatinib,train,139
+NK cells,Linagliptin,train,145
+NK cells,MGCD-265,tune,113
+NK cells,MK-5108,train,127
+NK cells,Masitinib,train,145
+NK cells,Methotrexate,train,157
+NK cells,Midostaurin,train,112
+NK cells,Mometasone Furoate,test,78
+NK cells,Mubritinib (TAK 165),train,99
+NK cells,Navitoclax,train,75
+NK cells,Nefazodone,train,96
+NK cells,Nilotinib,train,91
+NK cells,O-Demethylated Adapalene,train,105
+NK cells,OSI-930,train,157
+NK cells,Oxybenzone,train,107
+NK cells,PD-0325901,train,86
+NK cells,PF-03814735,train,119
+NK cells,PF-04691502,train,76
+NK cells,PRT-062607,train,110
+NK cells,Palbociclib,train,129
+NK cells,Penfluridol,train,111
+NK cells,Perhexiline,train,78
+NK cells,Phenylbutazone,train,128
+NK cells,Pitavastatin Calcium,train,138
+NK cells,Pomalidomide,train,135
+NK cells,Porcn Inhibitor III,calibration,125
+NK cells,Prednisolone,train,111
+NK cells,Proscillaridin A;Proscillaridin-A,train,100
+NK cells,Protriptyline,tune,124
+NK cells,Quizartinib,train,113
+NK cells,R428,test,69
+NK cells,RG7090,train,102
+NK cells,RG7112,test,139
+NK cells,RN-486,train,96
+NK cells,RVX-208,train,132
+NK cells,Raloxifene,train,108
+NK cells,Resminostat,train,111
+NK cells,Ricolinostat,train,103
+NK cells,Riociguat,train,125
+NK cells,Ruxolitinib,test,109
+NK cells,SB525334,train,123
+NK cells,SCH-58261,tune,94
+NK cells,SLx-2119,train,123
+NK cells,STK219801,train,124
+NK cells,Saracatinib,train,118
+NK cells,Scriptaid,train,107
+NK cells,Selumetinib,train,100
+NK cells,Sgc-cbp30,train,120
+NK cells,Sunitinib,calibration,108
+NK cells,TGX 221,calibration,105
+NK cells,TIE2 Kinase Inhibitor,calibration,133
+NK cells,TL_HRAS26,train,131
+NK cells,TPCA-1,test,88
+NK cells,TR-14035,train,153
+NK cells,Tacalcitol,test,98
+NK cells,Tamatinib,train,102
+NK cells,Tipifarnib,train,113
+NK cells,Tivantinib,train,92
+NK cells,Tivozanib,train,123
+NK cells,Topotecan,tune,130
+NK cells,Tosedostat,train,87
+NK cells,Trametinib,train,116
+NK cells,Vandetanib,train,123
+NK cells,Vanoxerine,train,116
+NK cells,Vardenafil,tune,98
+NK cells,Vorinostat,train,95
+NK cells,YK 4-279,train,132
+T cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,1182
+T cells,ABT-199 (GDC-0199),train,817
+T cells,ABT737,test,610
+T cells,AMD-070 (hydrochloride),train,914
+T cells,AT 7867,calibration,1126
+T cells,AT13387,test,942
+T cells,AVL-292,test,1153
+T cells,AZ628,test,965
+T cells,AZD-8330,train,960
+T cells,AZD3514,train,949
+T cells,AZD4547,train,926
+T cells,Alogliptin,train,959
+T cells,Alvocidib,train,45
+T cells,Amiodarone,train,998
+T cells,Atorvastatin,train,1091
+T cells,Azacitidine,test,1053
+T cells,BAY 61-3606,train,870
+T cells,BAY 87-2243,train,1102
+T cells,BI-D1870,test,965
+T cells,BMS-265246,train,1339
+T cells,BMS-387032,test,334
+T cells,BMS-536924,train,885
+T cells,BMS-777607,train,1088
+T cells,BX 912,train,753
+T cells,Bosutinib,train,778
+T cells,Buspirone,train,1090
+T cells,CC-401,train,1031
+T cells,CEP-37440,train,1158
+T cells,CGM-097,calibration,870
+T cells,CGP 60474,train,81
+T cells,CHIR-99021,train,1127
+T cells,Cabozantinib,train,1167
+T cells,Canertinib,calibration,1350
+T cells,Ceritinib,calibration,950
+T cells,Chlorpheniramine,train,1022
+T cells,Clemastine,train,977
+T cells,Clomipramine,test,1047
+T cells,Clotrimazole,train,1022
+T cells,Colchicine,train,704
+T cells,Colforsin,train,940
+T cells,Crizotinib,train,841
+T cells,Dactolisib,train,1056
+T cells,Dasatinib,train,780
+T cells,Decitabine,train,913
+T cells,Defactinib,train,1090
+T cells,Desloratadine,train,997
+T cells,Disulfiram,train,815
+T cells,Dovitinib,train,986
+T cells,Doxorubicin,tune,842
+T cells,FK 866,train,800
+T cells,Flutamide,calibration,723
+T cells,Foretinib,train,989
+T cells,GLPG0634,calibration,933
+T cells,GO-6976,test,911
+T cells,GSK-1070916,train,934
+T cells,GSK256066,train,1012
+T cells,GW843682X,train,1093
+T cells,Ganetespib (STA-9090),train,1234
+T cells,HMN-214,calibration,1388
+T cells,HYDROXYUREA,calibration,809
+T cells,I-BET151,test,824
+T cells,IKK Inhibitor VII,calibration,806
+T cells,IMD-0354,train,889
+T cells,IN1451,train,868
+T cells,Idelalisib,train,999
+T cells,Imatinib,train,904
+T cells,Isoniazid,calibration,931
+T cells,Ixabepilone,train,1182
+T cells,K-02288,train,1092
+T cells,Ketoconazole,tune,937
+T cells,LDN 193189,calibration,1190
+T cells,LY2090314,train,1127
+T cells,Lamivudine,train,827
+T cells,Lapatinib,train,1260
+T cells,Linagliptin,train,1006
+T cells,MGCD-265,train,1058
+T cells,MK-5108,train,1142
+T cells,Masitinib,train,1174
+T cells,Methotrexate,train,1331
+T cells,Midostaurin,train,752
+T cells,Mometasone Furoate,train,881
+T cells,Mubritinib (TAK 165),tune,1019
+T cells,Navitoclax,tune,904
+T cells,Nefazodone,train,877
+T cells,Nilotinib,tune,839
+T cells,O-Demethylated Adapalene,test,916
+T cells,OSI-930,train,1022
+T cells,Oxybenzone,train,1069
+T cells,PD-0325901,train,1049
+T cells,PF-03814735,train,902
+T cells,PF-04691502,train,747
+T cells,PRT-062607,train,938
+T cells,Palbociclib,train,970
+T cells,Penfluridol,train,1082
+T cells,Perhexiline,train,915
+T cells,Phenylbutazone,train,1220
+T cells,Pitavastatin Calcium,train,1095
+T cells,Pomalidomide,train,1183
+T cells,Porcn Inhibitor III,train,1176
+T cells,Prednisolone,test,1102
+T cells,Proscillaridin A;Proscillaridin-A,train,1167
+T cells,Protriptyline,train,1046
+T cells,Quizartinib,tune,957
+T cells,R428,train,925
+T cells,RG7090,train,1130
+T cells,RG7112,train,1144
+T cells,RN-486,train,991
+T cells,RVX-208,calibration,1036
+T cells,Raloxifene,tune,997
+T cells,Resminostat,train,1160
+T cells,Ricolinostat,train,1046
+T cells,Riociguat,tune,1198
+T cells,Ruxolitinib,train,938
+T cells,SB525334,train,1127
+T cells,SCH-58261,train,875
+T cells,SLx-2119,train,926
+T cells,STK219801,train,976
+T cells,Saracatinib,test,1089
+T cells,Scriptaid,train,1173
+T cells,Selumetinib,test,966
+T cells,Sgc-cbp30,train,969
+T cells,Sunitinib,train,924
+T cells,TGX 221,train,1011
+T cells,TIE2 Kinase Inhibitor,train,1142
+T cells,TL_HRAS26,train,930
+T cells,TPCA-1,train,933
+T cells,TR-14035,train,967
+T cells,Tacalcitol,train,1040
+T cells,Tamatinib,train,987
+T cells,Tipifarnib,test,892
+T cells,Tivantinib,train,960
+T cells,Tivozanib,train,1154
+T cells,Topotecan,train,1227
+T cells,Tosedostat,train,843
+T cells,Trametinib,test,1071
+T cells,UNII-BXU45ZH6LI,test,292
+T cells,Vandetanib,train,949
+T cells,Vanoxerine,train,891
+T cells,Vardenafil,train,946
+T cells,Vorinostat,test,1087
+T cells,YK 4-279,test,934

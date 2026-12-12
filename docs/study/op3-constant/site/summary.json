@@ -1,0 +1,133 @@
+{
+  "dataset": "OP3",
+  "synthetic": false,
+  "source_sha256": "e0df5ff494e58a48097220f3e0bbf9bd77b18d0245dd5de77a7e6d72e453051c",
+  "seed": 20261211,
+  "parameters": {
+    "download": null,
+    "inspect": null,
+    "synthetic": false,
+    "input": "data/op3-panel.h5",
+    "dataset_name": "OP3",
+    "source_url": null,
+    "context": "cell_type",
+    "treatment": "sm_name",
+    "control": [
+      "Dimethyl Sulfoxide"
+    ],
+    "scale": "processed",
+    "layer": null,
+    "batch_column": "batch",
+    "feature_note": "The OP3 count matrix was normalized per cell before selecting 1,000 genes by vehicle variance. Controls are matched by donor, plate and cell type.",
+    "holdout_context": null,
+    "dose_column": null,
+    "dose": null,
+    "single_dose_confirmed": true,
+    "representation": "constant",
+    "panel_size": 1000,
+    "distributions": true,
+    "gene_sets": null,
+    "permutations": 999,
+    "require_gpu": false,
+    "seed": 20261211,
+    "min_cells": 20,
+    "members": 8,
+    "out": "runs/full/op3-constant"
+  },
+  "software": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "jax": "0.11.2",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "genes": 1000,
+  "controls_by_context": {
+    "B cells": 4396,
+    "Myeloid cells": 5235,
+    "NK cells": 1957,
+    "T cells": 16864
+  },
+  "counts": {
+    "calibration": 34,
+    "test": 71,
+    "train": 414,
+    "tune": 34
+  },
+  "ridge": {
+    "alpha": 1.0,
+    "interaction_scale": 0.25,
+    "transfer_weight": 0.65
+  },
+  "rank": 32,
+  "ensemble_members": 8,
+  "best_model": "Ridge",
+  "paired_delta": -0.006643471513386228,
+  "paired_interval": [
+    -0.00818008584267441,
+    -0.005153103048497664
+  ],
+  "routing": {
+    "ensemble_pairs": 0,
+    "margin": null,
+    "delta": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "oracle_delta": -0.003918617626499172
+  },
+  "shrinkage_delta": -8.751795047512582e-05,
+  "shrinkage_interval": [
+    -0.002449266055837846,
+    0.002482189492480086
+  ],
+  "control_delta": -0.023461748576945538,
+  "control_interval": [
+    -0.030349277043121584,
+    -0.016697824826838188
+  ],
+  "rank_correlations": {
+    "risk": 0.6440979208584843,
+    "distance": null,
+    "disagreement": 0.5151240778001341,
+    "transfer_strength": 0.6734406438631791
+  },
+  "risk_coverage_area": {
+    "Baseline distance": 0.10495079443843389,
+    "Calibrated risk": 0.08003844796488103,
+    "Ensemble disagreement": 0.0831079951067269,
+    "Expected random retention": 0.10372676590209322,
+    "Transferred effect magnitude": 0.07916909138379573
+  },
+  "flag_cutoff": 0.10275795629591172,
+  "large_error_cutoff": 0.1094873976131048,
+  "flagged": 22,
+  "coverage": 0.6901408450704225,
+  "retained_rmse": 0.07829419309723762,
+  "flagged_rmse": 0.1603720416947262,
+  "flag_precision": 0.7727272727272727,
+  "flag_recall": 0.7727272727272727,
+  "large_error_prevalence": 0.30985915492957744,
+  "average_precision": 0.843501294515804,
+  "spearman": 0.6440979208584843,
+  "distance_spearman": null,
+  "negative_control": {
+    "observed_rmse": 0.10372676590209322,
+    "shuffled_mean_rmse": 0.14980487043403107,
+    "permutations": 999,
+    "p_lower": 0.001
+  },
+  "compute": {
+    "jax_backend": "cpu",
+    "device": "cpu",
+    "analysis_seconds": 24.02006809599999
+  },
+  "analysis_tables": [
+    "panel",
+    "states",
+    "distributions"
+  ]
+}

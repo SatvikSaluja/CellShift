@@ -89,7 +89,7 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
         "Pair eligibility uses cell counts and metadata. Each retained intervention condition contributes equally to metrics."
     )
     matching = (
-        f"Vehicle expression is matched by cell line and {batch}, then weighted by treated cell counts across batches."
+        f"Vehicle expression is matched by context and {batch}, then weighted by treated cell counts across batches."
         if batch else "Vehicle expression is matched within the target context."
     )
     low, high = summary["paired_interval"]
@@ -192,7 +192,7 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
             "High-loading genes from one ensemble member support inspection of its statistical programs.",
             "Cell-type and cell-line conclusions are conditional on the input data. The design evaluates mean expression "
             "shifts. It leaves single-cell distributions, entirely new interventions, external datasets, independent "
-            "batch replication and causal program validation open. Baseline distance has limited resolution with three cell lines.",
+            "batch replication and causal program validation open. Baseline distance has limited resolution with few contexts.",
             *([feature_note] if feature_note else []),
             "Reproducibility files include the partition manifest, all pair metrics, test prediction arrays, "
             "calibration summary, gene-level errors, program loadings, dependency versions and the observed input hash when applicable.",

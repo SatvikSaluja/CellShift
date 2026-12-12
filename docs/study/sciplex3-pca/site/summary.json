@@ -1,0 +1,132 @@
+{
+  "dataset": "sci-Plex3",
+  "synthetic": false,
+  "source_sha256": "3d28f89add1e0a0feb8f50fcb8516fd374b08680ab265721289f0feb32431ef3",
+  "seed": 20261211,
+  "parameters": {
+    "download": null,
+    "inspect": null,
+    "synthetic": false,
+    "input": "data/sciplex3-scfate.h5ad",
+    "dataset_name": "sci-Plex3",
+    "source_url": null,
+    "context": "cell_type",
+    "treatment": "condition",
+    "control": [
+      "control"
+    ],
+    "scale": "processed",
+    "layer": null,
+    "batch_column": "batch",
+    "feature_note": "The source panel was preselected upstream. Local variance selection uses controls only.",
+    "holdout_context": null,
+    "dose_column": "dose_character",
+    "dose": "10000",
+    "single_dose_confirmed": false,
+    "representation": "pca",
+    "panel_size": 1000,
+    "distributions": true,
+    "gene_sets": null,
+    "permutations": 999,
+    "require_gpu": false,
+    "seed": 20261211,
+    "min_cells": 20,
+    "members": 8,
+    "out": "runs/full/sciplex3-pca"
+  },
+  "software": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "jax": "0.11.2",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "genes": 1000,
+  "controls_by_context": {
+    "A549": 3287,
+    "K562": 3359,
+    "MCF7": 6358
+  },
+  "counts": {
+    "calibration": 46,
+    "test": 93,
+    "train": 370,
+    "tune": 46
+  },
+  "ridge": {
+    "alpha": 1.0,
+    "interaction_scale": 0.25,
+    "transfer_weight": 0.2
+  },
+  "rank": 8,
+  "ensemble_members": 8,
+  "best_model": "Shrunken transfer",
+  "paired_delta": -0.009494592470671203,
+  "paired_interval": [
+    -0.01361125080180371,
+    -0.0055778100273410755
+  ],
+  "routing": {
+    "ensemble_pairs": 16,
+    "margin": 0.0038831904374741328,
+    "delta": -0.00020434685009782178,
+    "interval": [
+      -0.0005076505813568845,
+      8.07565143468105e-05
+    ],
+    "oracle_delta": -0.0047569279591205636
+  },
+  "shrinkage_delta": 4.162565663763759e-06,
+  "shrinkage_interval": [
+    -0.0042949116044573325,
+    0.004368706128782436
+  ],
+  "control_delta": -0.0002967273789632417,
+  "control_interval": [
+    -0.004740700685647908,
+    0.0040959073376433735
+  ],
+  "rank_correlations": {
+    "risk": 0.8144340664259496,
+    "distance": 0.21884196894967045,
+    "disagreement": 0.7600190982065589,
+    "transfer_strength": 0.6914893617021276
+  },
+  "risk_coverage_area": {
+    "Baseline distance": 0.03922202240184725,
+    "Calibrated risk": 0.027425201793660783,
+    "Ensemble disagreement": 0.028435368924170576,
+    "Expected random retention": 0.04385656877176626,
+    "Transferred effect magnitude": 0.02951270183130509
+  },
+  "flag_cutoff": 0.056476616146998455,
+  "large_error_cutoff": 0.05728961358212158,
+  "flagged": 25,
+  "coverage": 0.7311827956989247,
+  "retained_rmse": 0.031706830259068314,
+  "flagged_rmse": 0.07690385752630466,
+  "flag_precision": 0.68,
+  "flag_recall": 0.7391304347826086,
+  "large_error_prevalence": 0.24731182795698925,
+  "average_precision": 0.7873699263266476,
+  "spearman": 0.8144340664259496,
+  "distance_spearman": 0.21884196894967045,
+  "negative_control": {
+    "observed_rmse": 0.04385656877176626,
+    "shuffled_mean_rmse": 0.060246520932514674,
+    "permutations": 999,
+    "p_lower": 0.001
+  },
+  "compute": {
+    "jax_backend": "cpu",
+    "device": "cpu",
+    "analysis_seconds": 5.397313588997349
+  },
+  "analysis_tables": [
+    "panel",
+    "states",
+    "distributions"
+  ]
+}

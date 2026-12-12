@@ -219,7 +219,7 @@ def benchmark(args):
         "context_metrics": metrics.groupby(["context", "model"], as_index=False)[["rmse", "top50_direction"]].mean(),
     }.items():
         frame.to_csv(args.out / f"{name}.csv", index=False)
-    np.savez_compressed(args.out / "test_predictions.npz", genes=genes, labels=labels[test], actual=y[test],
+    np.savez_compressed(args.out / "test_predictions.npz", genes=genes.astype(str), labels=labels[test].astype(str), actual=y[test],
                         **{name: prediction[test] for name, prediction in preds.items()})
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     from .render import render

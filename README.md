@@ -4,7 +4,15 @@ A virtual cell that knows when it is wrong. CellShift predicts the mean transcri
 
 [Results and interactive failure atlas](https://satviksaluja.github.io/CellShift/) · [Six-page research report](docs/CellShift-report.pdf) · [Fixed split](docs/splits.csv) · [Run manifest](docs/summary.json) · [Nine-run validation](docs/validation.csv)
 
-## Results
+## Two-dataset study
+
+[Study dashboard](https://satviksaluja.github.io/CellShift/study/) · [Study PDF](docs/study/Study.pdf) · [Paired intervals and CPU timings](docs/study/comparison.csv)
+
+The same representation change had opposite effects across datasets. Relative to PCA, the autoencoder lowered ensemble RMSE by **9.9% on sci-Plex3** and raised it by **4.7% on OP3**. The paired 95% intervals for the absolute differences were [−0.00713, −0.00200] and [+0.00134, +0.00964]. PCA gave the strongest observed error ranking on both datasets. In OP3 it identified **20 of 23** large errors among **22 flagged pairs**. The simplest constant-state ensemble had the lowest OP3 RMSE among the four ensembles. Ridge with a projected baseline achieved lower error still.
+
+Each dataset has its own fitted models, matched controls and 1,000-gene panel. OP3 uses four immune cell types and excludes two active positive controls. DMSO controls are matched within donor, plate and cell type. The study compares 93 and 71 held-out pairs respectively. One split per dataset and multiple exploratory comparisons limit inference.
+
+## Original sci-Plex3 results
 
 The sci-Plex3 benchmark held out **93 pairs** across A549, K562, and MCF7 at 10 µM. Vehicle expression was matched by cell line and batch. All metrics use the processed expression scale.
 
@@ -66,16 +74,23 @@ CellShift is an independent experiment motivated by [MVCBench](https://www.natur
 
 ## Expanded experiments
 
-The published nine runs use the original PCA protocol. The expanded study below is available for future runs. Its additional analyses have been checked on small fixtures only.
+The [representation study](https://satviksaluja.github.io/CellShift/study/) compares four encoders on sci-Plex3 and the [Open Problems PBMC dataset](https://openproblems.bio/benchmarks/perturbation_prediction/). We retrain on each dataset. The original nine runs above use the original 2,000-gene panel. The new analysis uses 1,000 control-selected genes per dataset and evaluates a separate question.
 
-Use the existing H5AD at `data/sciplex3-scfate.h5ad` and run from the repository root.
+The population analysis transfers 19 marginal quantile shifts from training contexts. It compares the transferred distribution with matched vehicle observations and scores both quantile and interquartile-range errors. It also reports descriptive errors by gene set using [Enrichr MSigDB Hallmark 2020](https://maayanlab.cloud/Enrichr/#libraries).
+
+Run from the repository root. The public inputs require approximately 4.4 GB plus working space.
 
 ```sh
-python -m cellshift.study scripts/study.json --out runs/expanded --list
-python -m cellshift.study scripts/study.json --out runs/expanded
+python scripts/prepare-study.py
+python -m cellshift.op3
+python -m cellshift.study scripts/study.json --out runs/full --list
+python -m cellshift.study scripts/study.json --out runs/full
+python -m cellshift.population runs/full/sciplex3-pca
+python -m cellshift.population runs/full/op3-pca
+python scripts/publish-study.py
 ```
 
-Open `runs/expanded/index.html` for a comparison and per-run dashboards. Use a fresh output directory for a new study. Add entries with distinct `id` values and their own H5AD command-line `args` in the JSON to repeat the benchmark independently on multiple datasets. Each entry needs a single time window and at least 20 transferable intervention identities. Each dataset trains its own models. Compare RMSE within a common panel and expression scale.
+Open `docs/study/index.html` for a comparison and per-run dashboards. Use a fresh output directory for a new study. Add entries with distinct `id` values and their own H5AD command-line `args` in the JSON to repeat the benchmark independently on multiple datasets. Each entry needs a single time window and at least 20 transferable intervention identities. Each dataset trains its own models. Compare RMSE within a common panel and expression scale.
 
 - `--panel-size 1000` ranks genes by control variance. Under `--holdout-context` this option excludes the target line from panel selection and encoder fitting. Its controls are still available at inference. The supplied feature universe can reflect upstream selection. See `panel.csv` for selected genes and variance.
 - `--representation` accepts PCA (`pca`), a seeded Gaussian projection (`projection`), a shallow tanh reconstruction network (`autoencoder`), or zero states (`constant`) to ablate context information. Each run writes `states.csv`. The autoencoder maps control means into its hidden layer.

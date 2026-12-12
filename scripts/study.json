@@ -1,14 +1,66 @@
 {
-  "representations": ["pca", "projection", "autoencoder", "constant"],
+  "representations": [
+    "pca",
+    "projection",
+    "autoencoder",
+    "constant"
+  ],
   "datasets": [
     {
       "id": "sciplex3",
       "args": [
-        "--input", "data/sciplex3-scfate.h5ad", "--context", "cell_type",
-        "--dataset-name", "sci-Plex3", "--treatment", "condition", "--control", "control",
-        "--scale", "processed", "--batch-column", "batch", "--dose-column", "dose_character",
-        "--dose", "10000", "--panel-size", "1000", "--distributions", "--permutations", "999",
-        "--feature-note", "The source panel was preselected upstream. Local variance selection uses controls only."
+        "--input",
+        "data/sciplex3-scfate.h5ad",
+        "--context",
+        "cell_type",
+        "--dataset-name",
+        "sci-Plex3",
+        "--treatment",
+        "condition",
+        "--control",
+        "control",
+        "--scale",
+        "processed",
+        "--batch-column",
+        "batch",
+        "--dose-column",
+        "dose_character",
+        "--dose",
+        "10000",
+        "--panel-size",
+        "1000",
+        "--distributions",
+        "--permutations",
+        "999",
+        "--feature-note",
+        "The source panel was preselected upstream. Local variance selection uses controls only."
+      ]
+    },
+    {
+      "id": "op3",
+      "args": [
+        "--input",
+        "data/op3-panel.h5",
+        "--context",
+        "cell_type",
+        "--dataset-name",
+        "OP3",
+        "--treatment",
+        "sm_name",
+        "--control",
+        "Dimethyl Sulfoxide",
+        "--scale",
+        "processed",
+        "--batch-column",
+        "batch",
+        "--single-dose-confirmed",
+        "--panel-size",
+        "1000",
+        "--distributions",
+        "--permutations",
+        "999",
+        "--feature-note",
+        "The OP3 count matrix was normalized per cell before selecting 1,000 genes by vehicle variance. Controls are matched by donor, plate and cell type."
       ]
     }
   ]

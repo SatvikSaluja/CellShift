@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#SBATCH --array=0-3
+#SBATCH --array=0-7
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
