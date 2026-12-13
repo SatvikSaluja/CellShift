@@ -1,0 +1,593 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CellShift | Reliability under shift</title><style>
+body{margin:0;background:#f8f7f1;color:#19372e;font:16px/1.6 system-ui}main,header,footer{max-width:1120px;margin:auto;padding:24px}a{color:#17614d}nav{display:flex;gap:20px;flex-wrap:wrap}h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:500}h1{font-size:clamp(36px,6vw,64px);max-width:900px}h2{font-size:30px}section{border-top:1px solid #ccd8ce;padding:24px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid #ddd;white-space:nowrap}th{background:#e7eee7}img{width:100%;height:auto}.notice{background:#e7eee7;border-left:4px solid #17614d;padding:18px}code{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}figure{margin:22px 0}figcaption{color:#52685a;font-size:14px}</style></head><body><header><nav><a href="../">Research package</a><a href="#accuracy">Error estimates</a><a href="#retained">Retained predictions</a><a href="#contexts">Cell types</a><a href="#methods">Methods and downloads</a></nav></header><main><h1>When does the risk score stop being trustworthy?</h1><p>The error score underestimates average error in 2 of 5 experiments. A useful error ranking does not by itself establish accurate error magnitudes or justify selecting the learned model over a baseline.</p><p class="notice">This audit reuses frozen predictions and calibration thresholds. It does not retrain models, change flags or select a better threshold after observing test responses. All five experiments use PCA representations.</p><figure><img src="reliability-audit.png" alt="Mean predicted versus observed errors, and precision and recall of fixed risk flags across five experiments"><figcaption>Left: five risk bins defined from each run's test predictions. Points above the diagonal indicate underestimated error. Lines are descriptive, not a fitted recalibration. Expression scales and gene panels differ; compare each experiment with the diagonal rather than comparing absolute errors across datasets. Right: precision and recall use each run's original calibration thresholds. Differences across experiments include different thresholds, panels and pair composition.</figcaption></figure>
+<section id="accuracy"><h2>Does predicted error match observed error?</h2><p>A negative bias means predicted RMSE is too low on average. Precision is the fraction of flagged pairs with a large error; recall is the fraction of large errors flagged. “Large” is determined separately by each experiment's calibration-set error threshold, not by a common clinical cutoff.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Experiment</th>
+      <th>Pairs</th>
+      <th>Predicted − observed RMSE</th>
+      <th>Flag precision</th>
+      <th>Flag recall</th>
+      <th>Missed large errors</th>
+      <th>Retained fraction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>93</td>
+      <td>0.0046</td>
+      <td>0.6800</td>
+      <td>0.7391</td>
+      <td>6</td>
+      <td>0.7312</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>71</td>
+      <td>0.0051</td>
+      <td>0.9091</td>
+      <td>0.8696</td>
+      <td>3</td>
+      <td>0.6901</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>536</td>
+      <td>-0.0116</td>
+      <td>0.6022</td>
+      <td>0.3478</td>
+      <td>105</td>
+      <td>0.8265</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>524</td>
+      <td>-0.0158</td>
+      <td>0.7253</td>
+      <td>0.4925</td>
+      <td>68</td>
+      <td>0.8263</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>538</td>
+      <td>0.0053</td>
+      <td>0.3602</td>
+      <td>0.5524</td>
+      <td>47</td>
+      <td>0.7007</td>
+    </tr>
+  </tbody>
+</table></div><p>Low recall means many large errors remain unflagged. Even a positive Spearman correlation can coexist with biased error estimates and missed failures. These are empirical error scores, not probabilities or guaranteed bounds.</p></section>
+<section id="retained"><h2>Are retained predictions better than a baseline?</h2><p>Both predictors are evaluated on the <strong>same unflagged pairs</strong>. The baseline is shrunken transfer, chosen in advance for this audit, rather than the best test-set baseline. A positive difference means the ensemble has higher error. Intervals resample whole compounds, retaining all their cell-type responses together.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Experiment</th>
+      <th>Retained pairs</th>
+      <th>Ensemble RMSE</th>
+      <th>Shrunken transfer RMSE</th>
+      <th>Ensemble − baseline</th>
+      <th>95% lower</th>
+      <th>95% upper</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>68</td>
+      <td>0.0317</td>
+      <td>0.0316</td>
+      <td>0.0001</td>
+      <td>-0.0010</td>
+      <td>0.0013</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>49</td>
+      <td>0.0763</td>
+      <td>0.0783</td>
+      <td>-0.0019</td>
+      <td>-0.0044</td>
+      <td>0.0005</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>443</td>
+      <td>0.1411</td>
+      <td>0.1403</td>
+      <td>0.0008</td>
+      <td>-0.0011</td>
+      <td>0.0030</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>433</td>
+      <td>0.1511</td>
+      <td>0.1414</td>
+      <td>0.0096</td>
+      <td>0.0066</td>
+      <td>0.0128</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>377</td>
+      <td>0.1462</td>
+      <td>0.1453</td>
+      <td>0.0009</td>
+      <td>-0.0003</td>
+      <td>0.0020</td>
+    </tr>
+  </tbody>
+</table></div><p>These comparisons condition on the frozen model and retention rule. They do not measure variation from retraining or selecting the rule on a new calibration set. Reduced error after rejecting difficult pairs does not by itself show a modeling improvement.</p><details><summary>All-pair comparisons against every available predictor</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>experiment</th>
+      <th>baseline</th>
+      <th>delta</th>
+      <th>ci_low</th>
+      <th>ci_high</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>Additive</td>
+      <td>-0.0094</td>
+      <td>-0.0130</td>
+      <td>-0.0057</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>Control</td>
+      <td>-0.0003</td>
+      <td>-0.0046</td>
+      <td>0.0041</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>Relative-error router</td>
+      <td>0.0002</td>
+      <td>-0.0040</td>
+      <td>0.0045</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>Ridge</td>
+      <td>-0.0004</td>
+      <td>-0.0043</td>
+      <td>0.0039</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>Same perturbation mean</td>
+      <td>-0.0095</td>
+      <td>-0.0135</td>
+      <td>-0.0057</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>Shrunken transfer</td>
+      <td>0.0000</td>
+      <td>-0.0042</td>
+      <td>0.0043</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Additive</td>
+      <td>-0.0001</td>
+      <td>-0.0046</td>
+      <td>0.0050</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Control</td>
+      <td>-0.0209</td>
+      <td>-0.0281</td>
+      <td>-0.0135</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Relative-error router</td>
+      <td>0.0025</td>
+      <td>-0.0016</td>
+      <td>0.0072</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Ridge</td>
+      <td>0.0072</td>
+      <td>0.0021</td>
+      <td>0.0129</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Same perturbation mean</td>
+      <td>-0.0040</td>
+      <td>-0.0078</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Shrunken transfer</td>
+      <td>0.0025</td>
+      <td>-0.0016</td>
+      <td>0.0072</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Additive</td>
+      <td>-0.0025</td>
+      <td>-0.0040</td>
+      <td>-0.0010</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Control</td>
+      <td>-0.0128</td>
+      <td>-0.0195</td>
+      <td>-0.0059</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Relative-error router</td>
+      <td>0.0003</td>
+      <td>0.0001</td>
+      <td>0.0007</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Ridge</td>
+      <td>0.0002</td>
+      <td>-0.0015</td>
+      <td>0.0019</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Same cell type transfer</td>
+      <td>-0.0113</td>
+      <td>-0.0145</td>
+      <td>-0.0077</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Same perturbation mean</td>
+      <td>-0.0025</td>
+      <td>-0.0039</td>
+      <td>-0.0010</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Shrunken cell type transfer</td>
+      <td>-0.0012</td>
+      <td>-0.0056</td>
+      <td>0.0035</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Shrunken transfer</td>
+      <td>0.0025</td>
+      <td>0.0002</td>
+      <td>0.0049</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Additive</td>
+      <td>0.0109</td>
+      <td>0.0072</td>
+      <td>0.0148</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Control</td>
+      <td>0.0075</td>
+      <td>-0.0004</td>
+      <td>0.0161</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Relative-error router</td>
+      <td>0.0127</td>
+      <td>0.0081</td>
+      <td>0.0178</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Ridge</td>
+      <td>0.0090</td>
+      <td>0.0049</td>
+      <td>0.0133</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Same cell type transfer</td>
+      <td>0.0008</td>
+      <td>-0.0032</td>
+      <td>0.0050</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Same perturbation mean</td>
+      <td>0.0110</td>
+      <td>0.0077</td>
+      <td>0.0145</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Shrunken cell type transfer</td>
+      <td>0.0165</td>
+      <td>0.0100</td>
+      <td>0.0234</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Shrunken transfer</td>
+      <td>0.0178</td>
+      <td>0.0129</td>
+      <td>0.0230</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Additive</td>
+      <td>-0.0098</td>
+      <td>-0.0117</td>
+      <td>-0.0076</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Control</td>
+      <td>-0.0085</td>
+      <td>-0.0139</td>
+      <td>-0.0031</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Relative-error router</td>
+      <td>0.0024</td>
+      <td>0.0007</td>
+      <td>0.0043</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Ridge</td>
+      <td>-0.0005</td>
+      <td>-0.0028</td>
+      <td>0.0018</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Same cell type transfer</td>
+      <td>-0.0168</td>
+      <td>-0.0206</td>
+      <td>-0.0125</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Same perturbation mean</td>
+      <td>-0.0068</td>
+      <td>-0.0087</td>
+      <td>-0.0047</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Shrunken cell type transfer</td>
+      <td>0.0033</td>
+      <td>0.0009</td>
+      <td>0.0059</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Shrunken transfer</td>
+      <td>0.0024</td>
+      <td>0.0007</td>
+      <td>0.0043</td>
+    </tr>
+  </tbody>
+</table></div></details></section>
+<section id="contexts"><h2>Which cell types account for missed failures?</h2><p>Each cell type uses the run's original global thresholds. No cell-type-specific threshold was tuned on these test outcomes. Small groups can produce unstable precision and recall; undefined quantities are marked “Not estimable”.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>experiment</th>
+      <th>context</th>
+      <th>pairs</th>
+      <th>risk_bias</th>
+      <th>spearman</th>
+      <th>precision</th>
+      <th>recall</th>
+      <th>false_negative</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>A549</td>
+      <td>30</td>
+      <td>0.0068</td>
+      <td>0.8078</td>
+      <td>0.7692</td>
+      <td>0.8333</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>K562</td>
+      <td>27</td>
+      <td>0.0008</td>
+      <td>0.8632</td>
+      <td>0.7000</td>
+      <td>0.7778</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>sci-Plex3 combinations</td>
+      <td>MCF7</td>
+      <td>36</td>
+      <td>0.0057</td>
+      <td>0.6929</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>B cells</td>
+      <td>21</td>
+      <td>-0.0057</td>
+      <td>0.8857</td>
+      <td>1.0000</td>
+      <td>0.7500</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>Myeloid cells</td>
+      <td>19</td>
+      <td>0.0202</td>
+      <td>0.8807</td>
+      <td>0.7500</td>
+      <td>1.0000</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>NK cells</td>
+      <td>12</td>
+      <td>-0.0251</td>
+      <td>0.8322</td>
+      <td>1.0000</td>
+      <td>0.8571</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>OP3 combinations</td>
+      <td>T cells</td>
+      <td>19</td>
+      <td>0.0209</td>
+      <td>0.7175</td>
+      <td>1.0000</td>
+      <td>0.8333</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Donor 1::B cells</td>
+      <td>135</td>
+      <td>-0.0074</td>
+      <td>0.4655</td>
+      <td>0.5862</td>
+      <td>0.5484</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Donor 1::Myeloid cells</td>
+      <td>126</td>
+      <td>0.0124</td>
+      <td>0.6044</td>
+      <td>0.5217</td>
+      <td>0.5714</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Donor 1::NK cells</td>
+      <td>136</td>
+      <td>-0.0696</td>
+      <td>0.4446</td>
+      <td>0.9048</td>
+      <td>0.2021</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 1</td>
+      <td>Donor 1::T cells</td>
+      <td>139</td>
+      <td>0.0194</td>
+      <td>0.5601</td>
+      <td>0.4000</td>
+      <td>0.5333</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Donor 2::B cells</td>
+      <td>133</td>
+      <td>-0.0334</td>
+      <td>0.6975</td>
+      <td>0.7222</td>
+      <td>0.5652</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Donor 2::Myeloid cells</td>
+      <td>127</td>
+      <td>0.0105</td>
+      <td>0.7581</td>
+      <td>0.6800</td>
+      <td>0.7727</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Donor 2::NK cells</td>
+      <td>125</td>
+      <td>-0.0586</td>
+      <td>0.6447</td>
+      <td>1.0000</td>
+      <td>0.3492</td>
+      <td>41</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 2</td>
+      <td>Donor 2::T cells</td>
+      <td>139</td>
+      <td>0.0157</td>
+      <td>0.6878</td>
+      <td>0.1250</td>
+      <td>0.3333</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Donor 3::B cells</td>
+      <td>135</td>
+      <td>-0.0044</td>
+      <td>0.4489</td>
+      <td>0.3023</td>
+      <td>0.5000</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Donor 3::Myeloid cells</td>
+      <td>131</td>
+      <td>0.0301</td>
+      <td>0.5808</td>
+      <td>0.3409</td>
+      <td>0.6818</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Donor 3::NK cells</td>
+      <td>132</td>
+      <td>-0.0378</td>
+      <td>0.3351</td>
+      <td>0.5227</td>
+      <td>0.6216</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>OP3 donor 3</td>
+      <td>Donor 3::T cells</td>
+      <td>140</td>
+      <td>0.0322</td>
+      <td>0.5082</td>
+      <td>0.2333</td>
+      <td>0.3500</td>
+      <td>13</td>
+    </tr>
+  </tbody>
+</table></div></section>
+<section id="methods"><h2>Methods and reproducibility</h2><p>Model differences are pair-aligned by context and compound. A fixed seed (20261213) generates 5,000 compound-cluster bootstrap draws per comparison, using resampled sums divided by resampled pair counts. This preserves the pair-weighted estimand when compounds have different numbers of measured contexts. The 2.5th and 97.5th percentiles form descriptive pointwise intervals. They are not corrected for the many comparisons shown and do not establish superiority after model selection.</p><p>Every experiment is analyzed separately. In donor folds, intervals condition on the single held-out donor; three donors cannot support a population-level donor interval. Gene panels differ between folds. Neither the bootstrap nor these diagnostics remove donor–plate confounding or create independent biological replication.</p><p>The displayed risk bins use quintile boundaries from each run's test risk scores, merging duplicate boundaries. The same boundaries apply to its context-level bins. Test expression outcomes do not determine the bins. The binning is descriptive and does not alter any prediction or flag.</p><p><a href="summary.csv">All reliability metrics</a> · <a href="paired-comparisons.csv">All paired comparisons and intervals</a> · <a href="risk-bins.csv">All risk-bin measurements</a> · <a href="manifest.json">Input hashes and analysis settings</a></p><p>Reproduce from the published CSVs without downloading raw matrices: <code>PYTHONPATH=. python scripts/reliability-audit.py</code>. Verify the complete published package with <code>python scripts/verify-research.py</code>.</p></section></main><footer><a href="../">Return to CellShift research package</a> · <a href="https://github.com/SatvikSaluja/CellShift">Source code</a></footer></body></html>

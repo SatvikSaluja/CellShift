@@ -87,6 +87,7 @@ with PdfPages(site / "Study.pdf", metadata={"Title": "CellShift | Representation
             method = manifest["parameters"]["representation"]
             dest = site / identifier / "site"
             shutil.copytree(path / "site", dest, dirs_exist_ok=True)
+            shutil.copy2(path / "pair_metrics.csv", dest / "pair_metrics.csv")
             manifest["parameters"]["out"] = str(path)
             (dest / "summary.json").write_text(json.dumps(manifest, indent=2) + "\n")
             links.append(f'<a href="{identifier}/site/index.html">{method}</a>')

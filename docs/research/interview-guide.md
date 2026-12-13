@@ -50,6 +50,10 @@ The rule selects the best and worst error-to-zero-change ratio among the stronge
 
 Not yet. Transcriptional changes alone do not establish viability, sensitivity or resistance. A suitable next study would pair predictions with independently measured viability or dose-response outcomes, use donor-aware evaluation and test whether predictions improve the relevant endpoint.
 
+## Does rejecting high-risk predictions make the ensemble best?
+
+Not consistently. The reliability audit compares the ensemble with shrunken transfer on exactly the same retained pairs. In Donor 2, the ensemble has higher RMSE by 0.00962, with a compound-cluster 95% interval of [0.00663, 0.01282]. The flags can identify difficult predictions without establishing an advantage over a simpler predictor. Whole-compound resampling keeps cell-type responses together; intervals condition on the observed donor and frozen model, and are not corrected for multiple comparisons.
+
 ## What would you improve with a research mentor?
 
 Prioritize additional donors and independent datasets, experimental endpoint alignment, compound-grouped resampling, donor-specific calibration diagnostics, and biological review of failure cases. Test distribution models against the vehicle baseline because the implemented quantile transfer did not improve that reference. Keep GPU performance claims separate until measured.

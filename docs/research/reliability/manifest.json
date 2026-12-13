@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "cellshift/reliability.py": "853c205834cb1a42536bd46747c03ac192ddcc97d77c49c920c5fcf7c4e16e8a",
+    "scripts/reliability-audit.py": "647fafb058c2b71fc675239b8d7790186bcdbf24eb5b724b9c9633b39d868fd0",
+    "docs/study/sciplex3-pca/site/failure_atlas.csv": "7e4f3eff14d7517748e182aa8320e1cab53767ab904f059a6a476a97c0bd2511",
+    "docs/study/sciplex3-pca/site/pair_metrics.csv": "5be3322e94b3661212abe8a2b1a96a400dd7db4b494ed20b1540ab93020752ac",
+    "docs/study/sciplex3-pca/site/summary.json": "f1fd15b85c465f3253ae9a15911192bf650c084e069ddae5bc32d79359e4f93d",
+    "docs/study/op3-pca/site/failure_atlas.csv": "da1f8c30f3a9b6c198dd398d0e09bc3a1ead1b3830207a0e85edf0cdc954e2f6",
+    "docs/study/op3-pca/site/pair_metrics.csv": "9150f1ab30be1d7787b5206c83f305a074ec835dddd9006ab0d70c0693c1e6bb",
+    "docs/study/op3-pca/site/summary.json": "6fc7b71bfaba8b361c3477f990babec74e6f6595b2a51e9ebd14573211a85594",
+    "docs/research/donor-1/failure_atlas.csv": "b629387356abb99496fe628fec26e43321f5c786f2f2df1a862570651db3ab65",
+    "docs/research/donor-1/pair_metrics.csv": "d6a04a8a8504e95bff34f1fec4ab9b2695dc54d1b0072c0e5236d738a3451f3d",
+    "docs/research/donor-1/summary.json": "98cdb76d7dc5d6f0552e08ebcb68d65bd578eaf2fadaac54ee55985a2ab0e4a4",
+    "docs/research/donor-2/failure_atlas.csv": "9fe1ed9a9229d264d986fff82cc2acaa41ebf049d62773a0c2dedfc0ff9e63a2",
+    "docs/research/donor-2/pair_metrics.csv": "db040091b2621861220b848b67b7d854a374c0ea234cd5b669863337e56fdb4f",
+    "docs/research/donor-2/summary.json": "0ab6eb8cf6e0812f1d19f7a433d9c310cbc2ae38a9be6d7d05ed71a9d0800be6",
+    "docs/research/donor-3/failure_atlas.csv": "4dd48840644ffc58c33093a6849403e538643152892639a62edd45f17e80ffb8",
+    "docs/research/donor-3/pair_metrics.csv": "ad00f8058bbd31537304a6e32836f0df3bdfb57873a445d14c169467f46a953d",
+    "docs/research/donor-3/summary.json": "8abb16847344b003965b772a1560575ce7dc72c749f452b9f7eb60d662095431"
+  },
+  "outputs": {
+    "docs/research/reliability/reliability-audit.png": "68a1f49fb17b4631d557c3d0f71afa4a3b7d445c40be33b4a338b33b979c2d5f",
+    "docs/research/reliability/index.html": "f1f1a76a8e7dcb53554438ce724ef8bfb0e9364649806b6f3caa08b4fb96782f",
+    "docs/research/reliability/risk-bins.csv": "dbb2bfa16b7dca3460627b28414a66512b0beed986a990cc3e0e2c3a82552699",
+    "docs/research/reliability/summary.csv": "d7047818b2a0706cef22101990e5040b0fa3838d0f42de1fe51c71a5e8e3f4b7",
+    "docs/research/reliability/paired-comparisons.csv": "871b27639a3a0dd7bbd948b839beb849bdba9d7aae3ae27b180551aabdd6a94b"
+  },
+  "software": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "python": "3.12.3"
+  },
+  "seed": 20261213,
+  "bootstrap_draws": 5000,
+  "cluster": "perturbation",
+  "estimand": "Mean pair RMSE difference; compounds resampled as clusters within each experiment",
+  "thresholds": "Frozen calibration thresholds from source summary.json files",
+  "model_refitting": false,
+  "intervals": "Pointwise percentile intervals; no multiplicity adjustment"
+}

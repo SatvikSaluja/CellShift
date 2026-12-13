@@ -29,6 +29,23 @@ Then visit `/research/`. The donor runner resumes completed folds, and immutable
 
 Biological references: [OP3 data record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279945), [Hallmark collection](https://pubmed.ncbi.nlm.nih.gov/26771021/). Gene-set summaries are descriptive, not enrichment tests. Transcriptional changes are not validated sensitivity, resistance or viability endpoints.
 
+## Reliability under donor shift
+
+[Reliability audit](https://satviksaluja.github.io/CellShift/research/reliability/) · [Cell-type diagnostics](docs/research/reliability/summary.csv) · [Paired intervals](docs/research/reliability/paired-comparisons.csv)
+
+The audit separates ranking errors from accurately estimating their magnitude. It reuses five frozen PCA experiments, with all calibration thresholds unchanged, and reports missed failures, false alarms, error-estimate bias and retained-pair comparisons. The ensemble and shrunken transfer are compared on exactly the same retained pairs. In Donor 2, the retained ensemble has higher RMSE by 0.00962, with a compound-cluster 95% interval of [0.00663, 0.01282]. Risk filtering therefore does not establish an improvement over a simple predictor.
+
+Intervals use 5,000 whole-compound bootstrap draws, preserving correlated cell-type responses and the pair-weighted mean. They are pointwise, exploratory intervals conditional on each fitted model and observed donor, not population-level donor uncertainty. No new threshold or model is fitted using test outcomes. Risk bins are descriptive, based only on test prediction scores.
+
+This analysis can be reproduced from the published tables alone, without raw matrices or retraining:
+
+```bash
+PYTHONPATH=. python scripts/reliability-audit.py
+python scripts/verify-research.py
+```
+
+The verifier checks pair alignment, donor exclusions, transfer support, benchmark means, calibration thresholds, walkthrough records, audit hashes and local page links. CI runs it on every change to catch stale or inconsistent published artifacts.
+
 ## Two-dataset study
 
 [Study dashboard](https://satviksaluja.github.io/CellShift/study/) · [Study PDF](docs/study/Study.pdf) · [Paired intervals and CPU timings](docs/study/comparison.csv)
