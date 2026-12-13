@@ -1,0 +1,10 @@
+{
+  "source": "data/op3.h5ad",
+  "sha256": "708acfc97928ef6e3b58db081bb8bbd94264d4e046c833882821ca949768e669",
+  "donors": [
+    "Donor 1",
+    "Donor 2",
+    "Donor 3"
+  ],
+  "url": "https://openproblems-bio.s3.amazonaws.com/public/neurips-2023-competition/sc_counts_reannotated_with_counts.h5ad"
+}

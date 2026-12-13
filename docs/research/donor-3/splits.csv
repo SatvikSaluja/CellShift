@@ -1,0 +1,1600 @@
+context,perturbation,partition,cells
+Donor 1::B cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,excluded,110
+Donor 1::B cells,AMD-070 (hydrochloride),train,124
+Donor 1::B cells,AT 7867,train,165
+Donor 1::B cells,AT13387,train,94
+Donor 1::B cells,AVL-292,train,124
+Donor 1::B cells,AZ628,train,89
+Donor 1::B cells,AZD-8330,train,118
+Donor 1::B cells,AZD3514,tune,146
+Donor 1::B cells,AZD4547,excluded,167
+Donor 1::B cells,Alogliptin,train,118
+Donor 1::B cells,Amiodarone,train,129
+Donor 1::B cells,Atorvastatin,tune,100
+Donor 1::B cells,Azacitidine,train,98
+Donor 1::B cells,BAY 61-3606,excluded,99
+Donor 1::B cells,BAY 87-2243,train,106
+Donor 1::B cells,BI-D1870,train,119
+Donor 1::B cells,BMS-265246,train,217
+Donor 1::B cells,BMS-536924,train,83
+Donor 1::B cells,BMS-777607,excluded,140
+Donor 1::B cells,BX 912,train,92
+Donor 1::B cells,Bosutinib,train,86
+Donor 1::B cells,Buspirone,train,91
+Donor 1::B cells,CC-401,train,149
+Donor 1::B cells,CEP-37440,train,190
+Donor 1::B cells,CGM-097,train,151
+Donor 1::B cells,CHIR-99021,train,151
+Donor 1::B cells,Cabozantinib,train,169
+Donor 1::B cells,Canertinib,train,145
+Donor 1::B cells,Ceritinib,train,163
+Donor 1::B cells,Chlorpheniramine,train,173
+Donor 1::B cells,Clemastine,train,152
+Donor 1::B cells,Clomipramine,train,76
+Donor 1::B cells,Clotrimazole,train,107
+Donor 1::B cells,Colchicine,train,67
+Donor 1::B cells,Colforsin,train,94
+Donor 1::B cells,Crizotinib,excluded,87
+Donor 1::B cells,Dactolisib,train,78
+Donor 1::B cells,Dasatinib,train,89
+Donor 1::B cells,Decitabine,train,109
+Donor 1::B cells,Defactinib,train,120
+Donor 1::B cells,Desloratadine,train,101
+Donor 1::B cells,Disulfiram,train,97
+Donor 1::B cells,Dovitinib,calibration,122
+Donor 1::B cells,Doxorubicin,train,75
+Donor 1::B cells,FK 866,train,140
+Donor 1::B cells,Flutamide,train,106
+Donor 1::B cells,Foretinib,train,117
+Donor 1::B cells,GLPG0634,train,154
+Donor 1::B cells,GO-6976,train,87
+Donor 1::B cells,GSK-1070916,train,145
+Donor 1::B cells,GSK256066,train,106
+Donor 1::B cells,GW843682X,train,101
+Donor 1::B cells,Ganetespib (STA-9090),train,106
+Donor 1::B cells,HMN-214,train,176
+Donor 1::B cells,HYDROXYUREA,train,141
+Donor 1::B cells,I-BET151,train,53
+Donor 1::B cells,IKK Inhibitor VII,train,75
+Donor 1::B cells,IMD-0354,train,64
+Donor 1::B cells,IN1451,train,37
+Donor 1::B cells,Idelalisib,train,111
+Donor 1::B cells,Imatinib,train,89
+Donor 1::B cells,Isoniazid,train,135
+Donor 1::B cells,Ixabepilone,train,116
+Donor 1::B cells,K-02288,excluded,109
+Donor 1::B cells,Ketoconazole,train,144
+Donor 1::B cells,LDN 193189,train,164
+Donor 1::B cells,LY2090314,train,102
+Donor 1::B cells,Lamivudine,train,120
+Donor 1::B cells,Lapatinib,excluded,171
+Donor 1::B cells,Linagliptin,train,110
+Donor 1::B cells,MGCD-265,train,105
+Donor 1::B cells,MK-5108,train,119
+Donor 1::B cells,Masitinib,calibration,130
+Donor 1::B cells,Methotrexate,excluded,192
+Donor 1::B cells,Midostaurin,train,76
+Donor 1::B cells,Mometasone Furoate,train,76
+Donor 1::B cells,Mubritinib (TAK 165),train,122
+Donor 1::B cells,Navitoclax,train,24
+Donor 1::B cells,Nefazodone,train,61
+Donor 1::B cells,Nilotinib,train,108
+Donor 1::B cells,O-Demethylated Adapalene,train,133
+Donor 1::B cells,OSI-930,train,112
+Donor 1::B cells,Oxybenzone,tune,104
+Donor 1::B cells,PD-0325901,train,124
+Donor 1::B cells,PF-03814735,train,118
+Donor 1::B cells,PF-04691502,train,83
+Donor 1::B cells,PRT-062607,train,91
+Donor 1::B cells,Palbociclib,train,138
+Donor 1::B cells,Penfluridol,train,123
+Donor 1::B cells,Perhexiline,train,115
+Donor 1::B cells,Phenylbutazone,train,136
+Donor 1::B cells,Pitavastatin Calcium,train,133
+Donor 1::B cells,Pomalidomide,train,115
+Donor 1::B cells,Porcn Inhibitor III,train,125
+Donor 1::B cells,Prednisolone,train,113
+Donor 1::B cells,Proscillaridin A;Proscillaridin-A,train,202
+Donor 1::B cells,Protriptyline,train,94
+Donor 1::B cells,Quizartinib,train,146
+Donor 1::B cells,R428,train,117
+Donor 1::B cells,RG7090,train,128
+Donor 1::B cells,RG7112,train,173
+Donor 1::B cells,RN-486,train,81
+Donor 1::B cells,RVX-208,train,109
+Donor 1::B cells,Raloxifene,train,112
+Donor 1::B cells,Resminostat,train,123
+Donor 1::B cells,Ricolinostat,excluded,130
+Donor 1::B cells,Riociguat,train,123
+Donor 1::B cells,Ruxolitinib,train,87
+Donor 1::B cells,SB525334,train,107
+Donor 1::B cells,SCH-58261,train,116
+Donor 1::B cells,SLx-2119,train,117
+Donor 1::B cells,STK219801,excluded,108
+Donor 1::B cells,Saracatinib,train,112
+Donor 1::B cells,Scriptaid,train,120
+Donor 1::B cells,Selumetinib,train,112
+Donor 1::B cells,Sgc-cbp30,train,136
+Donor 1::B cells,Sunitinib,train,98
+Donor 1::B cells,TGX 221,train,103
+Donor 1::B cells,TIE2 Kinase Inhibitor,train,147
+Donor 1::B cells,TL_HRAS26,calibration,100
+Donor 1::B cells,TPCA-1,train,108
+Donor 1::B cells,TR-14035,train,113
+Donor 1::B cells,Tacalcitol,train,120
+Donor 1::B cells,Tamatinib,tune,120
+Donor 1::B cells,Tipifarnib,train,93
+Donor 1::B cells,Tivantinib,excluded,89
+Donor 1::B cells,Tivozanib,train,115
+Donor 1::B cells,Topotecan,train,131
+Donor 1::B cells,Tosedostat,excluded,125
+Donor 1::B cells,Trametinib,train,158
+Donor 1::B cells,Vandetanib,train,101
+Donor 1::B cells,Vanoxerine,train,107
+Donor 1::B cells,Vardenafil,train,112
+Donor 1::B cells,Vorinostat,train,119
+Donor 1::B cells,YK 4-279,train,115
+Donor 1::Myeloid cells,ABT-199 (GDC-0199),train,134
+Donor 1::Myeloid cells,ABT737,train,57
+Donor 1::Myeloid cells,AMD-070 (hydrochloride),train,99
+Donor 1::Myeloid cells,AT 7867,train,137
+Donor 1::Myeloid cells,AVL-292,train,39
+Donor 1::Myeloid cells,AZ628,train,25
+Donor 1::Myeloid cells,AZD3514,train,91
+Donor 1::Myeloid cells,AZD4547,train,116
+Donor 1::Myeloid cells,Alogliptin,train,99
+Donor 1::Myeloid cells,Amiodarone,train,109
+Donor 1::Myeloid cells,Atorvastatin,train,41
+Donor 1::Myeloid cells,Azacitidine,train,90
+Donor 1::Myeloid cells,BAY 61-3606,train,43
+Donor 1::Myeloid cells,BAY 87-2243,train,100
+Donor 1::Myeloid cells,BI-D1870,train,79
+Donor 1::Myeloid cells,BMS-265246,excluded,158
+Donor 1::Myeloid cells,BMS-536924,train,21
+Donor 1::Myeloid cells,BMS-777607,train,62
+Donor 1::Myeloid cells,BX 912,train,45
+Donor 1::Myeloid cells,Buspirone,excluded,118
+Donor 1::Myeloid cells,CC-401,train,119
+Donor 1::Myeloid cells,CEP-37440,train,160
+Donor 1::Myeloid cells,CGM-097,train,107
+Donor 1::Myeloid cells,CHIR-99021,train,130
+Donor 1::Myeloid cells,Cabozantinib,train,100
+Donor 1::Myeloid cells,Canertinib,train,45
+Donor 1::Myeloid cells,Ceritinib,train,98
+Donor 1::Myeloid cells,Chlorpheniramine,train,101
+Donor 1::Myeloid cells,Clemastine,train,96
+Donor 1::Myeloid cells,Clomipramine,train,93
+Donor 1::Myeloid cells,Clotrimazole,train,77
+Donor 1::Myeloid cells,Colchicine,train,104
+Donor 1::Myeloid cells,Colforsin,train,90
+Donor 1::Myeloid cells,Crizotinib,train,29
+Donor 1::Myeloid cells,Decitabine,excluded,75
+Donor 1::Myeloid cells,Defactinib,train,68
+Donor 1::Myeloid cells,Desloratadine,train,79
+Donor 1::Myeloid cells,Disulfiram,train,60
+Donor 1::Myeloid cells,Dovitinib,train,83
+Donor 1::Myeloid cells,Doxorubicin,train,42
+Donor 1::Myeloid cells,FK 866,excluded,63
+Donor 1::Myeloid cells,Flutamide,train,47
+Donor 1::Myeloid cells,Foretinib,train,55
+Donor 1::Myeloid cells,GLPG0634,train,69
+Donor 1::Myeloid cells,GO-6976,train,51
+Donor 1::Myeloid cells,GSK-1070916,tune,107
+Donor 1::Myeloid cells,GSK256066,train,130
+Donor 1::Myeloid cells,GW843682X,train,77
+Donor 1::Myeloid cells,HMN-214,train,121
+Donor 1::Myeloid cells,HYDROXYUREA,train,96
+Donor 1::Myeloid cells,I-BET151,train,34
+Donor 1::Myeloid cells,IMD-0354,train,50
+Donor 1::Myeloid cells,IN1451,train,34
+Donor 1::Myeloid cells,Idelalisib,train,41
+Donor 1::Myeloid cells,Imatinib,train,78
+Donor 1::Myeloid cells,Isoniazid,train,83
+Donor 1::Myeloid cells,Ixabepilone,tune,76
+Donor 1::Myeloid cells,K-02288,train,121
+Donor 1::Myeloid cells,Ketoconazole,train,69
+Donor 1::Myeloid cells,LDN 193189,train,131
+Donor 1::Myeloid cells,LY2090314,train,139
+Donor 1::Myeloid cells,Lamivudine,train,99
+Donor 1::Myeloid cells,Lapatinib,train,155
+Donor 1::Myeloid cells,Linagliptin,train,104
+Donor 1::Myeloid cells,MGCD-265,train,45
+Donor 1::Myeloid cells,MK-5108,calibration,115
+Donor 1::Myeloid cells,Masitinib,train,66
+Donor 1::Myeloid cells,Methotrexate,train,150
+Donor 1::Myeloid cells,Midostaurin,train,48
+Donor 1::Myeloid cells,Mometasone Furoate,train,44
+Donor 1::Myeloid cells,Mubritinib (TAK 165),train,91
+Donor 1::Myeloid cells,Navitoclax,train,114
+Donor 1::Myeloid cells,Nefazodone,train,29
+Donor 1::Myeloid cells,Nilotinib,train,56
+Donor 1::Myeloid cells,O-Demethylated Adapalene,train,90
+Donor 1::Myeloid cells,OSI-930,excluded,95
+Donor 1::Myeloid cells,Oxybenzone,train,93
+Donor 1::Myeloid cells,PD-0325901,excluded,35
+Donor 1::Myeloid cells,PF-03814735,train,36
+Donor 1::Myeloid cells,Palbociclib,train,66
+Donor 1::Myeloid cells,Penfluridol,train,98
+Donor 1::Myeloid cells,Perhexiline,train,22
+Donor 1::Myeloid cells,Phenylbutazone,calibration,84
+Donor 1::Myeloid cells,Pitavastatin Calcium,train,61
+Donor 1::Myeloid cells,Pomalidomide,train,80
+Donor 1::Myeloid cells,Porcn Inhibitor III,train,73
+Donor 1::Myeloid cells,Prednisolone,train,102
+Donor 1::Myeloid cells,Proscillaridin A;Proscillaridin-A,train,40
+Donor 1::Myeloid cells,Protriptyline,train,68
+Donor 1::Myeloid cells,Quizartinib,train,110
+Donor 1::Myeloid cells,R428,train,64
+Donor 1::Myeloid cells,RG7090,train,64
+Donor 1::Myeloid cells,RG7112,train,151
+Donor 1::Myeloid cells,RN-486,excluded,79
+Donor 1::Myeloid cells,RVX-208,train,106
+Donor 1::Myeloid cells,Raloxifene,train,64
+Donor 1::Myeloid cells,Resminostat,train,52
+Donor 1::Myeloid cells,Ricolinostat,train,106
+Donor 1::Myeloid cells,Riociguat,train,74
+Donor 1::Myeloid cells,Ruxolitinib,train,32
+Donor 1::Myeloid cells,SB525334,excluded,88
+Donor 1::Myeloid cells,SCH-58261,train,104
+Donor 1::Myeloid cells,SLx-2119,tune,113
+Donor 1::Myeloid cells,STK219801,train,45
+Donor 1::Myeloid cells,Saracatinib,train,51
+Donor 1::Myeloid cells,Scriptaid,train,25
+Donor 1::Myeloid cells,Selumetinib,train,21
+Donor 1::Myeloid cells,Sgc-cbp30,train,99
+Donor 1::Myeloid cells,Sunitinib,train,51
+Donor 1::Myeloid cells,TGX 221,train,56
+Donor 1::Myeloid cells,TIE2 Kinase Inhibitor,train,98
+Donor 1::Myeloid cells,TL_HRAS26,train,60
+Donor 1::Myeloid cells,TR-14035,train,91
+Donor 1::Myeloid cells,Tacalcitol,train,127
+Donor 1::Myeloid cells,Tamatinib,train,23
+Donor 1::Myeloid cells,Tipifarnib,train,85
+Donor 1::Myeloid cells,Tivantinib,train,56
+Donor 1::Myeloid cells,Tivozanib,train,68
+Donor 1::Myeloid cells,Topotecan,train,107
+Donor 1::Myeloid cells,Tosedostat,train,110
+Donor 1::Myeloid cells,Trametinib,train,58
+Donor 1::Myeloid cells,Vandetanib,train,88
+Donor 1::Myeloid cells,Vanoxerine,train,90
+Donor 1::Myeloid cells,Vardenafil,train,92
+Donor 1::Myeloid cells,Vorinostat,train,45
+Donor 1::Myeloid cells,YK 4-279,train,86
+Donor 1::NK cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,43
+Donor 1::NK cells,ABT-199 (GDC-0199),excluded,34
+Donor 1::NK cells,ABT737,train,25
+Donor 1::NK cells,AMD-070 (hydrochloride),tune,37
+Donor 1::NK cells,AT 7867,train,54
+Donor 1::NK cells,AT13387,train,30
+Donor 1::NK cells,AVL-292,train,47
+Donor 1::NK cells,AZ628,train,23
+Donor 1::NK cells,AZD-8330,excluded,38
+Donor 1::NK cells,AZD3514,train,46
+Donor 1::NK cells,AZD4547,train,29
+Donor 1::NK cells,Alogliptin,train,40
+Donor 1::NK cells,Amiodarone,excluded,35
+Donor 1::NK cells,Atorvastatin,train,24
+Donor 1::NK cells,Azacitidine,train,34
+Donor 1::NK cells,BAY 61-3606,train,28
+Donor 1::NK cells,BAY 87-2243,train,30
+Donor 1::NK cells,BI-D1870,train,24
+Donor 1::NK cells,BMS-265246,train,48
+Donor 1::NK cells,BMS-387032,train,25
+Donor 1::NK cells,BMS-536924,train,31
+Donor 1::NK cells,BMS-777607,train,37
+Donor 1::NK cells,BX 912,train,28
+Donor 1::NK cells,Bosutinib,train,25
+Donor 1::NK cells,Buspirone,train,41
+Donor 1::NK cells,CC-401,excluded,53
+Donor 1::NK cells,CEP-37440,train,52
+Donor 1::NK cells,CGM-097,train,33
+Donor 1::NK cells,CHIR-99021,calibration,48
+Donor 1::NK cells,Cabozantinib,train,42
+Donor 1::NK cells,Canertinib,train,40
+Donor 1::NK cells,Ceritinib,train,63
+Donor 1::NK cells,Chlorpheniramine,train,44
+Donor 1::NK cells,Clemastine,train,45
+Donor 1::NK cells,Clomipramine,train,32
+Donor 1::NK cells,Clotrimazole,train,29
+Donor 1::NK cells,Colchicine,train,40
+Donor 1::NK cells,Colforsin,train,37
+Donor 1::NK cells,Crizotinib,train,22
+Donor 1::NK cells,Dactolisib,train,38
+Donor 1::NK cells,Dasatinib,calibration,30
+Donor 1::NK cells,Decitabine,train,30
+Donor 1::NK cells,Defactinib,excluded,30
+Donor 1::NK cells,Desloratadine,train,35
+Donor 1::NK cells,Disulfiram,train,42
+Donor 1::NK cells,Dovitinib,train,29
+Donor 1::NK cells,Doxorubicin,train,29
+Donor 1::NK cells,FK 866,train,51
+Donor 1::NK cells,Flutamide,train,32
+Donor 1::NK cells,Foretinib,train,29
+Donor 1::NK cells,GLPG0634,train,39
+Donor 1::NK cells,GO-6976,train,32
+Donor 1::NK cells,GSK-1070916,train,46
+Donor 1::NK cells,GSK256066,train,37
+Donor 1::NK cells,GW843682X,calibration,42
+Donor 1::NK cells,Ganetespib (STA-9090),excluded,34
+Donor 1::NK cells,HMN-214,train,38
+Donor 1::NK cells,HYDROXYUREA,train,44
+Donor 1::NK cells,I-BET151,train,21
+Donor 1::NK cells,IKK Inhibitor VII,train,25
+Donor 1::NK cells,IMD-0354,excluded,23
+Donor 1::NK cells,Idelalisib,train,29
+Donor 1::NK cells,Imatinib,train,21
+Donor 1::NK cells,Isoniazid,train,37
+Donor 1::NK cells,Ixabepilone,train,26
+Donor 1::NK cells,K-02288,train,34
+Donor 1::NK cells,Ketoconazole,train,52
+Donor 1::NK cells,LDN 193189,train,54
+Donor 1::NK cells,LY2090314,train,39
+Donor 1::NK cells,Lamivudine,train,42
+Donor 1::NK cells,Lapatinib,train,42
+Donor 1::NK cells,Linagliptin,train,55
+Donor 1::NK cells,MGCD-265,train,23
+Donor 1::NK cells,MK-5108,train,49
+Donor 1::NK cells,Masitinib,train,37
+Donor 1::NK cells,Methotrexate,train,46
+Donor 1::NK cells,Midostaurin,calibration,22
+Donor 1::NK cells,Mometasone Furoate,train,23
+Donor 1::NK cells,Mubritinib (TAK 165),train,32
+Donor 1::NK cells,Navitoclax,train,46
+Donor 1::NK cells,Nefazodone,calibration,20
+Donor 1::NK cells,Nilotinib,train,30
+Donor 1::NK cells,O-Demethylated Adapalene,train,39
+Donor 1::NK cells,OSI-930,train,64
+Donor 1::NK cells,Oxybenzone,train,35
+Donor 1::NK cells,PD-0325901,train,36
+Donor 1::NK cells,PF-03814735,train,44
+Donor 1::NK cells,PF-04691502,excluded,27
+Donor 1::NK cells,PRT-062607,train,28
+Donor 1::NK cells,Palbociclib,train,36
+Donor 1::NK cells,Penfluridol,train,32
+Donor 1::NK cells,Perhexiline,tune,35
+Donor 1::NK cells,Phenylbutazone,train,29
+Donor 1::NK cells,Pitavastatin Calcium,train,62
+Donor 1::NK cells,Pomalidomide,excluded,27
+Donor 1::NK cells,Porcn Inhibitor III,train,36
+Donor 1::NK cells,Prednisolone,train,26
+Donor 1::NK cells,Proscillaridin A;Proscillaridin-A,train,41
+Donor 1::NK cells,Protriptyline,train,39
+Donor 1::NK cells,Quizartinib,train,44
+Donor 1::NK cells,RG7090,calibration,34
+Donor 1::NK cells,RG7112,train,47
+Donor 1::NK cells,RN-486,train,25
+Donor 1::NK cells,RVX-208,train,49
+Donor 1::NK cells,Raloxifene,train,43
+Donor 1::NK cells,Resminostat,tune,42
+Donor 1::NK cells,Ricolinostat,train,35
+Donor 1::NK cells,Riociguat,train,46
+Donor 1::NK cells,Ruxolitinib,train,23
+Donor 1::NK cells,SB525334,train,39
+Donor 1::NK cells,SCH-58261,train,29
+Donor 1::NK cells,SLx-2119,train,40
+Donor 1::NK cells,STK219801,train,26
+Donor 1::NK cells,Saracatinib,train,42
+Donor 1::NK cells,Scriptaid,train,36
+Donor 1::NK cells,Selumetinib,train,23
+Donor 1::NK cells,Sgc-cbp30,excluded,37
+Donor 1::NK cells,Sunitinib,train,40
+Donor 1::NK cells,TGX 221,train,23
+Donor 1::NK cells,TIE2 Kinase Inhibitor,train,44
+Donor 1::NK cells,TL_HRAS26,train,45
+Donor 1::NK cells,TPCA-1,train,32
+Donor 1::NK cells,TR-14035,calibration,57
+Donor 1::NK cells,Tacalcitol,train,30
+Donor 1::NK cells,Tamatinib,train,29
+Donor 1::NK cells,Tipifarnib,train,29
+Donor 1::NK cells,Tivantinib,train,24
+Donor 1::NK cells,Tivozanib,excluded,40
+Donor 1::NK cells,Topotecan,train,41
+Donor 1::NK cells,Tosedostat,train,33
+Donor 1::NK cells,Trametinib,train,53
+Donor 1::NK cells,Vandetanib,train,41
+Donor 1::NK cells,Vanoxerine,tune,40
+Donor 1::NK cells,Vardenafil,train,38
+Donor 1::NK cells,Vorinostat,train,28
+Donor 1::NK cells,YK 4-279,train,46
+Donor 1::T cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,374
+Donor 1::T cells,ABT-199 (GDC-0199),train,191
+Donor 1::T cells,ABT737,train,173
+Donor 1::T cells,AMD-070 (hydrochloride),train,316
+Donor 1::T cells,AT 7867,train,268
+Donor 1::T cells,AT13387,train,345
+Donor 1::T cells,AVL-292,train,379
+Donor 1::T cells,AZ628,train,290
+Donor 1::T cells,AZD-8330,train,295
+Donor 1::T cells,AZD3514,train,370
+Donor 1::T cells,AZD4547,train,360
+Donor 1::T cells,Alogliptin,train,348
+Donor 1::T cells,Amiodarone,train,296
+Donor 1::T cells,Atorvastatin,train,218
+Donor 1::T cells,Azacitidine,train,210
+Donor 1::T cells,BAY 61-3606,train,313
+Donor 1::T cells,BAY 87-2243,tune,307
+Donor 1::T cells,BI-D1870,train,323
+Donor 1::T cells,BMS-265246,train,530
+Donor 1::T cells,BMS-387032,train,92
+Donor 1::T cells,BMS-536924,train,228
+Donor 1::T cells,BMS-777607,train,318
+Donor 1::T cells,BX 912,train,185
+Donor 1::T cells,Bosutinib,train,203
+Donor 1::T cells,Buspirone,train,241
+Donor 1::T cells,CC-401,train,277
+Donor 1::T cells,CEP-37440,train,419
+Donor 1::T cells,CGM-097,train,407
+Donor 1::T cells,CGP 60474,train,33
+Donor 1::T cells,CHIR-99021,train,440
+Donor 1::T cells,Cabozantinib,tune,410
+Donor 1::T cells,Canertinib,train,450
+Donor 1::T cells,Ceritinib,train,403
+Donor 1::T cells,Chlorpheniramine,excluded,381
+Donor 1::T cells,Clemastine,train,274
+Donor 1::T cells,Clomipramine,train,295
+Donor 1::T cells,Clotrimazole,train,236
+Donor 1::T cells,Colchicine,tune,231
+Donor 1::T cells,Colforsin,excluded,266
+Donor 1::T cells,Crizotinib,train,159
+Donor 1::T cells,Dactolisib,train,270
+Donor 1::T cells,Dasatinib,train,249
+Donor 1::T cells,Decitabine,train,233
+Donor 1::T cells,Defactinib,train,287
+Donor 1::T cells,Desloratadine,excluded,266
+Donor 1::T cells,Disulfiram,train,275
+Donor 1::T cells,Dovitinib,train,360
+Donor 1::T cells,Doxorubicin,train,189
+Donor 1::T cells,FK 866,train,285
+Donor 1::T cells,Flutamide,train,221
+Donor 1::T cells,Foretinib,tune,293
+Donor 1::T cells,GLPG0634,train,303
+Donor 1::T cells,GO-6976,train,192
+Donor 1::T cells,GSK-1070916,train,283
+Donor 1::T cells,GSK256066,train,232
+Donor 1::T cells,GW843682X,train,244
+Donor 1::T cells,Ganetespib (STA-9090),train,310
+Donor 1::T cells,HMN-214,train,401
+Donor 1::T cells,HYDROXYUREA,train,294
+Donor 1::T cells,I-BET151,train,207
+Donor 1::T cells,IKK Inhibitor VII,train,194
+Donor 1::T cells,IMD-0354,train,381
+Donor 1::T cells,IN1451,calibration,261
+Donor 1::T cells,Idelalisib,train,345
+Donor 1::T cells,Imatinib,train,191
+Donor 1::T cells,Isoniazid,train,340
+Donor 1::T cells,Ixabepilone,train,326
+Donor 1::T cells,K-02288,train,263
+Donor 1::T cells,Ketoconazole,train,397
+Donor 1::T cells,LDN 193189,train,437
+Donor 1::T cells,LY2090314,calibration,465
+Donor 1::T cells,Lamivudine,train,289
+Donor 1::T cells,Lapatinib,train,363
+Donor 1::T cells,Linagliptin,calibration,374
+Donor 1::T cells,MGCD-265,train,252
+Donor 1::T cells,MK-5108,train,280
+Donor 1::T cells,Masitinib,train,336
+Donor 1::T cells,Methotrexate,train,462
+Donor 1::T cells,Midostaurin,train,167
+Donor 1::T cells,Mometasone Furoate,train,247
+Donor 1::T cells,Mubritinib (TAK 165),train,331
+Donor 1::T cells,Navitoclax,train,298
+Donor 1::T cells,Nefazodone,train,196
+Donor 1::T cells,Nilotinib,train,267
+Donor 1::T cells,O-Demethylated Adapalene,train,320
+Donor 1::T cells,OSI-930,train,243
+Donor 1::T cells,Oxybenzone,train,261
+Donor 1::T cells,PD-0325901,train,346
+Donor 1::T cells,PF-03814735,calibration,253
+Donor 1::T cells,PF-04691502,train,210
+Donor 1::T cells,PRT-062607,train,240
+Donor 1::T cells,Palbociclib,excluded,266
+Donor 1::T cells,Penfluridol,excluded,387
+Donor 1::T cells,Perhexiline,train,272
+Donor 1::T cells,Phenylbutazone,train,275
+Donor 1::T cells,Pitavastatin Calcium,tune,308
+Donor 1::T cells,Pomalidomide,train,335
+Donor 1::T cells,Porcn Inhibitor III,train,286
+Donor 1::T cells,Prednisolone,train,309
+Donor 1::T cells,Proscillaridin A;Proscillaridin-A,excluded,390
+Donor 1::T cells,Protriptyline,train,265
+Donor 1::T cells,Quizartinib,train,318
+Donor 1::T cells,R428,train,282
+Donor 1::T cells,RG7090,train,239
+Donor 1::T cells,RG7112,train,386
+Donor 1::T cells,RN-486,train,253
+Donor 1::T cells,RVX-208,train,338
+Donor 1::T cells,Raloxifene,train,271
+Donor 1::T cells,Resminostat,train,303
+Donor 1::T cells,Ricolinostat,train,282
+Donor 1::T cells,Riociguat,train,344
+Donor 1::T cells,Ruxolitinib,train,242
+Donor 1::T cells,SB525334,train,218
+Donor 1::T cells,SCH-58261,train,215
+Donor 1::T cells,SLx-2119,train,291
+Donor 1::T cells,STK219801,train,264
+Donor 1::T cells,Saracatinib,train,359
+Donor 1::T cells,Scriptaid,excluded,337
+Donor 1::T cells,Selumetinib,train,216
+Donor 1::T cells,Sgc-cbp30,train,304
+Donor 1::T cells,Sunitinib,train,245
+Donor 1::T cells,TGX 221,train,276
+Donor 1::T cells,TIE2 Kinase Inhibitor,train,353
+Donor 1::T cells,TL_HRAS26,train,265
+Donor 1::T cells,TPCA-1,train,275
+Donor 1::T cells,TR-14035,train,252
+Donor 1::T cells,Tacalcitol,train,301
+Donor 1::T cells,Tamatinib,train,281
+Donor 1::T cells,Tipifarnib,train,212
+Donor 1::T cells,Tivantinib,train,256
+Donor 1::T cells,Tivozanib,train,280
+Donor 1::T cells,Topotecan,train,330
+Donor 1::T cells,Tosedostat,train,315
+Donor 1::T cells,Trametinib,train,369
+Donor 1::T cells,Vandetanib,excluded,315
+Donor 1::T cells,Vanoxerine,train,203
+Donor 1::T cells,Vardenafil,train,320
+Donor 1::T cells,Vorinostat,train,400
+Donor 1::T cells,YK 4-279,train,252
+Donor 2::B cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,62
+Donor 2::B cells,AMD-070 (hydrochloride),train,43
+Donor 2::B cells,AT 7867,train,94
+Donor 2::B cells,AT13387,train,34
+Donor 2::B cells,AVL-292,train,52
+Donor 2::B cells,AZ628,train,60
+Donor 2::B cells,AZD-8330,train,103
+Donor 2::B cells,AZD3514,train,32
+Donor 2::B cells,AZD4547,train,32
+Donor 2::B cells,Alogliptin,excluded,38
+Donor 2::B cells,Amiodarone,train,41
+Donor 2::B cells,Atorvastatin,train,76
+Donor 2::B cells,Azacitidine,train,72
+Donor 2::B cells,BAY 61-3606,train,39
+Donor 2::B cells,BAY 87-2243,train,85
+Donor 2::B cells,BI-D1870,train,73
+Donor 2::B cells,BMS-265246,train,90
+Donor 2::B cells,BMS-536924,calibration,54
+Donor 2::B cells,BMS-777607,train,48
+Donor 2::B cells,BX 912,train,43
+Donor 2::B cells,Bosutinib,train,77
+Donor 2::B cells,Buspirone,train,115
+Donor 2::B cells,CC-401,train,86
+Donor 2::B cells,CEP-37440,train,56
+Donor 2::B cells,CGM-097,train,54
+Donor 2::B cells,CHIR-99021,train,56
+Donor 2::B cells,Cabozantinib,train,60
+Donor 2::B cells,Canertinib,train,70
+Donor 2::B cells,Ceritinib,train,39
+Donor 2::B cells,Chlorpheniramine,train,49
+Donor 2::B cells,Clemastine,train,54
+Donor 2::B cells,Clomipramine,train,52
+Donor 2::B cells,Clotrimazole,tune,64
+Donor 2::B cells,Colchicine,train,38
+Donor 2::B cells,Colforsin,train,70
+Donor 2::B cells,Crizotinib,train,55
+Donor 2::B cells,Dactolisib,train,66
+Donor 2::B cells,Dasatinib,train,36
+Donor 2::B cells,Decitabine,train,70
+Donor 2::B cells,Defactinib,train,78
+Donor 2::B cells,Desloratadine,train,80
+Donor 2::B cells,Disulfiram,train,30
+Donor 2::B cells,Dovitinib,train,58
+Donor 2::B cells,Doxorubicin,train,32
+Donor 2::B cells,FK 866,train,32
+Donor 2::B cells,Flutamide,train,46
+Donor 2::B cells,Foretinib,train,51
+Donor 2::B cells,GLPG0634,train,66
+Donor 2::B cells,GO-6976,train,53
+Donor 2::B cells,GSK-1070916,train,58
+Donor 2::B cells,GSK256066,excluded,63
+Donor 2::B cells,GW843682X,train,96
+Donor 2::B cells,Ganetespib (STA-9090),train,43
+Donor 2::B cells,HMN-214,train,101
+Donor 2::B cells,I-BET151,train,67
+Donor 2::B cells,IKK Inhibitor VII,train,51
+Donor 2::B cells,IMD-0354,train,44
+Donor 2::B cells,Idelalisib,train,51
+Donor 2::B cells,Imatinib,train,78
+Donor 2::B cells,Isoniazid,train,44
+Donor 2::B cells,Ixabepilone,train,76
+Donor 2::B cells,K-02288,train,49
+Donor 2::B cells,Ketoconazole,train,43
+Donor 2::B cells,LDN 193189,train,62
+Donor 2::B cells,LY2090314,train,54
+Donor 2::B cells,Lapatinib,train,68
+Donor 2::B cells,Linagliptin,train,45
+Donor 2::B cells,MGCD-265,train,55
+Donor 2::B cells,MK-5108,train,65
+Donor 2::B cells,Masitinib,train,67
+Donor 2::B cells,Methotrexate,train,68
+Donor 2::B cells,Midostaurin,train,47
+Donor 2::B cells,Mometasone Furoate,excluded,61
+Donor 2::B cells,Mubritinib (TAK 165),train,48
+Donor 2::B cells,Navitoclax,train,20
+Donor 2::B cells,Nefazodone,train,67
+Donor 2::B cells,Nilotinib,train,33
+Donor 2::B cells,O-Demethylated Adapalene,train,55
+Donor 2::B cells,OSI-930,train,74
+Donor 2::B cells,Oxybenzone,train,73
+Donor 2::B cells,PD-0325901,train,73
+Donor 2::B cells,PF-03814735,train,77
+Donor 2::B cells,PF-04691502,train,37
+Donor 2::B cells,PRT-062607,excluded,62
+Donor 2::B cells,Palbociclib,train,41
+Donor 2::B cells,Penfluridol,train,63
+Donor 2::B cells,Perhexiline,train,46
+Donor 2::B cells,Phenylbutazone,train,94
+Donor 2::B cells,Pitavastatin Calcium,train,83
+Donor 2::B cells,Pomalidomide,train,98
+Donor 2::B cells,Porcn Inhibitor III,train,65
+Donor 2::B cells,Prednisolone,train,39
+Donor 2::B cells,Proscillaridin A;Proscillaridin-A,train,84
+Donor 2::B cells,Protriptyline,tune,55
+Donor 2::B cells,Quizartinib,train,76
+Donor 2::B cells,R428,train,46
+Donor 2::B cells,RG7090,train,70
+Donor 2::B cells,RG7112,excluded,80
+Donor 2::B cells,RN-486,train,60
+Donor 2::B cells,RVX-208,train,48
+Donor 2::B cells,Raloxifene,train,46
+Donor 2::B cells,Resminostat,train,75
+Donor 2::B cells,Ricolinostat,train,72
+Donor 2::B cells,Riociguat,train,62
+Donor 2::B cells,Ruxolitinib,excluded,47
+Donor 2::B cells,SB525334,train,83
+Donor 2::B cells,SCH-58261,train,71
+Donor 2::B cells,SLx-2119,train,97
+Donor 2::B cells,STK219801,train,82
+Donor 2::B cells,Saracatinib,train,62
+Donor 2::B cells,Scriptaid,train,60
+Donor 2::B cells,Selumetinib,train,95
+Donor 2::B cells,Sgc-cbp30,train,59
+Donor 2::B cells,Sunitinib,train,81
+Donor 2::B cells,TGX 221,train,97
+Donor 2::B cells,TIE2 Kinase Inhibitor,calibration,69
+Donor 2::B cells,TL_HRAS26,train,70
+Donor 2::B cells,TPCA-1,train,45
+Donor 2::B cells,TR-14035,train,76
+Donor 2::B cells,Tacalcitol,excluded,69
+Donor 2::B cells,Tamatinib,train,47
+Donor 2::B cells,Tipifarnib,train,62
+Donor 2::B cells,Tivantinib,train,61
+Donor 2::B cells,Tivozanib,train,60
+Donor 2::B cells,Topotecan,train,71
+Donor 2::B cells,Tosedostat,train,22
+Donor 2::B cells,Trametinib,train,63
+Donor 2::B cells,UNII-BXU45ZH6LI,train,41
+Donor 2::B cells,Vandetanib,train,37
+Donor 2::B cells,Vanoxerine,train,55
+Donor 2::B cells,Vardenafil,tune,49
+Donor 2::B cells,Vorinostat,train,36
+Donor 2::B cells,YK 4-279,train,57
+Donor 2::Myeloid cells,ABT-199 (GDC-0199),train,138
+Donor 2::Myeloid cells,ABT737,train,101
+Donor 2::Myeloid cells,AMD-070 (hydrochloride),train,74
+Donor 2::Myeloid cells,AT 7867,train,147
+Donor 2::Myeloid cells,AVL-292,train,67
+Donor 2::Myeloid cells,AZ628,train,28
+Donor 2::Myeloid cells,AZD-8330,train,53
+Donor 2::Myeloid cells,AZD3514,train,78
+Donor 2::Myeloid cells,AZD4547,train,40
+Donor 2::Myeloid cells,Alogliptin,train,87
+Donor 2::Myeloid cells,Amiodarone,train,66
+Donor 2::Myeloid cells,Atorvastatin,train,104
+Donor 2::Myeloid cells,Azacitidine,train,133
+Donor 2::Myeloid cells,BAY 61-3606,train,79
+Donor 2::Myeloid cells,BAY 87-2243,train,92
+Donor 2::Myeloid cells,BI-D1870,train,135
+Donor 2::Myeloid cells,BMS-265246,train,178
+Donor 2::Myeloid cells,BMS-777607,train,74
+Donor 2::Myeloid cells,BX 912,excluded,48
+Donor 2::Myeloid cells,Bosutinib,tune,28
+Donor 2::Myeloid cells,Buspirone,train,206
+Donor 2::Myeloid cells,CC-401,train,192
+Donor 2::Myeloid cells,CEP-37440,tune,98
+Donor 2::Myeloid cells,CGM-097,train,86
+Donor 2::Myeloid cells,CHIR-99021,train,91
+Donor 2::Myeloid cells,Cabozantinib,train,131
+Donor 2::Myeloid cells,Canertinib,train,108
+Donor 2::Myeloid cells,Ceritinib,train,86
+Donor 2::Myeloid cells,Chlorpheniramine,train,58
+Donor 2::Myeloid cells,Clemastine,excluded,79
+Donor 2::Myeloid cells,Clomipramine,train,73
+Donor 2::Myeloid cells,Clotrimazole,train,111
+Donor 2::Myeloid cells,Colchicine,train,68
+Donor 2::Myeloid cells,Colforsin,train,167
+Donor 2::Myeloid cells,Crizotinib,train,23
+Donor 2::Myeloid cells,Dactolisib,train,23
+Donor 2::Myeloid cells,Decitabine,train,138
+Donor 2::Myeloid cells,Defactinib,train,113
+Donor 2::Myeloid cells,Desloratadine,train,151
+Donor 2::Myeloid cells,Disulfiram,tune,49
+Donor 2::Myeloid cells,Dovitinib,train,52
+Donor 2::Myeloid cells,Doxorubicin,train,39
+Donor 2::Myeloid cells,FK 866,train,82
+Donor 2::Myeloid cells,Flutamide,train,95
+Donor 2::Myeloid cells,GLPG0634,train,58
+Donor 2::Myeloid cells,GO-6976,train,69
+Donor 2::Myeloid cells,GSK-1070916,train,98
+Donor 2::Myeloid cells,GSK256066,train,155
+Donor 2::Myeloid cells,GW843682X,train,152
+Donor 2::Myeloid cells,HMN-214,train,227
+Donor 2::Myeloid cells,HYDROXYUREA,train,44
+Donor 2::Myeloid cells,I-BET151,train,46
+Donor 2::Myeloid cells,IKK Inhibitor VII,train,28
+Donor 2::Myeloid cells,IMD-0354,train,62
+Donor 2::Myeloid cells,IN1451,train,45
+Donor 2::Myeloid cells,Idelalisib,calibration,36
+Donor 2::Myeloid cells,Imatinib,excluded,117
+Donor 2::Myeloid cells,Isoniazid,train,73
+Donor 2::Myeloid cells,Ixabepilone,train,80
+Donor 2::Myeloid cells,K-02288,train,124
+Donor 2::Myeloid cells,Ketoconazole,train,58
+Donor 2::Myeloid cells,LDN 193189,train,116
+Donor 2::Myeloid cells,LY2090314,train,103
+Donor 2::Myeloid cells,Lamivudine,train,40
+Donor 2::Myeloid cells,Lapatinib,train,114
+Donor 2::Myeloid cells,Linagliptin,train,56
+Donor 2::Myeloid cells,MGCD-265,tune,92
+Donor 2::Myeloid cells,MK-5108,train,138
+Donor 2::Myeloid cells,Masitinib,train,152
+Donor 2::Myeloid cells,Methotrexate,train,121
+Donor 2::Myeloid cells,Midostaurin,train,86
+Donor 2::Myeloid cells,Mometasone Furoate,train,78
+Donor 2::Myeloid cells,Mubritinib (TAK 165),train,122
+Donor 2::Myeloid cells,Navitoclax,train,112
+Donor 2::Myeloid cells,Nefazodone,train,184
+Donor 2::Myeloid cells,Nilotinib,train,26
+Donor 2::Myeloid cells,O-Demethylated Adapalene,train,61
+Donor 2::Myeloid cells,OSI-930,train,140
+Donor 2::Myeloid cells,Oxybenzone,train,102
+Donor 2::Myeloid cells,PD-0325901,train,37
+Donor 2::Myeloid cells,PF-03814735,train,35
+Donor 2::Myeloid cells,PRT-062607,train,34
+Donor 2::Myeloid cells,Palbociclib,train,66
+Donor 2::Myeloid cells,Penfluridol,train,109
+Donor 2::Myeloid cells,Phenylbutazone,train,132
+Donor 2::Myeloid cells,Pitavastatin Calcium,train,158
+Donor 2::Myeloid cells,Pomalidomide,train,189
+Donor 2::Myeloid cells,Porcn Inhibitor III,calibration,116
+Donor 2::Myeloid cells,Prednisolone,train,84
+Donor 2::Myeloid cells,Proscillaridin A;Proscillaridin-A,train,90
+Donor 2::Myeloid cells,Protriptyline,train,68
+Donor 2::Myeloid cells,Quizartinib,train,115
+Donor 2::Myeloid cells,R428,excluded,71
+Donor 2::Myeloid cells,RG7090,train,149
+Donor 2::Myeloid cells,RG7112,train,171
+Donor 2::Myeloid cells,RN-486,train,56
+Donor 2::Myeloid cells,RVX-208,train,69
+Donor 2::Myeloid cells,Raloxifene,train,75
+Donor 2::Myeloid cells,Resminostat,train,56
+Donor 2::Myeloid cells,Ricolinostat,train,99
+Donor 2::Myeloid cells,Riociguat,train,142
+Donor 2::Myeloid cells,Ruxolitinib,train,34
+Donor 2::Myeloid cells,SB525334,train,207
+Donor 2::Myeloid cells,SCH-58261,tune,119
+Donor 2::Myeloid cells,SLx-2119,train,199
+Donor 2::Myeloid cells,STK219801,train,172
+Donor 2::Myeloid cells,Saracatinib,train,87
+Donor 2::Myeloid cells,Scriptaid,train,25
+Donor 2::Myeloid cells,Selumetinib,train,84
+Donor 2::Myeloid cells,Sgc-cbp30,train,116
+Donor 2::Myeloid cells,Sunitinib,calibration,109
+Donor 2::Myeloid cells,TGX 221,calibration,85
+Donor 2::Myeloid cells,TIE2 Kinase Inhibitor,train,135
+Donor 2::Myeloid cells,TL_HRAS26,train,104
+Donor 2::Myeloid cells,TR-14035,train,106
+Donor 2::Myeloid cells,Tacalcitol,train,180
+Donor 2::Myeloid cells,Tipifarnib,train,115
+Donor 2::Myeloid cells,Tivantinib,train,78
+Donor 2::Myeloid cells,Tivozanib,train,142
+Donor 2::Myeloid cells,Topotecan,tune,76
+Donor 2::Myeloid cells,Tosedostat,train,45
+Donor 2::Myeloid cells,Trametinib,train,26
+Donor 2::Myeloid cells,UNII-BXU45ZH6LI,train,26
+Donor 2::Myeloid cells,Vandetanib,train,77
+Donor 2::Myeloid cells,Vanoxerine,train,110
+Donor 2::Myeloid cells,Vardenafil,train,62
+Donor 2::Myeloid cells,YK 4-279,train,94
+Donor 2::NK cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,48
+Donor 2::NK cells,ABT-199 (GDC-0199),train,31
+Donor 2::NK cells,AMD-070 (hydrochloride),train,41
+Donor 2::NK cells,AT 7867,train,46
+Donor 2::NK cells,AVL-292,train,35
+Donor 2::NK cells,AZ628,excluded,43
+Donor 2::NK cells,AZD-8330,train,50
+Donor 2::NK cells,AZD3514,train,25
+Donor 2::NK cells,Alogliptin,train,43
+Donor 2::NK cells,Amiodarone,train,30
+Donor 2::NK cells,Atorvastatin,train,46
+Donor 2::NK cells,Azacitidine,train,34
+Donor 2::NK cells,BAY 87-2243,train,34
+Donor 2::NK cells,BI-D1870,train,28
+Donor 2::NK cells,BMS-265246,train,40
+Donor 2::NK cells,BMS-536924,train,40
+Donor 2::NK cells,BMS-777607,train,31
+Donor 2::NK cells,BX 912,train,25
+Donor 2::NK cells,Bosutinib,train,41
+Donor 2::NK cells,Buspirone,train,60
+Donor 2::NK cells,CC-401,train,43
+Donor 2::NK cells,CEP-37440,train,52
+Donor 2::NK cells,CGM-097,train,29
+Donor 2::NK cells,CHIR-99021,train,37
+Donor 2::NK cells,Cabozantinib,train,32
+Donor 2::NK cells,Canertinib,train,44
+Donor 2::NK cells,Ceritinib,calibration,28
+Donor 2::NK cells,Chlorpheniramine,train,24
+Donor 2::NK cells,Clemastine,train,32
+Donor 2::NK cells,Clomipramine,train,39
+Donor 2::NK cells,Clotrimazole,train,41
+Donor 2::NK cells,Colchicine,train,23
+Donor 2::NK cells,Colforsin,train,42
+Donor 2::NK cells,Crizotinib,train,36
+Donor 2::NK cells,Dactolisib,excluded,41
+Donor 2::NK cells,Decitabine,train,32
+Donor 2::NK cells,Defactinib,train,33
+Donor 2::NK cells,Desloratadine,train,38
+Donor 2::NK cells,Disulfiram,train,22
+Donor 2::NK cells,Dovitinib,train,33
+Donor 2::NK cells,Doxorubicin,tune,34
+Donor 2::NK cells,FK 866,train,23
+Donor 2::NK cells,Flutamide,calibration,28
+Donor 2::NK cells,Foretinib,train,33
+Donor 2::NK cells,GLPG0634,train,36
+Donor 2::NK cells,GO-6976,excluded,33
+Donor 2::NK cells,GSK-1070916,train,43
+Donor 2::NK cells,GSK256066,train,36
+Donor 2::NK cells,GW843682X,train,35
+Donor 2::NK cells,HMN-214,calibration,68
+Donor 2::NK cells,HYDROXYUREA,train,29
+Donor 2::NK cells,I-BET151,excluded,39
+Donor 2::NK cells,IKK Inhibitor VII,calibration,32
+Donor 2::NK cells,IMD-0354,train,23
+Donor 2::NK cells,Idelalisib,train,29
+Donor 2::NK cells,Imatinib,train,34
+Donor 2::NK cells,Isoniazid,calibration,23
+Donor 2::NK cells,Ixabepilone,train,46
+Donor 2::NK cells,K-02288,train,47
+Donor 2::NK cells,Ketoconazole,tune,20
+Donor 2::NK cells,LDN 193189,train,43
+Donor 2::NK cells,LY2090314,train,31
+Donor 2::NK cells,Lamivudine,tune,21
+Donor 2::NK cells,Lapatinib,train,49
+Donor 2::NK cells,Linagliptin,train,38
+Donor 2::NK cells,MGCD-265,train,46
+Donor 2::NK cells,MK-5108,train,32
+Donor 2::NK cells,Masitinib,train,65
+Donor 2::NK cells,Methotrexate,train,53
+Donor 2::NK cells,Midostaurin,train,40
+Donor 2::NK cells,Mometasone Furoate,train,24
+Donor 2::NK cells,Mubritinib (TAK 165),tune,31
+Donor 2::NK cells,Nefazodone,train,45
+Donor 2::NK cells,Nilotinib,train,28
+Donor 2::NK cells,O-Demethylated Adapalene,excluded,31
+Donor 2::NK cells,OSI-930,train,46
+Donor 2::NK cells,Oxybenzone,train,41
+Donor 2::NK cells,PD-0325901,train,32
+Donor 2::NK cells,PF-03814735,train,46
+Donor 2::NK cells,PF-04691502,train,22
+Donor 2::NK cells,PRT-062607,train,31
+Donor 2::NK cells,Palbociclib,train,36
+Donor 2::NK cells,Penfluridol,train,30
+Donor 2::NK cells,Phenylbutazone,train,45
+Donor 2::NK cells,Pitavastatin Calcium,train,44
+Donor 2::NK cells,Pomalidomide,train,58
+Donor 2::NK cells,Porcn Inhibitor III,train,32
+Donor 2::NK cells,Prednisolone,train,35
+Donor 2::NK cells,Protriptyline,train,44
+Donor 2::NK cells,Quizartinib,train,33
+Donor 2::NK cells,R428,train,23
+Donor 2::NK cells,RG7090,train,35
+Donor 2::NK cells,RG7112,train,43
+Donor 2::NK cells,RN-486,train,38
+Donor 2::NK cells,RVX-208,calibration,24
+Donor 2::NK cells,Raloxifene,train,31
+Donor 2::NK cells,Resminostat,train,34
+Donor 2::NK cells,Ricolinostat,train,25
+Donor 2::NK cells,Riociguat,train,37
+Donor 2::NK cells,Ruxolitinib,train,38
+Donor 2::NK cells,SB525334,train,39
+Donor 2::NK cells,SCH-58261,train,30
+Donor 2::NK cells,SLx-2119,train,42
+Donor 2::NK cells,STK219801,train,47
+Donor 2::NK cells,Saracatinib,excluded,40
+Donor 2::NK cells,Scriptaid,train,31
+Donor 2::NK cells,Selumetinib,excluded,48
+Donor 2::NK cells,Sgc-cbp30,train,42
+Donor 2::NK cells,Sunitinib,train,36
+Donor 2::NK cells,TGX 221,train,37
+Donor 2::NK cells,TIE2 Kinase Inhibitor,train,46
+Donor 2::NK cells,TL_HRAS26,train,55
+Donor 2::NK cells,TPCA-1,excluded,23
+Donor 2::NK cells,TR-14035,train,50
+Donor 2::NK cells,Tacalcitol,train,35
+Donor 2::NK cells,Tipifarnib,excluded,39
+Donor 2::NK cells,Tivantinib,train,36
+Donor 2::NK cells,Tivozanib,train,41
+Donor 2::NK cells,Topotecan,train,36
+Donor 2::NK cells,Tosedostat,train,20
+Donor 2::NK cells,Trametinib,train,25
+Donor 2::NK cells,Vandetanib,train,33
+Donor 2::NK cells,Vanoxerine,train,31
+Donor 2::NK cells,Vardenafil,train,20
+Donor 2::NK cells,YK 4-279,train,31
+Donor 2::T cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,train,446
+Donor 2::T cells,ABT-199 (GDC-0199),train,360
+Donor 2::T cells,ABT737,excluded,196
+Donor 2::T cells,AMD-070 (hydrochloride),train,303
+Donor 2::T cells,AT 7867,calibration,464
+Donor 2::T cells,AT13387,excluded,246
+Donor 2::T cells,AVL-292,excluded,416
+Donor 2::T cells,AZ628,train,342
+Donor 2::T cells,AZD-8330,train,380
+Donor 2::T cells,AZD3514,train,293
+Donor 2::T cells,AZD4547,train,267
+Donor 2::T cells,Alogliptin,train,284
+Donor 2::T cells,Amiodarone,train,341
+Donor 2::T cells,Atorvastatin,train,452
+Donor 2::T cells,Azacitidine,excluded,442
+Donor 2::T cells,BAY 61-3606,train,270
+Donor 2::T cells,BAY 87-2243,train,409
+Donor 2::T cells,BI-D1870,excluded,352
+Donor 2::T cells,BMS-265246,train,439
+Donor 2::T cells,BMS-387032,excluded,84
+Donor 2::T cells,BMS-536924,train,373
+Donor 2::T cells,BMS-777607,train,365
+Donor 2::T cells,BX 912,train,315
+Donor 2::T cells,Bosutinib,train,304
+Donor 2::T cells,Buspirone,train,493
+Donor 2::T cells,CC-401,train,467
+Donor 2::T cells,CEP-37440,train,390
+Donor 2::T cells,CGM-097,calibration,302
+Donor 2::T cells,CHIR-99021,train,305
+Donor 2::T cells,Cabozantinib,train,344
+Donor 2::T cells,Canertinib,calibration,404
+Donor 2::T cells,Ceritinib,train,259
+Donor 2::T cells,Chlorpheniramine,train,294
+Donor 2::T cells,Clemastine,train,357
+Donor 2::T cells,Clomipramine,excluded,310
+Donor 2::T cells,Clotrimazole,train,393
+Donor 2::T cells,Colchicine,train,235
+Donor 2::T cells,Colforsin,train,408
+Donor 2::T cells,Crizotinib,train,341
+Donor 2::T cells,Dactolisib,train,457
+Donor 2::T cells,Dasatinib,train,277
+Donor 2::T cells,Decitabine,train,364
+Donor 2::T cells,Defactinib,train,421
+Donor 2::T cells,Desloratadine,train,404
+Donor 2::T cells,Disulfiram,train,253
+Donor 2::T cells,Dovitinib,train,359
+Donor 2::T cells,Doxorubicin,train,325
+Donor 2::T cells,FK 866,train,266
+Donor 2::T cells,Flutamide,train,264
+Donor 2::T cells,Foretinib,train,371
+Donor 2::T cells,GLPG0634,calibration,345
+Donor 2::T cells,GO-6976,train,310
+Donor 2::T cells,GSK-1070916,train,367
+Donor 2::T cells,GSK256066,train,384
+Donor 2::T cells,GW843682X,train,503
+Donor 2::T cells,Ganetespib (STA-9090),train,308
+Donor 2::T cells,HMN-214,train,586
+Donor 2::T cells,HYDROXYUREA,calibration,210
+Donor 2::T cells,I-BET151,train,338
+Donor 2::T cells,IKK Inhibitor VII,train,349
+Donor 2::T cells,IMD-0354,train,313
+Donor 2::T cells,IN1451,train,25
+Donor 2::T cells,Idelalisib,train,328
+Donor 2::T cells,Imatinib,train,394
+Donor 2::T cells,Isoniazid,train,287
+Donor 2::T cells,Ixabepilone,train,458
+Donor 2::T cells,K-02288,train,376
+Donor 2::T cells,Ketoconazole,train,335
+Donor 2::T cells,LDN 193189,calibration,389
+Donor 2::T cells,LY2090314,train,317
+Donor 2::T cells,Lamivudine,train,151
+Donor 2::T cells,Lapatinib,train,467
+Donor 2::T cells,Linagliptin,train,283
+Donor 2::T cells,MGCD-265,train,436
+Donor 2::T cells,MK-5108,train,469
+Donor 2::T cells,Masitinib,train,512
+Donor 2::T cells,Methotrexate,train,463
+Donor 2::T cells,Midostaurin,train,286
+Donor 2::T cells,Mometasone Furoate,train,375
+Donor 2::T cells,Mubritinib (TAK 165),train,369
+Donor 2::T cells,Navitoclax,tune,307
+Donor 2::T cells,Nefazodone,train,424
+Donor 2::T cells,Nilotinib,tune,254
+Donor 2::T cells,O-Demethylated Adapalene,train,301
+Donor 2::T cells,OSI-930,train,491
+Donor 2::T cells,Oxybenzone,train,469
+Donor 2::T cells,PD-0325901,train,385
+Donor 2::T cells,PF-03814735,train,360
+Donor 2::T cells,PF-04691502,train,280
+Donor 2::T cells,PRT-062607,train,312
+Donor 2::T cells,Palbociclib,train,347
+Donor 2::T cells,Penfluridol,train,365
+Donor 2::T cells,Perhexiline,train,298
+Donor 2::T cells,Phenylbutazone,train,539
+Donor 2::T cells,Pitavastatin Calcium,train,485
+Donor 2::T cells,Pomalidomide,train,505
+Donor 2::T cells,Porcn Inhibitor III,train,414
+Donor 2::T cells,Prednisolone,excluded,437
+Donor 2::T cells,Proscillaridin A;Proscillaridin-A,train,335
+Donor 2::T cells,Protriptyline,train,394
+Donor 2::T cells,Quizartinib,tune,347
+Donor 2::T cells,R428,train,357
+Donor 2::T cells,RG7090,train,471
+Donor 2::T cells,RG7112,train,391
+Donor 2::T cells,RN-486,train,368
+Donor 2::T cells,RVX-208,train,359
+Donor 2::T cells,Raloxifene,tune,318
+Donor 2::T cells,Resminostat,train,416
+Donor 2::T cells,Ricolinostat,train,438
+Donor 2::T cells,Riociguat,tune,408
+Donor 2::T cells,Ruxolitinib,train,344
+Donor 2::T cells,SB525334,train,513
+Donor 2::T cells,SCH-58261,train,346
+Donor 2::T cells,SLx-2119,train,383
+Donor 2::T cells,STK219801,train,407
+Donor 2::T cells,Saracatinib,train,397
+Donor 2::T cells,Scriptaid,train,379
+Donor 2::T cells,Selumetinib,train,497
+Donor 2::T cells,Sgc-cbp30,train,380
+Donor 2::T cells,Sunitinib,train,407
+Donor 2::T cells,TGX 221,train,402
+Donor 2::T cells,TIE2 Kinase Inhibitor,train,435
+Donor 2::T cells,TL_HRAS26,train,385
+Donor 2::T cells,TPCA-1,train,324
+Donor 2::T cells,TR-14035,train,424
+Donor 2::T cells,Tacalcitol,train,398
+Donor 2::T cells,Tamatinib,train,331
+Donor 2::T cells,Tipifarnib,train,390
+Donor 2::T cells,Tivantinib,train,364
+Donor 2::T cells,Tivozanib,train,487
+Donor 2::T cells,Topotecan,train,435
+Donor 2::T cells,Tosedostat,train,193
+Donor 2::T cells,Trametinib,excluded,359
+Donor 2::T cells,UNII-BXU45ZH6LI,excluded,93
+Donor 2::T cells,Vandetanib,train,281
+Donor 2::T cells,Vanoxerine,train,307
+Donor 2::T cells,Vardenafil,train,302
+Donor 2::T cells,Vorinostat,excluded,221
+Donor 2::T cells,YK 4-279,excluded,302
+Donor 3::B cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,test,53
+Donor 3::B cells,AMD-070 (hydrochloride),test,52
+Donor 3::B cells,AT 7867,test,89
+Donor 3::B cells,AT13387,test,66
+Donor 3::B cells,AVL-292,test,107
+Donor 3::B cells,AZ628,test,79
+Donor 3::B cells,AZD-8330,test,87
+Donor 3::B cells,AZD3514,test,66
+Donor 3::B cells,AZD4547,test,82
+Donor 3::B cells,Alogliptin,test,70
+Donor 3::B cells,Amiodarone,test,85
+Donor 3::B cells,Atorvastatin,test,91
+Donor 3::B cells,Azacitidine,test,99
+Donor 3::B cells,BAY 61-3606,test,65
+Donor 3::B cells,BAY 87-2243,test,69
+Donor 3::B cells,BI-D1870,test,54
+Donor 3::B cells,BMS-265246,test,102
+Donor 3::B cells,BMS-536924,test,64
+Donor 3::B cells,BMS-777607,test,84
+Donor 3::B cells,BX 912,test,83
+Donor 3::B cells,Bosutinib,test,59
+Donor 3::B cells,Buspirone,test,93
+Donor 3::B cells,CC-401,test,68
+Donor 3::B cells,CEP-37440,test,91
+Donor 3::B cells,CGM-097,test,38
+Donor 3::B cells,CHIR-99021,test,81
+Donor 3::B cells,Cabozantinib,test,84
+Donor 3::B cells,Canertinib,test,91
+Donor 3::B cells,Ceritinib,test,83
+Donor 3::B cells,Chlorpheniramine,test,72
+Donor 3::B cells,Clemastine,test,118
+Donor 3::B cells,Clomipramine,test,108
+Donor 3::B cells,Clotrimazole,test,86
+Donor 3::B cells,Colchicine,test,42
+Donor 3::B cells,Colforsin,test,59
+Donor 3::B cells,Crizotinib,test,73
+Donor 3::B cells,Dactolisib,test,65
+Donor 3::B cells,Dasatinib,test,49
+Donor 3::B cells,Decitabine,test,67
+Donor 3::B cells,Defactinib,test,62
+Donor 3::B cells,Desloratadine,test,77
+Donor 3::B cells,Disulfiram,test,63
+Donor 3::B cells,Dovitinib,test,81
+Donor 3::B cells,Doxorubicin,test,78
+Donor 3::B cells,FK 866,test,56
+Donor 3::B cells,Flutamide,test,63
+Donor 3::B cells,Foretinib,test,79
+Donor 3::B cells,GLPG0634,test,58
+Donor 3::B cells,GO-6976,test,90
+Donor 3::B cells,GSK-1070916,test,73
+Donor 3::B cells,GSK256066,test,101
+Donor 3::B cells,GW843682X,test,85
+Donor 3::B cells,Ganetespib (STA-9090),test,89
+Donor 3::B cells,HMN-214,test,82
+Donor 3::B cells,HYDROXYUREA,test,77
+Donor 3::B cells,I-BET151,test,53
+Donor 3::B cells,IKK Inhibitor VII,test,54
+Donor 3::B cells,IMD-0354,test,24
+Donor 3::B cells,IN1451,test,40
+Donor 3::B cells,Idelalisib,test,78
+Donor 3::B cells,Imatinib,test,85
+Donor 3::B cells,Isoniazid,test,63
+Donor 3::B cells,Ixabepilone,test,84
+Donor 3::B cells,K-02288,test,73
+Donor 3::B cells,Ketoconazole,test,50
+Donor 3::B cells,LDN 193189,test,66
+Donor 3::B cells,LY2090314,test,72
+Donor 3::B cells,Lamivudine,test,99
+Donor 3::B cells,Lapatinib,test,95
+Donor 3::B cells,Linagliptin,test,66
+Donor 3::B cells,MGCD-265,test,83
+Donor 3::B cells,MK-5108,test,96
+Donor 3::B cells,Masitinib,test,71
+Donor 3::B cells,Methotrexate,test,107
+Donor 3::B cells,Midostaurin,test,84
+Donor 3::B cells,Mometasone Furoate,test,45
+Donor 3::B cells,Mubritinib (TAK 165),test,66
+Donor 3::B cells,Nefazodone,test,57
+Donor 3::B cells,Nilotinib,test,62
+Donor 3::B cells,O-Demethylated Adapalene,test,67
+Donor 3::B cells,OSI-930,test,78
+Donor 3::B cells,Oxybenzone,test,72
+Donor 3::B cells,PD-0325901,test,65
+Donor 3::B cells,PF-03814735,test,56
+Donor 3::B cells,PF-04691502,test,57
+Donor 3::B cells,PRT-062607,test,72
+Donor 3::B cells,Palbociclib,test,65
+Donor 3::B cells,Penfluridol,test,73
+Donor 3::B cells,Perhexiline,test,65
+Donor 3::B cells,Phenylbutazone,test,83
+Donor 3::B cells,Pitavastatin Calcium,test,65
+Donor 3::B cells,Pomalidomide,test,78
+Donor 3::B cells,Porcn Inhibitor III,test,92
+Donor 3::B cells,Prednisolone,test,74
+Donor 3::B cells,Proscillaridin A;Proscillaridin-A,test,85
+Donor 3::B cells,Protriptyline,test,71
+Donor 3::B cells,Quizartinib,test,87
+Donor 3::B cells,R428,test,56
+Donor 3::B cells,RG7090,test,70
+Donor 3::B cells,RG7112,test,88
+Donor 3::B cells,RN-486,test,85
+Donor 3::B cells,RVX-208,test,85
+Donor 3::B cells,Raloxifene,test,76
+Donor 3::B cells,Resminostat,test,61
+Donor 3::B cells,Ricolinostat,test,93
+Donor 3::B cells,Riociguat,test,71
+Donor 3::B cells,Ruxolitinib,test,71
+Donor 3::B cells,SB525334,test,66
+Donor 3::B cells,SCH-58261,test,78
+Donor 3::B cells,SLx-2119,test,78
+Donor 3::B cells,STK219801,test,89
+Donor 3::B cells,Saracatinib,test,79
+Donor 3::B cells,Scriptaid,test,67
+Donor 3::B cells,Selumetinib,test,47
+Donor 3::B cells,Sgc-cbp30,test,72
+Donor 3::B cells,Sunitinib,test,63
+Donor 3::B cells,TGX 221,test,69
+Donor 3::B cells,TIE2 Kinase Inhibitor,test,57
+Donor 3::B cells,TL_HRAS26,test,47
+Donor 3::B cells,TPCA-1,test,64
+Donor 3::B cells,TR-14035,test,65
+Donor 3::B cells,Tacalcitol,test,69
+Donor 3::B cells,Tamatinib,test,80
+Donor 3::B cells,Tipifarnib,test,80
+Donor 3::B cells,Tivantinib,test,67
+Donor 3::B cells,Tivozanib,test,56
+Donor 3::B cells,Topotecan,test,112
+Donor 3::B cells,Tosedostat,test,72
+Donor 3::B cells,Trametinib,test,88
+Donor 3::B cells,UNII-BXU45ZH6LI,test,46
+Donor 3::B cells,Vandetanib,test,81
+Donor 3::B cells,Vanoxerine,test,82
+Donor 3::B cells,Vardenafil,test,84
+Donor 3::B cells,Vorinostat,test,72
+Donor 3::B cells,YK 4-279,test,98
+Donor 3::Myeloid cells,ABT-199 (GDC-0199),test,130
+Donor 3::Myeloid cells,ABT737,test,70
+Donor 3::Myeloid cells,AMD-070 (hydrochloride),test,69
+Donor 3::Myeloid cells,AT 7867,test,83
+Donor 3::Myeloid cells,AVL-292,test,27
+Donor 3::Myeloid cells,AZ628,test,24
+Donor 3::Myeloid cells,AZD-8330,test,41
+Donor 3::Myeloid cells,AZD3514,test,60
+Donor 3::Myeloid cells,AZD4547,test,78
+Donor 3::Myeloid cells,Alogliptin,test,73
+Donor 3::Myeloid cells,Amiodarone,test,81
+Donor 3::Myeloid cells,Atorvastatin,test,113
+Donor 3::Myeloid cells,Azacitidine,test,104
+Donor 3::Myeloid cells,BAY 61-3606,test,55
+Donor 3::Myeloid cells,BAY 87-2243,test,50
+Donor 3::Myeloid cells,BI-D1870,test,48
+Donor 3::Myeloid cells,BMS-265246,test,96
+Donor 3::Myeloid cells,BMS-777607,test,61
+Donor 3::Myeloid cells,BX 912,test,76
+Donor 3::Myeloid cells,Bosutinib,test,55
+Donor 3::Myeloid cells,Buspirone,test,136
+Donor 3::Myeloid cells,CC-401,test,52
+Donor 3::Myeloid cells,CEP-37440,test,164
+Donor 3::Myeloid cells,CGM-097,test,47
+Donor 3::Myeloid cells,CHIR-99021,test,33
+Donor 3::Myeloid cells,Cabozantinib,test,61
+Donor 3::Myeloid cells,Canertinib,test,20
+Donor 3::Myeloid cells,Ceritinib,test,73
+Donor 3::Myeloid cells,Chlorpheniramine,test,110
+Donor 3::Myeloid cells,Clemastine,test,143
+Donor 3::Myeloid cells,Clomipramine,test,131
+Donor 3::Myeloid cells,Clotrimazole,test,93
+Donor 3::Myeloid cells,Colchicine,test,90
+Donor 3::Myeloid cells,Colforsin,test,62
+Donor 3::Myeloid cells,Crizotinib,test,61
+Donor 3::Myeloid cells,Dactolisib,test,45
+Donor 3::Myeloid cells,Decitabine,test,53
+Donor 3::Myeloid cells,Defactinib,test,68
+Donor 3::Myeloid cells,Desloratadine,test,65
+Donor 3::Myeloid cells,Disulfiram,test,64
+Donor 3::Myeloid cells,Dovitinib,test,35
+Donor 3::Myeloid cells,Doxorubicin,test,48
+Donor 3::Myeloid cells,FK 866,test,50
+Donor 3::Myeloid cells,Flutamide,test,68
+Donor 3::Myeloid cells,GLPG0634,test,44
+Donor 3::Myeloid cells,GO-6976,test,79
+Donor 3::Myeloid cells,GSK-1070916,test,114
+Donor 3::Myeloid cells,GSK256066,test,224
+Donor 3::Myeloid cells,GW843682X,test,70
+Donor 3::Myeloid cells,Ganetespib (STA-9090),test,23
+Donor 3::Myeloid cells,HMN-214,test,103
+Donor 3::Myeloid cells,HYDROXYUREA,test,81
+Donor 3::Myeloid cells,I-BET151,test,46
+Donor 3::Myeloid cells,IKK Inhibitor VII,test,23
+Donor 3::Myeloid cells,IMD-0354,test,28
+Donor 3::Myeloid cells,IN1451,test,79
+Donor 3::Myeloid cells,Idelalisib,test,52
+Donor 3::Myeloid cells,Imatinib,test,62
+Donor 3::Myeloid cells,Isoniazid,test,60
+Donor 3::Myeloid cells,Ixabepilone,test,99
+Donor 3::Myeloid cells,K-02288,test,83
+Donor 3::Myeloid cells,Ketoconazole,test,48
+Donor 3::Myeloid cells,LDN 193189,test,68
+Donor 3::Myeloid cells,LY2090314,test,155
+Donor 3::Myeloid cells,Lamivudine,test,90
+Donor 3::Myeloid cells,Lapatinib,test,89
+Donor 3::Myeloid cells,Linagliptin,test,68
+Donor 3::Myeloid cells,MGCD-265,test,89
+Donor 3::Myeloid cells,MK-5108,test,103
+Donor 3::Myeloid cells,Masitinib,test,94
+Donor 3::Myeloid cells,Methotrexate,test,152
+Donor 3::Myeloid cells,Midostaurin,test,99
+Donor 3::Myeloid cells,Mometasone Furoate,test,38
+Donor 3::Myeloid cells,Mubritinib (TAK 165),test,81
+Donor 3::Myeloid cells,Navitoclax,test,39
+Donor 3::Myeloid cells,Nefazodone,test,50
+Donor 3::Myeloid cells,Nilotinib,test,36
+Donor 3::Myeloid cells,O-Demethylated Adapalene,test,50
+Donor 3::Myeloid cells,OSI-930,test,95
+Donor 3::Myeloid cells,Oxybenzone,test,92
+Donor 3::Myeloid cells,PD-0325901,test,37
+Donor 3::Myeloid cells,PF-03814735,test,30
+Donor 3::Myeloid cells,PF-04691502,test,39
+Donor 3::Myeloid cells,PRT-062607,test,24
+Donor 3::Myeloid cells,Palbociclib,test,98
+Donor 3::Myeloid cells,Penfluridol,test,84
+Donor 3::Myeloid cells,Perhexiline,test,22
+Donor 3::Myeloid cells,Phenylbutazone,test,105
+Donor 3::Myeloid cells,Pitavastatin Calcium,test,41
+Donor 3::Myeloid cells,Pomalidomide,test,71
+Donor 3::Myeloid cells,Porcn Inhibitor III,test,128
+Donor 3::Myeloid cells,Prednisolone,test,85
+Donor 3::Myeloid cells,Proscillaridin A;Proscillaridin-A,test,23
+Donor 3::Myeloid cells,Protriptyline,test,132
+Donor 3::Myeloid cells,Quizartinib,test,46
+Donor 3::Myeloid cells,R428,test,72
+Donor 3::Myeloid cells,RG7090,test,83
+Donor 3::Myeloid cells,RG7112,test,140
+Donor 3::Myeloid cells,RN-486,test,86
+Donor 3::Myeloid cells,RVX-208,test,59
+Donor 3::Myeloid cells,Raloxifene,test,83
+Donor 3::Myeloid cells,Resminostat,test,53
+Donor 3::Myeloid cells,Ricolinostat,test,140
+Donor 3::Myeloid cells,Riociguat,test,62
+Donor 3::Myeloid cells,Ruxolitinib,test,28
+Donor 3::Myeloid cells,SB525334,test,83
+Donor 3::Myeloid cells,SCH-58261,test,89
+Donor 3::Myeloid cells,SLx-2119,test,99
+Donor 3::Myeloid cells,STK219801,test,140
+Donor 3::Myeloid cells,Saracatinib,test,74
+Donor 3::Myeloid cells,Scriptaid,test,52
+Donor 3::Myeloid cells,Selumetinib,test,22
+Donor 3::Myeloid cells,Sgc-cbp30,test,91
+Donor 3::Myeloid cells,Sunitinib,test,38
+Donor 3::Myeloid cells,TGX 221,test,63
+Donor 3::Myeloid cells,TIE2 Kinase Inhibitor,test,75
+Donor 3::Myeloid cells,TL_HRAS26,test,44
+Donor 3::Myeloid cells,TPCA-1,test,20
+Donor 3::Myeloid cells,TR-14035,test,72
+Donor 3::Myeloid cells,Tacalcitol,test,93
+Donor 3::Myeloid cells,Tipifarnib,test,112
+Donor 3::Myeloid cells,Tivantinib,test,67
+Donor 3::Myeloid cells,Tivozanib,test,80
+Donor 3::Myeloid cells,Topotecan,test,141
+Donor 3::Myeloid cells,Tosedostat,test,85
+Donor 3::Myeloid cells,Trametinib,test,62
+Donor 3::Myeloid cells,Vandetanib,test,64
+Donor 3::Myeloid cells,Vanoxerine,test,88
+Donor 3::Myeloid cells,Vardenafil,test,112
+Donor 3::Myeloid cells,Vorinostat,test,54
+Donor 3::Myeloid cells,YK 4-279,test,147
+Donor 3::NK cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,test,40
+Donor 3::NK cells,ABT-199 (GDC-0199),test,50
+Donor 3::NK cells,AMD-070 (hydrochloride),test,38
+Donor 3::NK cells,AT 7867,test,51
+Donor 3::NK cells,AT13387,test,29
+Donor 3::NK cells,AVL-292,test,49
+Donor 3::NK cells,AZ628,test,43
+Donor 3::NK cells,AZD-8330,test,39
+Donor 3::NK cells,AZD3514,test,34
+Donor 3::NK cells,AZD4547,test,45
+Donor 3::NK cells,Alogliptin,test,39
+Donor 3::NK cells,Amiodarone,test,47
+Donor 3::NK cells,Atorvastatin,test,52
+Donor 3::NK cells,Azacitidine,test,49
+Donor 3::NK cells,BAY 61-3606,test,38
+Donor 3::NK cells,BAY 87-2243,test,50
+Donor 3::NK cells,BI-D1870,test,26
+Donor 3::NK cells,BMS-265246,test,41
+Donor 3::NK cells,BMS-387032,test,46
+Donor 3::NK cells,BMS-536924,test,48
+Donor 3::NK cells,BMS-777607,test,36
+Donor 3::NK cells,BX 912,test,49
+Donor 3::NK cells,Bosutinib,test,45
+Donor 3::NK cells,Buspirone,test,46
+Donor 3::NK cells,CC-401,test,26
+Donor 3::NK cells,CEP-37440,test,43
+Donor 3::NK cells,CGM-097,test,22
+Donor 3::NK cells,CHIR-99021,test,44
+Donor 3::NK cells,Cabozantinib,test,45
+Donor 3::NK cells,Canertinib,test,45
+Donor 3::NK cells,Ceritinib,test,40
+Donor 3::NK cells,Chlorpheniramine,test,59
+Donor 3::NK cells,Clemastine,test,57
+Donor 3::NK cells,Clomipramine,test,66
+Donor 3::NK cells,Clotrimazole,test,51
+Donor 3::NK cells,Colchicine,test,37
+Donor 3::NK cells,Colforsin,test,41
+Donor 3::NK cells,Crizotinib,test,40
+Donor 3::NK cells,Dactolisib,test,36
+Donor 3::NK cells,Dasatinib,test,21
+Donor 3::NK cells,Decitabine,test,40
+Donor 3::NK cells,Defactinib,test,39
+Donor 3::NK cells,Desloratadine,test,38
+Donor 3::NK cells,Disulfiram,test,39
+Donor 3::NK cells,Dovitinib,test,31
+Donor 3::NK cells,Doxorubicin,test,39
+Donor 3::NK cells,FK 866,test,26
+Donor 3::NK cells,Foretinib,test,31
+Donor 3::NK cells,GLPG0634,test,46
+Donor 3::NK cells,GO-6976,test,35
+Donor 3::NK cells,GSK-1070916,test,49
+Donor 3::NK cells,GSK256066,test,67
+Donor 3::NK cells,GW843682X,test,33
+Donor 3::NK cells,Ganetespib (STA-9090),test,55
+Donor 3::NK cells,HMN-214,test,33
+Donor 3::NK cells,HYDROXYUREA,test,42
+Donor 3::NK cells,I-BET151,test,23
+Donor 3::NK cells,IKK Inhibitor VII,test,29
+Donor 3::NK cells,IN1451,test,24
+Donor 3::NK cells,Idelalisib,test,40
+Donor 3::NK cells,Imatinib,test,28
+Donor 3::NK cells,Isoniazid,test,33
+Donor 3::NK cells,Ixabepilone,test,45
+Donor 3::NK cells,K-02288,test,45
+Donor 3::NK cells,LDN 193189,test,44
+Donor 3::NK cells,LY2090314,test,48
+Donor 3::NK cells,Lamivudine,test,57
+Donor 3::NK cells,Lapatinib,test,48
+Donor 3::NK cells,Linagliptin,test,52
+Donor 3::NK cells,MGCD-265,test,44
+Donor 3::NK cells,MK-5108,test,46
+Donor 3::NK cells,Masitinib,test,43
+Donor 3::NK cells,Methotrexate,test,58
+Donor 3::NK cells,Midostaurin,test,50
+Donor 3::NK cells,Mometasone Furoate,test,31
+Donor 3::NK cells,Mubritinib (TAK 165),test,36
+Donor 3::NK cells,Nefazodone,test,31
+Donor 3::NK cells,Nilotinib,test,33
+Donor 3::NK cells,O-Demethylated Adapalene,test,35
+Donor 3::NK cells,OSI-930,test,47
+Donor 3::NK cells,Oxybenzone,test,31
+Donor 3::NK cells,PF-03814735,test,29
+Donor 3::NK cells,PF-04691502,test,27
+Donor 3::NK cells,PRT-062607,test,51
+Donor 3::NK cells,Palbociclib,test,57
+Donor 3::NK cells,Penfluridol,test,49
+Donor 3::NK cells,Perhexiline,test,24
+Donor 3::NK cells,Phenylbutazone,test,54
+Donor 3::NK cells,Pitavastatin Calcium,test,32
+Donor 3::NK cells,Pomalidomide,test,50
+Donor 3::NK cells,Porcn Inhibitor III,test,57
+Donor 3::NK cells,Prednisolone,test,50
+Donor 3::NK cells,Proscillaridin A;Proscillaridin-A,test,44
+Donor 3::NK cells,Protriptyline,test,41
+Donor 3::NK cells,Quizartinib,test,36
+Donor 3::NK cells,R428,test,33
+Donor 3::NK cells,RG7090,test,33
+Donor 3::NK cells,RG7112,test,49
+Donor 3::NK cells,RN-486,test,33
+Donor 3::NK cells,RVX-208,test,59
+Donor 3::NK cells,Raloxifene,test,34
+Donor 3::NK cells,Resminostat,test,35
+Donor 3::NK cells,Ricolinostat,test,43
+Donor 3::NK cells,Riociguat,test,42
+Donor 3::NK cells,Ruxolitinib,test,48
+Donor 3::NK cells,SB525334,test,45
+Donor 3::NK cells,SCH-58261,test,35
+Donor 3::NK cells,SLx-2119,test,41
+Donor 3::NK cells,STK219801,test,51
+Donor 3::NK cells,Saracatinib,test,36
+Donor 3::NK cells,Scriptaid,test,40
+Donor 3::NK cells,Selumetinib,test,29
+Donor 3::NK cells,Sgc-cbp30,test,41
+Donor 3::NK cells,Sunitinib,test,32
+Donor 3::NK cells,TGX 221,test,45
+Donor 3::NK cells,TIE2 Kinase Inhibitor,test,43
+Donor 3::NK cells,TL_HRAS26,test,31
+Donor 3::NK cells,TPCA-1,test,33
+Donor 3::NK cells,TR-14035,test,46
+Donor 3::NK cells,Tacalcitol,test,33
+Donor 3::NK cells,Tamatinib,test,55
+Donor 3::NK cells,Tipifarnib,test,45
+Donor 3::NK cells,Tivantinib,test,32
+Donor 3::NK cells,Tivozanib,test,42
+Donor 3::NK cells,Topotecan,test,53
+Donor 3::NK cells,Tosedostat,test,34
+Donor 3::NK cells,Trametinib,test,38
+Donor 3::NK cells,Vandetanib,test,49
+Donor 3::NK cells,Vanoxerine,test,45
+Donor 3::NK cells,Vardenafil,test,40
+Donor 3::NK cells,Vorinostat,test,48
+Donor 3::NK cells,YK 4-279,test,55
+Donor 3::T cells,5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine,test,362
+Donor 3::T cells,ABT-199 (GDC-0199),test,266
+Donor 3::T cells,ABT737,test,241
+Donor 3::T cells,AMD-070 (hydrochloride),test,295
+Donor 3::T cells,AT 7867,test,394
+Donor 3::T cells,AT13387,test,351
+Donor 3::T cells,AVL-292,test,358
+Donor 3::T cells,AZ628,test,333
+Donor 3::T cells,AZD-8330,test,285
+Donor 3::T cells,AZD3514,test,286
+Donor 3::T cells,AZD4547,test,299
+Donor 3::T cells,Alogliptin,test,327
+Donor 3::T cells,Alvocidib,excluded,20
+Donor 3::T cells,Amiodarone,test,361
+Donor 3::T cells,Atorvastatin,test,421
+Donor 3::T cells,Azacitidine,test,401
+Donor 3::T cells,BAY 61-3606,test,287
+Donor 3::T cells,BAY 87-2243,test,386
+Donor 3::T cells,BI-D1870,test,290
+Donor 3::T cells,BMS-265246,test,370
+Donor 3::T cells,BMS-387032,test,158
+Donor 3::T cells,BMS-536924,test,284
+Donor 3::T cells,BMS-777607,test,405
+Donor 3::T cells,BX 912,test,253
+Donor 3::T cells,Bosutinib,test,271
+Donor 3::T cells,Buspirone,test,356
+Donor 3::T cells,CC-401,test,287
+Donor 3::T cells,CEP-37440,test,349
+Donor 3::T cells,CGM-097,test,161
+Donor 3::T cells,CGP 60474,test,37
+Donor 3::T cells,CHIR-99021,test,382
+Donor 3::T cells,Cabozantinib,test,413
+Donor 3::T cells,Canertinib,test,496
+Donor 3::T cells,Ceritinib,test,288
+Donor 3::T cells,Chlorpheniramine,test,347
+Donor 3::T cells,Clemastine,test,346
+Donor 3::T cells,Clomipramine,test,442
+Donor 3::T cells,Clotrimazole,test,393
+Donor 3::T cells,Colchicine,test,238
+Donor 3::T cells,Colforsin,test,266
+Donor 3::T cells,Crizotinib,test,341
+Donor 3::T cells,Dactolisib,test,329
+Donor 3::T cells,Dasatinib,test,254
+Donor 3::T cells,Decitabine,test,316
+Donor 3::T cells,Defactinib,test,382
+Donor 3::T cells,Desloratadine,test,327
+Donor 3::T cells,Disulfiram,test,287
+Donor 3::T cells,Dovitinib,test,267
+Donor 3::T cells,Doxorubicin,test,328
+Donor 3::T cells,FK 866,test,249
+Donor 3::T cells,Flutamide,test,238
+Donor 3::T cells,Foretinib,test,325
+Donor 3::T cells,GLPG0634,test,285
+Donor 3::T cells,GO-6976,test,409
+Donor 3::T cells,GSK-1070916,test,284
+Donor 3::T cells,GSK256066,test,396
+Donor 3::T cells,GW843682X,test,346
+Donor 3::T cells,Ganetespib (STA-9090),test,616
+Donor 3::T cells,HMN-214,test,401
+Donor 3::T cells,HYDROXYUREA,test,305
+Donor 3::T cells,I-BET151,test,279
+Donor 3::T cells,IKK Inhibitor VII,test,263
+Donor 3::T cells,IMD-0354,test,195
+Donor 3::T cells,IN1451,test,582
+Donor 3::T cells,Idelalisib,test,326
+Donor 3::T cells,Imatinib,test,319
+Donor 3::T cells,Isoniazid,test,304
+Donor 3::T cells,Ixabepilone,test,398
+Donor 3::T cells,K-02288,test,453
+Donor 3::T cells,Ketoconazole,test,205
+Donor 3::T cells,LDN 193189,test,364
+Donor 3::T cells,LY2090314,test,345
+Donor 3::T cells,Lamivudine,test,387
+Donor 3::T cells,Lapatinib,test,430
+Donor 3::T cells,Linagliptin,test,349
+Donor 3::T cells,MGCD-265,test,370
+Donor 3::T cells,MK-5108,test,393
+Donor 3::T cells,Masitinib,test,326
+Donor 3::T cells,Methotrexate,test,406
+Donor 3::T cells,Midostaurin,test,299
+Donor 3::T cells,Mometasone Furoate,test,259
+Donor 3::T cells,Mubritinib (TAK 165),test,319
+Donor 3::T cells,Navitoclax,test,299
+Donor 3::T cells,Nefazodone,test,257
+Donor 3::T cells,Nilotinib,test,318
+Donor 3::T cells,O-Demethylated Adapalene,test,295
+Donor 3::T cells,OSI-930,test,288
+Donor 3::T cells,Oxybenzone,test,339
+Donor 3::T cells,PD-0325901,test,318
+Donor 3::T cells,PF-03814735,test,289
+Donor 3::T cells,PF-04691502,test,257
+Donor 3::T cells,PRT-062607,test,386
+Donor 3::T cells,Palbociclib,test,357
+Donor 3::T cells,Penfluridol,test,330
+Donor 3::T cells,Perhexiline,test,345
+Donor 3::T cells,Phenylbutazone,test,406
+Donor 3::T cells,Pitavastatin Calcium,test,302
+Donor 3::T cells,Pomalidomide,test,343
+Donor 3::T cells,Porcn Inhibitor III,test,476
+Donor 3::T cells,Prednisolone,test,356
+Donor 3::T cells,Proscillaridin A;Proscillaridin-A,test,442
+Donor 3::T cells,Protriptyline,test,387
+Donor 3::T cells,Quizartinib,test,292
+Donor 3::T cells,R428,test,286
+Donor 3::T cells,RG7090,test,420
+Donor 3::T cells,RG7112,test,367
+Donor 3::T cells,RN-486,test,370
+Donor 3::T cells,RVX-208,test,339
+Donor 3::T cells,Raloxifene,test,408
+Donor 3::T cells,Resminostat,test,441
+Donor 3::T cells,Ricolinostat,test,326
+Donor 3::T cells,Riociguat,test,446
+Donor 3::T cells,Ruxolitinib,test,352
+Donor 3::T cells,SB525334,test,396
+Donor 3::T cells,SCH-58261,test,314
+Donor 3::T cells,SLx-2119,test,252
+Donor 3::T cells,STK219801,test,305
+Donor 3::T cells,Saracatinib,test,333
+Donor 3::T cells,Scriptaid,test,457
+Donor 3::T cells,Selumetinib,test,253
+Donor 3::T cells,Sgc-cbp30,test,285
+Donor 3::T cells,Sunitinib,test,272
+Donor 3::T cells,TGX 221,test,333
+Donor 3::T cells,TIE2 Kinase Inhibitor,test,354
+Donor 3::T cells,TL_HRAS26,test,280
+Donor 3::T cells,TPCA-1,test,334
+Donor 3::T cells,TR-14035,test,291
+Donor 3::T cells,Tacalcitol,test,341
+Donor 3::T cells,Tamatinib,test,375
+Donor 3::T cells,Tipifarnib,test,290
+Donor 3::T cells,Tivantinib,test,340
+Donor 3::T cells,Tivozanib,test,387
+Donor 3::T cells,Topotecan,test,462
+Donor 3::T cells,Tosedostat,test,335
+Donor 3::T cells,Trametinib,test,343
+Donor 3::T cells,UNII-BXU45ZH6LI,test,194
+Donor 3::T cells,Vandetanib,test,353
+Donor 3::T cells,Vanoxerine,test,381
+Donor 3::T cells,Vardenafil,test,324
+Donor 3::T cells,Vorinostat,test,466
+Donor 3::T cells,YK 4-279,test,380

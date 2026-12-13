@@ -1,0 +1,110 @@
+[
+  {
+    "label": "lower-error",
+    "context": "T cells",
+    "drug": "Saracatinib",
+    "rmse": 0.0503744912582281,
+    "control_rmse": 0.1024039739243996,
+    "relative_rmse": 0.49191930086050567,
+    "risk": 0.1044637295215215,
+    "flagged": false,
+    "large_error": false,
+    "cells": 1089,
+    "pathways": [
+      {
+        "gene_set": "Interferon Alpha Response",
+        "overlap": 41,
+        "observed_mean": -0.2513157751329183,
+        "predicted_mean": -0.2663925396799296,
+        "response_rms": 0.3003554709865878,
+        "rmse": 0.07329884377997448
+      },
+      {
+        "gene_set": "Interferon Gamma Response",
+        "overlap": 61,
+        "observed_mean": -0.20957488302739175,
+        "predicted_mean": -0.22407865111684422,
+        "response_rms": 0.27375988223716136,
+        "rmse": 0.07268574586697715
+      },
+      {
+        "gene_set": "Glycolysis",
+        "overlap": 24,
+        "observed_mean": -0.15168425144771935,
+        "predicted_mean": -0.10488257087309899,
+        "response_rms": 0.21939080873328465,
+        "rmse": 0.09788325401282605
+      },
+      {
+        "gene_set": "Hypoxia",
+        "overlap": 26,
+        "observed_mean": -0.12130116150146268,
+        "predicted_mean": -0.08394651837913182,
+        "response_rms": 0.20927302076536583,
+        "rmse": 0.09990052514444359
+      },
+      {
+        "gene_set": "Inflammatory Response",
+        "overlap": 25,
+        "observed_mean": -0.10032615454947873,
+        "predicted_mean": -0.1152232945077869,
+        "response_rms": 0.18780246260983413,
+        "rmse": 0.0801479094406734
+      }
+    ]
+  },
+  {
+    "label": "failure",
+    "context": "Myeloid cells",
+    "drug": "IMD-0354",
+    "rmse": 0.1941813790705091,
+    "control_rmse": 0.1563925882261021,
+    "relative_rmse": 1.2416277604522694,
+    "risk": 0.2137496536140579,
+    "flagged": true,
+    "large_error": true,
+    "cells": 140,
+    "pathways": [
+      {
+        "gene_set": "p53 Pathway",
+        "overlap": 16,
+        "observed_mean": -0.016457855914320252,
+        "predicted_mean": -0.0015010534420269207,
+        "response_rms": 0.2761513052070849,
+        "rmse": 0.24552131216818937
+      },
+      {
+        "gene_set": "IL-2/STAT5 Signaling",
+        "overlap": 27,
+        "observed_mean": -0.06325402375823133,
+        "predicted_mean": -0.061959215406984444,
+        "response_rms": 0.25616091085929876,
+        "rmse": 0.36518821944907776
+      },
+      {
+        "gene_set": "Interferon Alpha Response",
+        "overlap": 41,
+        "observed_mean": -0.194895785701711,
+        "predicted_mean": -0.1762436286728775,
+        "response_rms": 0.24922113535872803,
+        "rmse": 0.23501241485674942
+      },
+      {
+        "gene_set": "Interferon Gamma Response",
+        "overlap": 61,
+        "observed_mean": -0.18259401704671097,
+        "predicted_mean": -0.13860614268686583,
+        "response_rms": 0.24113897596065234,
+        "rmse": 0.21566207051746522
+      },
+      {
+        "gene_set": "TNF-alpha Signaling via NF-kB",
+        "overlap": 30,
+        "observed_mean": -0.04006073624605226,
+        "predicted_mean": -0.03587325930410542,
+        "response_rms": 0.21142692730995788,
+        "rmse": 0.2838197185233011
+      }
+    ]
+  }
+]

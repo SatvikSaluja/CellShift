@@ -26,13 +26,15 @@ def blocks(node, rows=4096):
         yield slice(start, stop), matrix
 
 
-def prepare(source, destination, cache=False):
+def prepare(source, destination, cache=False, held_out_donor=None):
     with h5py.File(source) as file:
         obs = file["obs"]
         cell = strings(obs["cell_type"])
         compound = strings(obs["sm_name"])
         donor = strings(obs["donor_id"])
         plate = strings(obs["plate_name"])
+        if held_out_donor is not None and held_out_donor not in set(donor):
+            raise ValueError("Held-out donor is absent from the input")
         genes = strings(file["var"]["_index"])
         vehicle = compound == "Dimethyl Sulfoxide"
         keep = vehicle | ((strings(obs["control"]) == "False") & (strings(obs["dose_uM"]) == "1.0"))
@@ -40,16 +42,19 @@ def prepare(source, destination, cache=False):
             raise ValueError("Unexpected OP3 timepoint")
         if vehicle.sum() < 20:
             raise ValueError("DMSO control group missing")
+        selection_controls = vehicle & (donor != held_out_donor)
+        if selection_controls.sum() < 20:
+            raise ValueError("Insufficient source-donor controls")
         sums = np.zeros(len(genes))
         squares = np.zeros(len(genes))
         cached = []
         for rows, matrix in blocks(file["X"]):
             if cache:
                 cached.append((rows, matrix))
-            control = matrix[vehicle[rows]].astype(np.float64)
+            control = matrix[selection_controls[rows]].astype(np.float64)
             sums += np.asarray(control.sum(axis=0)).ravel()
             squares += np.asarray(control.multiply(control).sum(axis=0)).ravel()
-        variance = squares / vehicle.sum() - (sums / vehicle.sum()) ** 2
+        variance = squares / selection_controls.sum() - (sums / selection_controls.sum()) ** 2
         selected = np.argsort(-variance, kind="stable")[:1000]
         stream = cached or blocks(file["X"])
         reduced = vstack([matrix[:, selected] for _, matrix in stream], format="csr")
@@ -59,13 +64,16 @@ def prepare(source, destination, cache=False):
     reduced = reduced[keep]
     temporary = destination.with_suffix(".part")
     with h5py.File(temporary, "w") as out:
+        out.attrs["panel_source_donors"] = ",".join(sorted(set(donor[selection_controls])))
         node = out.create_group("X")
         node.attrs["encoding-type"] = "csr_matrix"
         node.attrs["shape"] = reduced.shape
         for key in ("data", "indices", "indptr"):
             node[key] = getattr(reduced, key)
         for key, labels in (("obs/cell_type", cell), ("obs/sm_name", compound),
-                            ("obs/batch", batches), ("var/_index", genes[selected])):
+                            ("obs/batch", batches), ("obs/donor_id", donor[keep]),
+                            ("obs/donor_context", np.array([f"{d}::{c}" for d, c in zip(donor[keep], cell)])),
+                            ("var/_index", genes[selected])):
             out.create_dataset(key, data=labels.astype(object), dtype=h5py.string_dtype())
     temporary.replace(destination)
 

@@ -1,0 +1,37 @@
+context,model,rmse,top50_direction
+Donor 3::B cells,Additive,0.17153431167584396,0.7211851851851852
+Donor 3::B cells,Control,0.18403968842301704,0.0
+Donor 3::B cells,Low-rank ensemble,0.16999279092501773,0.6837037037037037
+Donor 3::B cells,Relative-error router,0.16797808574333856,0.7031111111111111
+Donor 3::B cells,Ridge,0.17232983210892705,0.7165925925925926
+Donor 3::B cells,Same cell type transfer,0.18644757828084457,0.7069629629629629
+Donor 3::B cells,Same perturbation mean,0.17234824106328678,0.7031111111111111
+Donor 3::B cells,Shrunken cell type transfer,0.16832480297607386,0.7069629629629629
+Donor 3::B cells,Shrunken transfer,0.16797808574333856,0.7031111111111111
+Donor 3::Myeloid cells,Additive,0.15819261177047608,0.6572519083969465
+Donor 3::Myeloid cells,Control,0.14372916637706684,0.0
+Donor 3::Myeloid cells,Low-rank ensemble,0.14246138626404686,0.641526717557252
+Donor 3::Myeloid cells,Relative-error router,0.14026453083185628,0.6749618320610687
+Donor 3::Myeloid cells,Ridge,0.1393178935095608,0.6899236641221373
+Donor 3::Myeloid cells,Same cell type transfer,0.14421500120835343,0.7138931297709923
+Donor 3::Myeloid cells,Same perturbation mean,0.1531270570343037,0.6749618320610687
+Donor 3::Myeloid cells,Shrunken cell type transfer,0.13125368039908264,0.7138931297709923
+Donor 3::Myeloid cells,Shrunken transfer,0.14026453083185628,0.6749618320610687
+Donor 3::NK cells,Additive,0.21488440013582388,0.6425757575757576
+Donor 3::NK cells,Control,0.21083103542652742,0.0
+Donor 3::NK cells,Low-rank ensemble,0.20548770729159632,0.6272727272727272
+Donor 3::NK cells,Relative-error router,0.20376216945694625,0.6421212121212122
+Donor 3::NK cells,Ridge,0.20838794296752197,0.6224242424242424
+Donor 3::NK cells,Same cell type transfer,0.2502941847973937,0.6140909090909091
+Donor 3::NK cells,Same perturbation mean,0.2120058599092264,0.6421212121212122
+Donor 3::NK cells,Shrunken cell type transfer,0.20726884705595958,0.6140909090909091
+Donor 3::NK cells,Shrunken transfer,0.20376216945694625,0.6421212121212122
+Donor 3::T cells,Additive,0.13932001516676426,0.7354285714285714
+Donor 3::T cells,Control,0.13984489988475768,0.0
+Donor 3::T cells,Low-rank ensemble,0.12677734089332085,0.727
+Donor 3::T cells,Relative-error router,0.12313630392824576,0.739
+Donor 3::T cells,Ridge,0.126720061414164,0.7535714285714286
+Donor 3::T cells,Same cell type transfer,0.13146399783314253,0.7557142857142857
+Donor 3::T cells,Same perturbation mean,0.13469093148490702,0.739
+Donor 3::T cells,Shrunken cell type transfer,0.12449537117011365,0.7557142857142857
+Donor 3::T cells,Shrunken transfer,0.12313630392824576,0.739

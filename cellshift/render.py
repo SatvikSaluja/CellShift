@@ -78,10 +78,10 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
     provenance = [f"Dataset release: {source_url}"] if source_url else []
     feature_note = summary["parameters"].get("feature_note")
     batch = summary["parameters"].get("batch_column")
-    target = summary["parameters"].get("holdout_context")
+    target = summary["parameters"].get("holdout_context") or summary["parameters"].get("holdout_prefix")
     split_description = (
         f"All treated observations from {target} are withheld from fitting and calibration. Its vehicle measurements "
-        "provide the target baseline. Tuning and calibration use held-out pairs in source cell lines. "
+        "provide the target baseline. Tuning and calibration use held-out pairs in source contexts. "
         "The source split's test rows remain unused."
         if target else
         "The benchmark assigns at most one pair per perturbation to tuning, calibration or test. "
@@ -99,7 +99,9 @@ def make_report(root, summary, table, atlas, top_genes, validation=None):
     area = summary["risk_coverage_area"]
     top_model = table.sort_values("top50_mae").iloc[0]
     counts = ", ".join(f"{key} {value}" for key, value in sorted(summary["counts"].items()))
-    context_names = ", ".join(sorted(summary["controls_by_context"]))
+    context_names = (f"{len(summary["controls_by_context"])} donor–cell-type contexts"
+                     if summary["parameters"].get("holdout_prefix") else
+                     ", ".join(sorted(summary["controls_by_context"])))
     worst = atlas.nlargest(3, "rmse_delta")
     examples = [
         f"{r.context} / {r.perturbation}. Ensemble RMSE {r.rmse:.4f}, reference RMSE {r.reference_rmse:.4f}, "

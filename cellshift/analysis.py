@@ -15,7 +15,7 @@ def select_panel(dataset, held_out, count):
     matrix, context, treatment, control, genes, batch = dataset
     source = control.copy()
     if held_out:
-        source &= context != held_out
+        source &= ~np.isin(context, held_out)
     if source.sum() < 2 or count < 2:
         raise ValueError("Panel selection requires two source controls and at least two genes")
     if len(np.unique(genes)) != len(genes):
@@ -28,7 +28,7 @@ def select_panel(dataset, held_out, count):
     return (matrix[:, index], context, treatment, control, genes[index], batch), panel
 
 
-def encode(fit, baselines, method):
+def encode(fit, baselines, method, source_contexts=None):
     width = min(16, *fit.shape)
     if method == "pca":
         states = PCA(width, svd_solver="randomized", random_state=19).fit(fit).transform(baselines)
@@ -44,7 +44,8 @@ def encode(fit, baselines, method):
         return np.zeros((len(baselines), width), dtype=np.float32)
     else:
         raise ValueError(f"Unknown representation {method}")
-    return states / max(float(np.sqrt(np.mean(states ** 2))), 1e-8)
+    scale_states = states if source_contexts is None else states[source_contexts]
+    return states / max(float(np.sqrt(np.mean(scale_states ** 2))), 1e-8)
 
 
 def distributions(dataset, labels, predictions):

@@ -94,7 +94,7 @@ def aggregate(matrix, context, treatment, control, genes, batch, min_cells, repr
     contexts = np.unique(context)
     if len(contexts) < 2:
         raise ValueError("At least two contexts are required")
-    control_idx = np.flatnonzero(control if held_out is None else control & (context != held_out))
+    control_idx = np.flatnonzero(control if held_out is None else control & ~np.isin(context, held_out))
     if any(np.sum(control & (context == c)) < min_cells for c in contexts):
         raise ValueError("Each context must have sufficient matched control cells")
     # Fit the baseline representation using vehicle cells only.
@@ -103,7 +103,8 @@ def aggregate(matrix, context, treatment, control, genes, batch, min_cells, repr
     fit_matrix = control_matrix[fit_idx]
     fit_matrix = fit_matrix.toarray() if issparse(fit_matrix) else fit_matrix
     baselines = np.stack([np.asarray(matrix[control & (context == c)].mean(axis=0)).ravel() for c in contexts])
-    states = encode(fit_matrix, baselines, representation)
+    states = encode(fit_matrix, baselines, representation,
+                    None if held_out is None else ~np.isin(contexts, held_out))
     effects, labels, sizes = [], [], []
     for name in contexts:
         in_context = context == name

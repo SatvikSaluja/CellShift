@@ -1,0 +1,138 @@
+{
+  "dataset": "OP3 donor holdout Donor 3",
+  "synthetic": false,
+  "source_sha256": "34de407c255cb8c7272145b36effd4a113a558ce1e490b72bbf70b49053317af",
+  "seed": 20261211,
+  "parameters": {
+    "download": null,
+    "inspect": null,
+    "synthetic": false,
+    "input": "data/op3-Donor 3.h5",
+    "dataset_name": "OP3 donor holdout Donor 3",
+    "source_url": null,
+    "context": "donor_context",
+    "treatment": "sm_name",
+    "control": [
+      "Dimethyl Sulfoxide"
+    ],
+    "scale": "processed",
+    "layer": null,
+    "batch_column": "batch",
+    "feature_note": "Panel and PCA fit only source-donor vehicle cells. Target vehicle baseline available at inference. Donor and plate effects are confounded.",
+    "holdout_context": null,
+    "holdout_prefix": "Donor 3::",
+    "dose_column": null,
+    "dose": null,
+    "single_dose_confirmed": true,
+    "representation": "pca",
+    "panel_size": 1000,
+    "distributions": false,
+    "gene_sets": null,
+    "permutations": 0,
+    "require_gpu": false,
+    "seed": 20261211,
+    "min_cells": 20,
+    "members": 8,
+    "out": "runs/donors/Donor 3"
+  },
+  "software": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "jax": "0.11.2",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "genes": 1000,
+  "controls_by_context": {
+    "Donor 1::B cells": 1927,
+    "Donor 1::Myeloid cells": 1631,
+    "Donor 1::NK cells": 603,
+    "Donor 1::T cells": 4696,
+    "Donor 2::B cells": 1148,
+    "Donor 2::Myeloid cells": 2076,
+    "Donor 2::NK cells": 645,
+    "Donor 2::T cells": 6631,
+    "Donor 3::B cells": 1321,
+    "Donor 3::Myeloid cells": 1528,
+    "Donor 3::NK cells": 709,
+    "Donor 3::T cells": 5537
+  },
+  "counts": {
+    "calibration": 34,
+    "excluded": 72,
+    "test": 538,
+    "train": 921,
+    "tune": 34
+  },
+  "ridge": {
+    "alpha": 10.0,
+    "interaction_scale": 0.0,
+    "transfer_weight": 0.65,
+    "celltype_transfer_weight": 0.35000000000000003,
+    "celltype_transfer_supported_test_pairs": 529
+  },
+  "rank": 8,
+  "ensemble_members": 8,
+  "best_model": "Shrunken cell type transfer",
+  "paired_delta": -0.006846630981262455,
+  "paired_interval": [
+    -0.008146142248570328,
+    -0.005347485790328513
+  ],
+  "routing": {
+    "ensemble_pairs": 0,
+    "margin": null,
+    "delta": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "oracle_delta": -0.002848776517618162
+  },
+  "shrinkage_delta": 0.0024113186439181753,
+  "shrinkage_interval": [
+    0.0012189082528339212,
+    0.0037809757139263458
+  ],
+  "control_delta": -0.008544958977040119,
+  "control_interval": [
+    -0.011847968237235166,
+    -0.005358099444952712
+  ],
+  "rank_correlations": {
+    "risk": 0.43681936875372995,
+    "distance": -0.26107177394433007,
+    "disagreement": 0.4260769566548707,
+    "transfer_strength": 0.3451007591974347
+  },
+  "risk_coverage_area": {
+    "Baseline distance": 0.17780087162110883,
+    "Calibrated risk": 0.13929053165124813,
+    "Ensemble disagreement": 0.1379508525896879,
+    "Expected random retention": 0.16075218115803563,
+    "Transferred effect magnitude": 0.14535125295736367
+  },
+  "flag_cutoff": 0.17004525583279223,
+  "large_error_cutoff": 0.20272594819640855,
+  "flagged": 161,
+  "coverage": 0.7007434944237918,
+  "retained_rmse": 0.14617929130767432,
+  "flagged_rmse": 0.19487627726726678,
+  "flag_precision": 0.36024844720496896,
+  "flag_recall": 0.5523809523809524,
+  "large_error_prevalence": 0.19516728624535315,
+  "average_precision": 0.47079355690612223,
+  "spearman": 0.43681936875372995,
+  "distance_spearman": -0.26107177394433007,
+  "compute": {
+    "jax_backend": "cpu",
+    "device": "cpu",
+    "analysis_seconds": 24.802639954999904
+  },
+  "analysis_tables": [
+    "panel",
+    "states"
+  ]
+}

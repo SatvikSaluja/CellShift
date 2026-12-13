@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CellShift | Predict, flag, reveal</title><style>
+:root{--ink:#19372e;--green:#17614d;--paper:#f8f7f1}*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.6 system-ui;margin:0}header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid #ccd8ce}a{color:var(--green)}nav{display:flex;gap:18px;flex-wrap:wrap}h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:500}h1{font-size:clamp(36px,6vw,70px);max-width:800px;margin:28px 0}h2{font-size:32px}section{padding:25px 0;border-top:1px solid #ccd8ce}.intro{max-width:760px;font-size:19px}.box{background:white;border:1px solid #ccd8ce;border-radius:10px;padding:22px;margin:20px 0}.filters{display:flex;flex-wrap:wrap;gap:20px}label{display:grid;gap:6px;max-width:100%}select,button{font:inherit;padding:10px;background:white;border:1px solid #648577;border-radius:5px;max-width:100%}button{background:var(--green);color:white;cursor:pointer}button:disabled{opacity:.6;cursor:default}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #ddd;padding:9px}th{background:#edf3ed}img{width:100%;height:auto}.muted{color:#53685d}.badge{display:inline-block;background:#e7f0e7;padding:8px 12px;border-radius:5px}.flag{background:#fae7d8;color:#773711}code{overflow-wrap:anywhere}footer{border-top:1px solid #ccd8ce}#status{min-height:30px}.plot{min-width:440px}.plot rect{fill:#246b55}.plot .actual{fill:#c17535}svg text{font:12px system-ui;fill:#19372e}.case{margin:30px 0}summary{cursor:pointer;font-weight:600}
+</style></head><body><header><a href="../">CellShift</a><nav><a href="#walkthrough">Prediction walkthrough</a><a href="#donors">Donor transfer</a><a href="#cases">Biological cases</a><a href="CellShift-research-brief.pdf">Research brief</a><a href="interview-guide.html">Interview guide</a></nav></header><main><h1>Predict the response.<br>Flag the risk.<br>Reveal the evidence.</h1><p class="intro">A research benchmark asking when cellular perturbation predictions transfer—and whether their errors can be anticipated.</p><p>Explore measured results from cancer cell lines and primary blood cells. These are frozen, held-out benchmark predictions, not a live clinical prediction service.</p>
+<section id="walkthrough"><h2>Try a held-out prediction</h2><p>First choose a dataset, cell type and compound. The risk estimate uses model disagreement, baseline-state distance and transferred response magnitude. Its threshold was set on calibration pairs before evaluating these test responses.</p><div class="box"><div class="filters"><label>Dataset<select id="dataset"><option value="op3">OP3 · blood cells</option><option value="sciplex3">sci-Plex3 · cancer cell lines</option></select></label><label>Cellular context<select id="context"></select></label><label>Compound<select id="drug"></select></label></div><p id="status" role="status" aria-live="polite">Loading saved predictions…</p><p id="sources"></p><p id="risk"></p><p class="muted">PCA representation · low-rank ensemble · genes ranked by predicted absolute change. Gene selection below does not use the hidden observed response.</p><div class="scroll" id="chart"></div><button id="reveal" disabled>Reveal measured response</button><div id="outcome" hidden><h3>What actually happened</h3><p id="result"></p><div class="scroll"><table id="comparison"><thead><tr><th>Predictor</th><th>Pair RMSE</th></tr></thead><tbody></tbody></table></div><p class="muted">Zero change is the control predictor. A high risk flag is an empirical warning, not a calibrated probability or a guarantee. Observed effects are treated means minus matched vehicle means; this is not a prediction for a tracked individual cell.</p></div></div><noscript>Enable JavaScript for the walkthrough, or download <a href="walkthrough.json">the complete prediction data</a>.</noscript><p><a href="walkthrough.json">Download all walkthrough data</a> · <a href="../study/">Full representation study and methods</a></p></section>
+<section id="donors"><h2>Does it transfer to another donor?</h2><div id="donor-content"><p>All three donors are tested in separate folds. Each model sees treated responses from only the other two donors. Gene selection and PCA fitting use only source-donor vehicle cells; the target donor contributes untreated baseline cells at prediction time. Dose is 1 µM at 24 hours. Eligible test pairs require at least 20 treated cells and the same compound in source training data.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Held-out donor</th>
+      <th>Test pairs</th>
+      <th>Ensemble RMSE</th>
+      <th>Shrunken same-cell-type RMSE</th>
+      <th>Zero-change RMSE</th>
+      <th>Risk / error Spearman</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Donor 1</td>
+      <td>536</td>
+      <td>0.1503</td>
+      <td>0.1515</td>
+      <td>0.1631</td>
+      <td>0.4031</td>
+    </tr>
+    <tr>
+      <td>Donor 2</td>
+      <td>524</td>
+      <td>0.1699</td>
+      <td>0.1535</td>
+      <td>0.1624</td>
+      <td>0.7011</td>
+    </tr>
+    <tr>
+      <td>Donor 3</td>
+      <td>538</td>
+      <td>0.1608</td>
+      <td>0.1574</td>
+      <td>0.1693</td>
+      <td>0.4368</td>
+    </tr>
+  </tbody>
+</table></div><p>Risk–error Spearman correlations range from 0.403 to 0.701. Flags recover 35%–55% of calibration-defined large errors across folds. These donor-shift results are weaker than the headline combination-study result and limit its interpretation.</p><p>The same-cell-type baseline transfers the response to the same compound from available training donors and tunes shrinkage on source tuning pairs. Where that exact match is absent, it falls back to the all-cell-type training mean for that compound. Support counts and all nine predictors are downloadable. Panels differ across folds, so compare predictors within each donor.</p><p><a href="donor-1/index.html">Donor 1 full report</a> · <a href="donor-2/index.html">Donor 2 full report</a> · <a href="donor-3/index.html">Donor 3 full report</a> · <a href="donor-results.csv">All predictor scores</a> · <a href="donor-summary.csv">Risk metrics and support</a></p><p>These are source-calibrated risk scores under donor shift. No target-donor treated outcomes are used for tuning or calibration. With only three donors, this is an exploratory generalization test, not population-level validation.</p></div></section>
+<section id="cases"><h2>Two biological case studies</h2><p>Examples are selected after evaluation to explain model behavior, not to estimate overall accuracy. Among OP3 PCA test pairs with observed response magnitude at or above the median, choose the lowest and highest ratio of model RMSE to zero-change RMSE. This excludes the weakest responses. All 71 pairs remain in the benchmark.</p><div id="case-content"><article class="case"><h3>T cells · Saracatinib</h3><p>The model recovers the direction of the aggregate interferon-response gene-set changes. The measured mean change across 41 Interferon Alpha Response genes is −0.251; the predicted change is −0.266. This is consistency with a transcriptional signature, not proof of a drug mechanism.</p><p>1,089 treated cells · model RMSE 0.0504 · zero-change RMSE 0.1024 · not risk flagged.</p><figure><img src="lower-error.png" alt="Predicted and observed gene changes and matched cell-expression quartiles for Saracatinib" loading="lazy"><figcaption>Left: ten strongest observed gene changes, selected for post-hoc explanation. Right: median and interquartile range for the strongest gene, separately by donor/plate and treatment. These bars show cell variation, not uncertainty in the mean.</figcaption></figure><details><summary>Gene-set measurements and downloadable evidence</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>gene_set</th>
+      <th>overlap</th>
+      <th>observed_mean</th>
+      <th>predicted_mean</th>
+      <th>rmse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Interferon Alpha Response</td>
+      <td>41</td>
+      <td>-0.2513</td>
+      <td>-0.2664</td>
+      <td>0.0733</td>
+    </tr>
+    <tr>
+      <td>Interferon Gamma Response</td>
+      <td>61</td>
+      <td>-0.2096</td>
+      <td>-0.2241</td>
+      <td>0.0727</td>
+    </tr>
+    <tr>
+      <td>Glycolysis</td>
+      <td>24</td>
+      <td>-0.1517</td>
+      <td>-0.1049</td>
+      <td>0.0979</td>
+    </tr>
+    <tr>
+      <td>Hypoxia</td>
+      <td>26</td>
+      <td>-0.1213</td>
+      <td>-0.0839</td>
+      <td>0.0999</td>
+    </tr>
+    <tr>
+      <td>Inflammatory Response</td>
+      <td>25</td>
+      <td>-0.1003</td>
+      <td>-0.1152</td>
+      <td>0.0801</td>
+    </tr>
+  </tbody>
+</table></div><p><a href="lower-error-genes.csv">Gene changes</a> · <a href="lower-error-gene-sets.csv">All eligible gene sets</a> · <a href="lower-error-cell-distributions.csv">Matched control and treated quartiles</a></p></details></article><article class="case"><h3>Myeloid cells · IMD-0354</h3><p>The model performs worse than zero change, and the risk score flags this pair. Similar aggregate gene-set means can conceal substantial gene-level errors. For example, IL-2/STAT5 means are −0.063 observed and −0.062 predicted, while gene-level RMSE is 0.365 across 27 genes. A plausible average signature does not establish an accurate response.</p><p>140 treated cells · model RMSE 0.1942 · zero-change RMSE 0.1564 · risk flagged.</p><figure><img src="failure.png" alt="Predicted and observed gene changes and matched cell-expression quartiles for IMD-0354" loading="lazy"><figcaption>Left: ten strongest observed gene changes, selected for post-hoc explanation. Right: median and interquartile range for the strongest gene, separately by donor/plate and treatment. These bars show cell variation, not uncertainty in the mean.</figcaption></figure><details><summary>Gene-set measurements and downloadable evidence</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>gene_set</th>
+      <th>overlap</th>
+      <th>observed_mean</th>
+      <th>predicted_mean</th>
+      <th>rmse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>p53 Pathway</td>
+      <td>16</td>
+      <td>-0.0165</td>
+      <td>-0.0015</td>
+      <td>0.2455</td>
+    </tr>
+    <tr>
+      <td>IL-2/STAT5 Signaling</td>
+      <td>27</td>
+      <td>-0.0633</td>
+      <td>-0.0620</td>
+      <td>0.3652</td>
+    </tr>
+    <tr>
+      <td>Interferon Alpha Response</td>
+      <td>41</td>
+      <td>-0.1949</td>
+      <td>-0.1762</td>
+      <td>0.2350</td>
+    </tr>
+    <tr>
+      <td>Interferon Gamma Response</td>
+      <td>61</td>
+      <td>-0.1826</td>
+      <td>-0.1386</td>
+      <td>0.2157</td>
+    </tr>
+    <tr>
+      <td>TNF-alpha Signaling via NF-kB</td>
+      <td>30</td>
+      <td>-0.0401</td>
+      <td>-0.0359</td>
+      <td>0.2838</td>
+    </tr>
+  </tbody>
+</table></div><p><a href="failure-genes.csv">Gene changes</a> · <a href="failure-gene-sets.csv">All eligible gene sets</a> · <a href="failure-cell-distributions.csv">Matched control and treated quartiles</a></p></details></article></div><p>Hallmark summaries describe overlapping gene sets, with at least 10 measured genes required. Signed means and errors are descriptive—not enrichment tests, pathway activation measurements or causal mechanisms. See <a href="https://pubmed.ncbi.nlm.nih.gov/26771021/">the Hallmark collection paper</a> and <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279945">the OP3 dataset record</a>.</p></section>
+<section><h2>What this establishes—and what remains open</h2><p>The benchmark measures transfer of mean transcriptional changes and the usefulness of empirical failure scores. It does not establish drug sensitivity, resistance, viability or clinical benefit. Marginal distribution transfer did not improve on the vehicle reference in the existing two-dataset study.</p><p>Three donors offer a limited test. Donor and plate effects are confounded, compounds recur across pairs, and pair-level bootstrap intervals are not independent-donor confidence intervals. More donors, repeated split seeds and prospective evaluation are needed before broader reliability claims.</p><p><a href="CellShift-research-brief.pdf">One-page research brief</a> · <a href="interview-guide.html">Questions, answers and code map</a> · <a href="https://github.com/SatvikSaluja/CellShift">Source and reproduction instructions</a></p></section></main><footer>CellShift · Independent research benchmark · Predictions and outcomes remain available in downloadable files.</footer><script>
+const $=id=>document.getElementById(id);let data=[],current=null,revealed=false;
+function options(el,values){el.replaceChildren(...values.map(x=>{let o=document.createElement('option');o.value=x;o.textContent=x;return o}))}
+function contexts(){options($('context'),[...new Set(data.filter(r=>r.dataset==$('dataset').value).map(r=>r.context))]);drugs()}
+function drugs(){options($('drug'),data.filter(r=>r.dataset==$('dataset').value&&r.context==$('context').value).map(r=>r.drug));choose()}
+function choose(){current=data.find(r=>r.dataset==$('dataset').value&&r.context==$('context').value&&r.drug==$('drug').value);revealed=false;$('outcome').hidden=true;$('reveal').disabled=false;$('reveal').textContent='Reveal measured response';$('status').textContent='Prediction ready. The observed response is hidden.';$('sources').textContent='Training contexts with this compound: '+current.source_contexts.join(', ')+'. Target treated cells were held out.';$('risk').textContent=(current.flagged?'Flagged for higher predicted error':'Not flagged')+' · risk score '+current.risk.toFixed(4)+' · calibration threshold '+current.cutoff.toFixed(4);$('risk').className='badge'+(current.flagged?' flag':'');chart()}
+function chart(){let ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 800 410');svg.setAttribute('role','img');svg.setAttribute('aria-label',revealed?'Predicted and observed gene-expression changes':'Predicted gene-expression changes');svg.classList.add('plot');let scale=Math.max(.001,...current.predicted.map(Math.abs),...(revealed?current.observed.map(Math.abs):[]));const add=(tag,attrs,text)=>{let e=document.createElementNS(ns,tag);for(let k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;svg.append(e)};add('line',{x1:445,x2:445,y1:25,y2:380,stroke:'#789'});current.genes.forEach((g,i)=>{let y=35+i*28;add('text',{x:5,y:y+10},g);for(let [values,offset,cls] of [[current.predicted,0,'predicted'],...(revealed?[[current.observed,10,'actual']]:[])]){let v=values[i],w=Math.abs(v)/scale*255;add('rect',{x:v<0?445-w:445,y:y+offset,width:w,height:8,class:cls});}add('text',{x:710,y:y+10},current.predicted[i].toFixed(3)+(revealed?' / '+current.observed[i].toFixed(3):''))});add('text',{x:180,y:398},'Green: predicted'+(revealed?' · orange: observed':'')+' · change from vehicle');$('chart').replaceChildren(svg)}
+$('dataset').onchange=contexts;$('context').onchange=drugs;$('drug').onchange=choose;$('reveal').onclick=()=>{revealed=true;chart();$('outcome').hidden=false;$('reveal').disabled=true;$('status').textContent='Measured response revealed.';$('result').textContent='Observed group: '+current.cells+' treated cells. Ensemble RMSE '+current.rmse.toFixed(4)+'. '+(current.large_error?'Above':'Below or equal to')+' the large-error threshold defined on calibration pairs.';let body=$('comparison').querySelector('tbody');body.replaceChildren(...Object.entries(current.benchmark).sort((a,b)=>a[1]-b[1]).map(([name,value])=>{let row=document.createElement('tr');for(let x of [name,value.toFixed(4)]){let td=document.createElement('td');td.textContent=x;row.append(td)}return row}))};fetch('walkthrough.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{data=rows;contexts()}).catch(()=>{$('status').textContent='Could not load predictions. Use the download link or serve this page over HTTP.'});
+</script></body></html>

@@ -17,7 +17,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from .data import aggregate, download, fixture, load_h5ad
-from .models import baselines, distances, ensemble, leave_context_out, make_split
+from .models import baselines, distances, ensemble, leave_context_out, make_split, matched_celltype_transfer
 
 LOW_RANK = "Low-rank ensemble"
 TRANSFER = "Same perturbation mean"
@@ -88,18 +88,31 @@ def benchmark(args):
         with args.input.open("rb") as source:
             digest = hashlib.file_digest(source, "sha256").hexdigest()
     extras = {}
-    source_only = args.holdout_context if args.panel_size is not None else None
+    held_out = args.holdout_context
+    if args.holdout_prefix:
+        if held_out:
+            raise ValueError("Choose either a context or a context prefix")
+        held_out = [c for c in np.unique(dataset[1]) if c.startswith(args.holdout_prefix)]
+        if not held_out:
+            raise ValueError("Holdout prefix matches no contexts")
+    source_only = held_out
     if args.panel_size is not None:
         dataset, extras["panel"] = select_panel(dataset, source_only, args.panel_size)
     y, labels, sizes, contexts, state, genes = aggregate(
         *dataset, args.min_cells, args.representation, source_only)
     extras["states"] = pd.DataFrame(state, index=contexts).rename_axis("context").reset_index()
-    partition = (leave_context_out(labels, args.holdout_context, args.seed)
-                 if args.holdout_context else make_split(labels, args.seed))
+    partition = (leave_context_out(labels, held_out, args.seed)
+                 if held_out else make_split(labels, args.seed))
     train, tune, cal, test = (partition == name for name in ("train", "tune", "calibration", "test"))
     c = np.searchsorted(contexts, labels[:, 0])
     p = np.unique(labels[:, 1], return_inverse=True)[1]
     preds, ridge = baselines(y, c, p, state, train, tune)
+    if args.holdout_prefix:
+        mean, shrunk, weight, available = matched_celltype_transfer(y, labels, train, tune, preds[TRANSFER])
+        preds["Same cell type transfer"] = mean
+        preds["Shrunken cell type transfer"] = shrunk
+        ridge["celltype_transfer_weight"] = weight
+        ridge["celltype_transfer_supported_test_pairs"] = int(available[test].sum())
     preds[LOW_RANK], disagreement, rank, programs = ensemble(y, c, p, state, train, tune, args.seed, args.members)
     dist = distances(c, p, state, train)
     transfer_strength = np.sqrt(np.mean(preds[TRANSFER] ** 2, axis=1))
@@ -244,6 +257,7 @@ def main():
     parser.add_argument("--batch-column")
     parser.add_argument("--feature-note")
     parser.add_argument("--holdout-context", help="Reserve all treated pairs from this context for testing")
+    parser.add_argument("--holdout-prefix", help="Hold out every context beginning with this prefix")
     parser.add_argument("--dose-column")
     parser.add_argument("--dose")
     parser.add_argument("--single-dose-confirmed", action="store_true")

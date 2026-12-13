@@ -4,6 +4,31 @@ A virtual cell that knows when it is wrong. CellShift predicts the mean transcri
 
 [Results and interactive failure atlas](https://satviksaluja.github.io/CellShift/) · [Six-page research report](docs/CellShift-report.pdf) · [Fixed split](docs/splits.csv) · [Run manifest](docs/summary.json) · [Nine-run validation](docs/validation.csv)
 
+## Research package
+
+[Prediction walkthrough and biological cases](https://satviksaluja.github.io/CellShift/research/) · [One-page brief](docs/research/CellShift-research-brief.pdf) · [Interview guide](docs/research/interview-guide.md) · [Donor results](docs/research/donor-results.csv)
+
+The walkthrough displays saved held-out predictions and calibration-defined risk flags before revealing measured outcomes. It is an offline benchmark explorer, not a live model service. Genes are ranked using predictions before the reveal. Two post-hoc biological cases use a deterministic selection rule and include matched donor/plate cell-expression quartiles and Hallmark gene-set diagnostics. All test pairs remain available, including errors.
+
+The donor experiment holds out each of the three OP3 donors in turn. Each fold selects 1,000 genes from **source-donor vehicle cells only**, fits PCA and state scaling on source controls, and tunes and calibrates exclusively on source responses. Untreated target-donor cells provide the baseline state. Every tested compound occurs in source training data. Contexts are donor × cell type, with donor/plate-matched vehicle subtraction. A same-cell-type compound-transfer baseline and its tuned shrinkage version supplement the original predictors. The fallback for a missing same-cell-type training match is the all-cell-type training mean for that compound; support counts are published.
+
+Donor and plate are confounded. Panels differ by fold, so compare models within donors. Three donor folds are not enough for population-level confidence intervals. Risk calibration under this stronger shift is assessed without using target-donor outcomes. A negative result is retained in the report.
+
+To reproduce the research additions after downloading data and completing the two-dataset study, run from the repository root. Preparation reads the full OP3 count matrix and normalizes across all genes before feature selection. It uses several GB of RAM; derived donor panels require about 3 GB of disk in addition to the existing data.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu
+PYTHONPATH=. python scripts/donor-study.py
+PYTHONPATH=. python scripts/research-package.py
+PYTHONPATH=. python scripts/publish-research.py
+python -m unittest discover -s tests -v
+python -m http.server 8000 --directory docs
+```
+
+Then visit `/research/`. The donor runner resumes completed folds, and immutable published manifests record input hashes, software versions, partitions and parameter settings. To intentionally rerun completed folds after changing the method, use a fresh `runs/donors` directory; to change panel preparation, also regenerate the derived `data/op3-Donor *.h5` files. Existing combination-study outputs are preserved. The new source-only state scaling applies to new context/donor holdout runs; historical reports retain their recorded results.
+
+Biological references: [OP3 data record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279945), [Hallmark collection](https://pubmed.ncbi.nlm.nih.gov/26771021/). Gene-set summaries are descriptive, not enrichment tests. Transcriptional changes are not validated sensitivity, resistance or viability endpoints.
+
 ## Two-dataset study
 
 [Study dashboard](https://satviksaluja.github.io/CellShift/study/) · [Study PDF](docs/study/Study.pdf) · [Paired intervals and CPU timings](docs/study/comparison.csv)

@@ -26,7 +26,7 @@ def make_split(labels, seed):
 
 
 def leave_context_out(labels, target, seed):
-    source = labels[:, 0] != target
+    source = ~np.isin(labels[:, 0], target)
     candidates = ~source & np.isin(labels[:, 1], labels[source, 1])
     if not candidates.any():
         raise ValueError(f"No eligible target-context pairs for {target}")
@@ -128,3 +128,17 @@ def distances(c, p, state, train):
     distance = np.linalg.norm(state[c, None, :] - state[c[train]][None, :, :], axis=2)
     eligible = (p[:, None] == p[train]) & (c[:, None] != c[train])
     return np.min(np.where(eligible, distance, np.inf), axis=1)
+
+
+def matched_celltype_transfer(y, labels, train, tune, fallback):
+    """Strong donor baseline: use the same cell type and compound in source donors."""
+    celltype = np.array([name.split('::', 1)[-1] for name in labels[:, 0]])
+    matches = ((celltype[:, None] == celltype[train]) &
+               (labels[:, 1, None] == labels[train, 1]))
+    count = matches.sum(axis=1)
+    prediction = fallback.copy()
+    available = count > 0
+    prediction[available] = (matches[available] @ y[train]) / count[available, None]
+    weight = min(np.linspace(0, 1, 21), key=lambda w:
+                 np.sqrt(np.mean((w * prediction[tune] - y[tune]) ** 2, axis=1)).mean())
+    return prediction, weight * prediction, float(weight), available
