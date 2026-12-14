@@ -1,8 +1,7 @@
 """Predict GDSC2 sensitivity with matched evaluation blocks and frozen interval rules."""
 from pathlib import Path
-import hashlib
+from .gdsc import verified, responses, ANNOTATIONS, ANNOTATION_HASH
 import math
-import urllib.request
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import OneHotEncoder
@@ -46,15 +45,8 @@ def radius(errors, coverage):
 
 def data():
     root=Path('data/gdsc')
-    meta=root/'screened_compounds_rel_8.5_inchi.csv'
-    if not meta.exists():
-        urllib.request.urlretrieve('https://cog.sanger.ac.uk/cmp/download/screened_compounds_rel_8.5_inchi.csv',meta)
-    if hashlib.sha256(meta.read_bytes()).hexdigest()!='16fb779bf55a0171ef388d1764d074db28c12e3e28ddc74516816dfd2568061d':
-        raise ValueError('Check compound annotation release')
-    raw=root/'GDSC2_fitted_dose_response_27Oct23.xlsx'
-    if hashlib.sha256(raw.read_bytes()).hexdigest()!='0e99120a14a003dcbd3c27c020f1cfd35e38ee091067a2406f66c0d4dbc1c899':
-        raise ValueError('Check GDSC release')
-    f=pd.read_excel(raw).merge(pd.read_csv(meta)[['DRUG_ID','INCHI_KEY']],on='DRUG_ID',validate='many_to_one')
+    meta=verified(root, ANNOTATIONS, ANNOTATION_HASH)
+    f=responses(root).merge(pd.read_csv(meta)[['DRUG_ID','INCHI_KEY']],on='DRUG_ID',validate='many_to_one')
     f=f[f.INCHI_KEY.str.fullmatch('[A-Z]{14}-[A-Z]{10}-[A-Z]',na=False)].copy()
     print('Eligible curves',len(f),flush=True)
     f['drug']=f.INCHI_KEY.str[:14]

@@ -6,27 +6,14 @@ response measurements and the local joined table remain in ignored data/runs pat
 import hashlib
 import json
 from pathlib import Path
-import urllib.request
+from cellshift.gdsc import responses, SOURCE, SHA256
 import numpy as np
 import pandas as pd
 from cellshift.endpoints import compound_matches,association
 
-SOURCE='https://cmp.cog.sanger.ac.uk/download/GDSC2_fitted_dose_response_27Oct23.xlsx'
-ROOT=Path('data/gdsc');ROOT.mkdir(exist_ok=True)
 PUBLIC=Path('docs/research/validation');PUBLIC.mkdir(exist_ok=True)
 LOCAL=Path('runs/drug-response');LOCAL.mkdir(exist_ok=True)
-raw=ROOT/'GDSC2_fitted_dose_response_27Oct23.xlsx'
-if not raw.exists():urllib.request.urlretrieve(SOURCE,raw)
-raw_hash=hashlib.sha256(raw.read_bytes()).hexdigest()
-if raw_hash != '0e99120a14a003dcbd3c27c020f1cfd35e38ee091067a2406f66c0d4dbc1c899':
-    raise ValueError('Unexpected GDSC2 workbook checksum')
-cache=ROOT/'response.csv';cache_info=ROOT/'cache.json'
-if not cache.exists() or not cache_info.exists() or json.loads(cache_info.read_text()).get('source_sha256')!=raw_hash:
-    pd.read_excel(raw).to_csv(cache,index=False)
-    cache_info.write_text(json.dumps({'source_sha256':raw_hash,'csv_sha256':hashlib.sha256(cache.read_bytes()).hexdigest()}))
-if hashlib.sha256(cache.read_bytes()).hexdigest()!=json.loads(cache_info.read_text())['csv_sha256']:
-    raise ValueError('GDSC cache changed')
-response=pd.read_csv(cache)
+response=responses()
 paths=[Path('runs/full/sciplex3-pca')]+[Path(f'runs/repeated/sciplex3-pca-{seed}') for seed in range(20261212,20261216)]
 models=['Low-rank ensemble','Shrunken transfer','Ridge']
 pairs={};genes=None;inputs={}
@@ -83,7 +70,7 @@ for subset,frame in subsets:
 metrics=pd.DataFrame(results);metrics.to_csv(PUBLIC/'endpoint-associations.csv',index=False)
 # Identity ledger has no source response values and is sufficient to inspect match coverage.
 joined[['context','perturbation','gdsc_name','DRUG_ID','prediction_count','dose_in_range']].to_csv(PUBLIC/'matched-pairs.csv',index=False)
-manifest=dict(source_url=SOURCE,source_sha256=raw_hash,
+manifest=dict(source_url=SOURCE,source_sha256=SHA256,
     attribution='Genome Research Limited / Wellcome Sanger Institute, GDSC2 release 27Oct23',
     source_policy='https://depmap.sanger.ac.uk/documentation/data-usage-policy/',
     primary_endpoint='1 - GDSC2 dose-response AUC; larger values indicate greater sensitivity',

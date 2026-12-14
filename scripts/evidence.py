@@ -79,7 +79,7 @@ def chart(ax,item):
     ax.spines[['right','top']].set_visible(False)
     ax.axhline(0,color=ink,lw=.7)
     if len(frame)>5: ax.tick_params(axis='x',rotation=25)
-with PdfPages(OUT/'CellShift.pdf',metadata={'Title':'CellShift | Transfer and drug sensitivity','Author':'Satvik Saluja'}) as pdf:
+with PdfPages(OUT/'CellShift.pdf',metadata={'CreationDate':None,'Title':'CellShift | Transfer and drug sensitivity','Author':'Satvik Saluja'}) as pdf:
     for i,item in enumerate(pages,1):
         fig=plt.figure(figsize=(8.5,11))
         fig.text(.09,.94,f'CELLSHIFT    /    SATVIK SALUJA                                      RESEARCH REPORT     {i} / 8',color=ink,weight='bold')
@@ -104,7 +104,7 @@ for i in range(3):
     fig.text(x,.32,['01   /   Matched test pairs','02   /   Ranking cell lines','03   /   Uncertainty'][i],size=16,color=ink,weight='bold')
     fig.text(x,.275,fill(['Annotated ridge adds cancer type and pathway to identity features. It nearly ties the mean baseline when both identities are new.','Pooled scores can mask poor discrimination within a compound. Held-out expression changes correlated only weakly with drug-centered sensitivity.','At 90% nominal coverage, average interval width rose from 0.217 to 0.335. Repeated lines and drugs limit coverage guarantees.'][i],49),va='top',size=12,linespacing=1.5,color=ink)
 fig.text(.055,.067,'Genome Research Limited  /  GDSC2     •     969 lines     •     232 chemical groups     •     satviksaluja.github.io/CellShift/evidence/',color=ink,size=14)
-fig.savefig(OUT/'poster.pdf')
+fig.savefig(OUT/'poster.pdf',metadata={'CreationDate':None})
 plt.close(fig)
 cards=[]
 for mode,blurb in zip(MODES,[

@@ -33,7 +33,7 @@ class Links(HTMLParser):
 
 def check_links():
     count=0
-    for file in SITE.rglob('*.html'):
+    for file in [*SITE.rglob('*.html'), *(ROOT/'docs/evidence').rglob('*.html')]:
         page=Links();page.feed(file.read_text())
         for link in page.links:
             url=urlsplit(link)

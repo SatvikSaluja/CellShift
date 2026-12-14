@@ -4,13 +4,13 @@
 
 Across 31 complete compounds, a ridge model using the third line’s measured expression response reduced sensitivity-gap MAE by 5.7% versus the average gap for the other 30 drugs. Transferring expression first reduced MAE by only 0.9%. The simple average had the highest overall sign accuracy. Both target expression profiles were hidden simultaneously. This follow-up reuses the original assays.
 
-Run `python -m cellshift.paired` after `scripts/drug-response-link.py` creates the local GDSC2 cache, then `python scripts/paired-report.py`. The frozen input hashes refer to the original sci-Plex3 release and local CSV generated with pandas 3.0.6. The report rebuild also works directly from the aggregate CSVs.
+With the sci-Plex3 release in data/, run `python -m cellshift.paired` and then `python scripts/paired-report.py`. All three GDSC2 analyses verify the original workbook and rebuild the CSV cache if missing or damaged. The report rebuild also works directly from the aggregate CSVs.
 
 [Interactive sensitivity study](https://satviksaluja.github.io/CellShift/evidence/) · [Report](docs/evidence/CellShift.pdf) · [Scientific poster](docs/evidence/poster.pdf)
 
 Annotated ridge improved on the training mean by 38% for unseen pairs and less than 1% when both drug and cell line were new. Five seeds use matched evaluation rectangles. The GDSC2 endpoint model uses screen metadata. The expression analysis separately evaluates measured sensitivity associations and population detection frequency changes.
 
-Run `bash scripts/evidence.sh` from the repository root with the dependencies in requirements-research.txt to test and regenerate the report, poster and interactive tables from tracked summaries. Add `--fit` to rerun the three new benchmarks after the original PCA studies and GDSC2 download below. The sensitivity module reads the original workbook, checks its release hash and downloads the compound annotations. Only aggregate sensitivity scores are distributed. See [Genome Research Limited data terms](https://depmap.sanger.ac.uk/documentation/data-usage-policy/).
+Run `bash scripts/evidence.sh` from the repository root with the dependencies in requirements-research.txt to test and regenerate the report, poster and interactive tables from tracked summaries. Add `--fit` to rerun the three new benchmarks after the original PCA studies. Missing GDSC2 inputs download automatically. Only aggregate sensitivity scores are distributed. See [Genome Research Limited data terms](https://depmap.sanger.ac.uk/documentation/data-usage-policy/).
 
 
 [Five-seed results, measured drug response and Tahoe validation](docs/research/validation/index.html)

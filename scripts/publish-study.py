@@ -179,9 +179,9 @@ pd.DataFrame(records).to_csv(site / "comparison.csv", index=False)
 <style>body{max-width:960px;margin:auto;padding:30px 5%;background:#faf9f5;color:#172c25;font:17px/1.6 system-ui}
 h1,h2{font:normal clamp(32px,5vw,55px)/1.12 Georgia}h2{font-size:36px}section{margin:42px 0;border-top:1px solid #cad7cf}
 nav{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0}a{color:#105e50;text-underline-offset:4px}img{width:100%}</style>
-<a href="../">← CellShift</a><h1>How well does cell state predict response?</h1>
+<a href="../">← CellShift</a><p><a href="../research/validation/"><strong>Validation across five seeds, GDSC2 and Tahoe</strong></a> · Representation rankings changed across splits.</p><h1>How well does cell state predict response?</h1>
 <p>Four representations, two independently fitted datasets. Compare models within each dataset.</p>
-<p>The autoencoder improved ensemble error on sci-Plex3 and increased it on OP3. PCA ranked errors most accurately on both datasets. Transferring expression quantiles produced higher error than matched controls on both.</p>
+<p>On the original split, the autoencoder lowered ensemble RMSE on sci-Plex3 and raised it on OP3. PCA ranked errors most accurately on that split in both datasets. Across five splits, the autoencoder beat PCA three times per dataset. Transferring expression quantiles produced higher error than matched controls on both.</p>
 <nav><a href="Study.pdf">Read the study</a><a href="comparison.csv">Download results</a></nav>""" +
 "".join(sections) + "</html>")
 

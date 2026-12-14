@@ -1,5 +1,4 @@
 """Paired transfer experiment. Each rotation independently hides both comparison lines."""
-import hashlib
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -43,17 +42,14 @@ def run():
     from .endpoints import compound_matches
     from .reliability import cluster_interval
     path=Path('data/sciplex3-scfate.h5ad')
-    endpoint=Path('data/gdsc/response.csv')
-    for file,digest in [(path,'3d28f89add1e0a0feb8f50fcb8516fd374b08680ab265721289f0feb32431ef3'),
-                        (endpoint,'73d968832cbaffeeab73793eb1f1970a5f076398b285d9cb37ffd783296ab1b4')]:
-        with file.open('rb') as stream:
-            if hashlib.file_digest(stream,'sha256').hexdigest()!=digest:
-                raise ValueError(f'Unexpected study input {file}')
+    from .gdsc import responses, digest
+    if digest(path) != '3d28f89add1e0a0feb8f50fcb8516fd374b08680ab265721289f0feb32431ef3':
+        raise ValueError(f'Unexpected study input {path}')
     data=load_h5ad(path,'cell_type','condition',['control'],'processed','dose_character','10000',batch_col='batch')
     data,_=select_panel(data,None,1000)
     y,labels,_,contexts,state,_=aggregate(*data,20)
     assert set(contexts)==set(LINES)
-    curves=pd.read_csv(endpoint)
+    curves=responses()
     registry=compound_matches(labels[:,1],curves)
     auc=curves[curves.CELL_LINE_NAME.isin(LINES.values())].pivot(index='DRUG_ID',columns='CELL_LINE_NAME',values='AUC').dropna()
     eligible=registry[(registry.status=='matched') & registry.drug_id.isin(auc.index)]

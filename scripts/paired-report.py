@@ -7,9 +7,23 @@ root=Path('docs/evidence/paired')
 scores=pd.read_csv(root/'scores.csv')
 seeds=pd.read_csv(root/'seeds.csv')
 splits=pd.read_csv(root/'splits.csv')
+models={'Line average','Source profile','Magnitude','Predicted profile','Measured profile'}
+lines={'A549','K562','MCF7'}
+expected_seeds=set(range(20261211,20261216))
+assert set(seeds.seed)==set(splits.seed)==expected_seeds
 assert len(scores)==20 and len(seeds)==25
+assert not scores.duplicated(['comparison','model']).any()
+assert not seeds.duplicated(['seed','model']).any()
+assert all(set(group.model)==models for _,group in scores.groupby('comparison'))
+assert all(set(group.model)==models for _,group in seeds.groupby('seed'))
+assert not splits.duplicated(['seed','source','context','compound']).any()
+assert all(set(group.source)==lines for _,group in splits.groupby('seed'))
+matched=set(splits.loc[splits.split=='test','compound'])
+assert len(matched)==31
 for (_,line),f in splits.groupby(['seed','source']):
     hidden=f[f.split=='test']
+    assert set(hidden.compound)==matched
+    assert set(hidden.context)==lines-{line}
     assert len(hidden)==62 and not hidden.context.eq(line).any()
     assert hidden.groupby('compound').context.nunique().eq(2).all()
     source=f[(f.split=='train') & f.context.eq(line)]
@@ -17,6 +31,15 @@ for (_,line),f in splits.groupby(['seed','source']):
 overall=scores[scores.comparison=='All'].set_index('model')
 for col in ['mae','direction']:
     np.testing.assert_allclose(overall[col],seeds.groupby('model')[col].mean().reindex(overall.index))
+baseline=overall.loc['Line average','mae']
+def improvement(name):
+    return f"{(1-overall.loc[name,'mae']/baseline):.1%}"
+source_gain=improvement('Source profile')
+pred_gain=improvement('Predicted profile')
+diagnostic_gain=improvement('Measured profile')
+assert overall.direction.idxmax()=='Line average'
+assert overall.loc['Predicted profile','lower']<=0<=overall.loc['Predicted profile','upper']
+assert overall.loc[['Source profile','Predicted profile','Measured profile'],'mae'].max()<baseline
 options=[]
 views=[]
 for pair,frame in scores.groupby('comparison',sort=False):
@@ -45,12 +68,12 @@ small{color:#486259}aside{padding:18px;border-left:4px solid #20624c;background:
 <a href="../">← CellShift / Sensitivity study</a>
 <h1>Same drug, two cell lines. Which responds more?</h1>
 <p>For 31 drugs, we measured how well each approach predicted the sensitivity gap between two cell lines when only a third line’s expression response was available. Each of three lines took a turn as the source.</p>
-<aside><b>The source profile reduced average absolute error by 5.7%.</b> The predicted profiles reduced it by 0.9%, with an interval spanning zero. The simple line average still called the direction most often overall, at 67.7%.</aside>
+<aside><b>The source profile reduced average absolute error by """+source_gain+""".</b> The predicted profiles reduced it by """+pred_gain+""", with an interval spanning zero. The simple line average still called the direction most often overall, at """+format(overall.loc['Line average','direction'],'.1%')+""".</aside>
 <label hidden>Compare cell lines <select>"""+''.join(options)+"""</select></label>"""+''.join(views)+"""
 <small>MAE measures absolute error in the difference in 1 − AUC. Direction is the share of correct signs. Each dot marks the change in MAE relative to the line average. Intervals to the left of zero favor the alternative.</small>
 <h2>What each model knew</h2>
 <p>The line average predicts the typical difference for that pair using the other 30 drugs. Source profile adds the measured 1,000-gene change in the third line. Magnitude uses the difference in predicted root mean square change. Predicted profile uses the full difference between the two predicted gene vectors.</p>
-<p>Measured profile uses both target expression measurements. It provides a retrospective comparison only. Its 12.1% reduction in error suggests that useful variation may be lost during transfer. It does not identify the cause.</p>
+<p>Measured profile uses both target expression measurements. It provides a retrospective comparison only. Its """+diagnostic_gain+""" reduction in error suggests that useful variation may be lost during transfer. It does not identify the cause.</p>
 <h2>Two separate holdouts</h2>
 <p>For each source rotation, we withheld both target expression responses for all 31 compounds together. The PCA ensemble learned from the source responses and other compounds, with tuning restricted to other compounds. Controls from each line were available. We repeated the analysis over five training seeds.</p>
 <p>For each pair of lines we then left one drug out of the GDSC2 regression at a time. We centered features on the remaining drugs, scaled their average squared norm to one and used linear ridge with penalty 10 and an intercept. The held-out drug was familiar to the expression model through its source line. Its sensitivity measurements were hidden from the regression.</p>
