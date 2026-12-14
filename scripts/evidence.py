@@ -127,7 +127,7 @@ section=''.join(f'<details><summary>{item[0]}</summary>'+''.join(f'<p>{para}</p>
 <div class="switch"></div><div id="cards" aria-live="polite">"""+''.join(cards)+"""</div>
 <button id="next" hidden>Next comparison →</button>
 <p><small>Identity uses line and drug IDs. Annotated adds cancer type, pathway and their interaction. Values average five splits. Wider intervals can maintain coverage even when predictions worsen.</small></p></main>
-<h2>How much can expression tell us?</h2><p>The direct benchmark uses screening metadata. In a separate analysis of 56 expression predictions matched to GDSC2, the correlation with sensitivity was 0.58. After centering by compound on 43 eligible pairs it was 0.10. The evidence for distinguishing cell lines exposed to the same drug remains weak.</p>
+<h2>How much can expression tell us?</h2><a href="paired/">New experiment · Compare two cell lines on the same drug →</a><p>The direct benchmark uses screening metadata. In a separate analysis of 56 expression predictions matched to GDSC2, the correlation with sensitivity was 0.58. After centering by compound on 43 eligible pairs it was 0.10. The evidence for distinguishing cell lines exposed to the same drug remains weak.</p>
 <a href="../research/validation/">Explore the cross-assay analysis</a> · <a href="../research/reliability/">Check missed failures</a>
 <h2>Evidence and methods</h2>"""+section+"""
 <h2>Download the results</h2><a href="sensitivity.csv">Sensitivity</a> · <a href="intervals.csv">Coverage and width</a> · <a href="detection.csv">Detection by population</a> · <a href="https://github.com/SatvikSaluja/CellShift">Reproduction code</a>
