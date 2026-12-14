@@ -2,12 +2,12 @@
 <title>CellShift · Drug sensitivity under shift</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;color:#163a33;background:#f6f5ed;font:17px/1.55 system-ui}nav,.switch{display:flex;flex-wrap:wrap;gap:12px}nav{justify-content:space-between;border-bottom:1px solid #b8c7bd;padding-bottom:20px}a{color:#16604e;text-underline-offset:4px}h1,h2{font:normal clamp(40px,6vw,76px)/1.06 Georgia;letter-spacing:-.035em;margin:.4em 0}h2{font-size:34px}p{max-width:75ch}main{background:white;border:1px solid #c4d3c8;padding:clamp(14px,3vw,36px);border-radius:15px;margin:28px 0}button{font:inherit;cursor:pointer;padding:8px 14px;border-radius:28px;border:1px solid #24644d;color:inherit;background:white}button[aria-pressed=true]{background:#165d4c;color:white}label{display:grid;grid-template-columns:6em 1fr 4em;gap:10px;align-items:center;margin:12px 0}meter{width:100%;height:26px}meter::-webkit-meter-optimum-value{background:#236c59}label:last-of-type meter::-webkit-meter-optimum-value{background:#c45c2e}details{border-top:1px solid #b8c7bd;padding:16px 0}summary{cursor:pointer;font-weight:650}.scroll{overflow:auto}table{background:white;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:left;white-space:nowrap;padding:8px}small{color:#496258}</style>
-<nav><strong><a href="../">CellShift</a> / Satvik Saluja</strong><a href="CellShift.pdf">Eight-page report</a><a href="poster.pdf">Poster</a><a href="../research/">Prediction explorer</a></nav>
+<nav><strong><a href="../">CellShift</a> / Satvik Saluja</strong><a href="CellShift.pdf">Eight-page report</a><a href="poster.pdf">Poster</a><a href="../study/">Single-cell results</a></nav>
 <h1>What happens when the drug is new?</h1>
-<p>The revised kernel reduced RMSE versus annotated ridge by 2.5% for unseen drugs and 0.4% when both identities were new. The latter advantage disappeared on a separate screen.</p>
+<p>In an exploratory reanalysis of the same ten GDSC2 splits, RMSE differed from annotated ridge by −2.5% for unfamiliar drugs and −0.4% when both identities were new. On GDSC1, annotated ridge had lower error when both were new.</p>
 
 <section id="transfer">
-<h2>Does the improvement transfer to a different screen?</h2>
+<h2>Exploratory cross-screen comparison</h2>
 <p>For unseen drugs, we reduced the weight the kernel gives to shared cancer types and targets and adjusted regularization. The table shows RMSE for predicting 1 − viability AUC. Lower is better. This revision (Shrunk) lowered RMSE against the original kernel on eight of ten GDSC2 splits in each setting. These are repeat analyses of known splits. On new drugs, mean absolute error rose slightly from 0.0910 to 0.0916.</p>
 <div class="scroll"><table class="dataframe">
   <thead>

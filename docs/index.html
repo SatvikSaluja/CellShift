@@ -13,12 +13,11 @@ a{color:#155948;text-underline-offset:4px}
 main{padding:clamp(28px,6vw,68px) 0 36px}
 h1{font:normal clamp(2.4rem,5.6vw,4.6rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0 0 .4em;max-width:24ch}
 p{max-width:71ch;margin:0 0 1.3em}
-.results{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bccdc5;margin:1.7em 0 1em}
-.results div{padding:1em 0}.results b{display:block;font:normal clamp(1.5rem,3.3vw,2.35rem) Georgia;color:#12644f}
-.results div:last-child b{color:#53665c}small,footer,.results{font-size:.92rem}
+section{border-top:1px solid #bccdc5;padding:1.2em 0}
+h2{font:normal clamp(1.65rem,4vw,2.15rem) Georgia;margin:0 0 .4em}
+footer{font-size:.92rem}
 .cta{display:inline-block;background:#155948;color:white;border-radius:6px;padding:.78em 1.2em;text-decoration:none;font-weight:650}
 .cta:hover{background:#103c31}footer{border-top:1px solid #bccdc5}
-@media(max-width:700px){.results{grid-template-columns:1fr 1fr;gap:0 10px}.results b{font-size:clamp(1.15rem,5.9vw,1.8rem)}.results div{padding:.65em 0}footer{justify-content:start}}
 </style>
 <script>
 function restoreLink(){if (/^#(benchmark|reliability|routing|validation|atlas|residuals)$/.test(location.hash)) location.replace('sciplex3.html'+location.hash)}
@@ -29,16 +28,17 @@ window.addEventListener("hashchange",restoreLink)
 <body>
 <header><strong>CellShift</strong><a href="https://github.com/SatvikSaluja/CellShift">GitHub ↗</a></header>
 <main>
-<h1>Can we predict drug response in new cell lines?</h1>
-<p>Across 196,782 pairs in GDSC2, CellShift improved predictions most when the drug was familiar. Predicting a new drug on a new cell line remains difficult.</p>
-<div class="results">
-<div>New pair<b>14.2% lower</b></div>
-<div>New cell line<b>5.5% lower</b></div>
-<div>New drug<b>2.5% lower</b></div>
-<div>Both new<b>0.4% lower</b></div>
-</div>
-<p><small>RMSE versus annotated ridge across ten overlapping splits. The last two results use revised weights tested on the same splits.</small></p>
-<a class="cta" href="evidence/">Explore detailed results →</a>
+<h1>When can we trust a prediction of cell response?</h1>
+<section>
+<h2>Single-cell gene expression</h2>
+<p>On sci-Plex3 cancer cell lines and Open Problems blood cells, we tested whether a model could flag unreliable predictions before seeing the measured response. On the original blood-cell split, the PCA risk score flagged 22 of 71 pairs and caught <strong>20 of 23 large errors</strong>.</p>
+<a class="cta" href="study/">Explore single-cell results →</a>
+</section>
+<section>
+<h2>Drug sensitivity in cancer cell lines</h2>
+<p>In a separate GDSC2 viability study, kernel regression lowered RMSE by <strong>14.2% versus annotated ridge</strong> for unseen pairs of familiar drugs and cell lines across ten overlapping splits. When both were new, errors in each drug’s average response accounted for about half the squared error.</p>
+<a href="evidence/">Explore drug sensitivity and cross-screen results →</a>
+</section>
 </main>
 <footer><a href="evidence/CellShift.pdf">Research report</a><a href="research/">Single-cell predictions</a><a href="sciplex3.html#atlas">Failure atlas</a><a href="https://github.com/SatvikSaluja/CellShift/blob/main/RESEARCH.md">Methods and code</a></footer>
 </body></html>
