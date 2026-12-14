@@ -1,5 +1,12 @@
 # CellShift
 
+[Interactive sensitivity study](https://satviksaluja.github.io/CellShift/evidence/) · [Report](docs/evidence/CellShift.pdf) · [Scientific poster](docs/evidence/poster.pdf)
+
+Annotated ridge improved on the training mean by 38% for unseen pairs and less than 1% when both drug and cell line were new. Five seeds use matched evaluation rectangles. The GDSC2 endpoint model uses screen metadata. The expression analysis separately evaluates measured sensitivity associations and population detection frequency changes.
+
+Run `bash scripts/evidence.sh` from the repository root with the dependencies in requirements-research.txt to test and regenerate the report, poster and interactive tables from tracked summaries. Add `--fit` to rerun the two new benchmarks after the original PCA studies and GDSC2 download below. The sensitivity module reads the original workbook, checks its release hash and downloads the compound annotations. Only aggregate sensitivity scores are distributed. See [Genome Research Limited data terms](https://depmap.sanger.ac.uk/documentation/data-usage-policy/).
+
+
 [Five-seed results, measured drug response and Tahoe validation](docs/research/validation/index.html)
 
 The constant-state ensemble had the lowest OP3 ensemble RMSE on all five splits. The autoencoder beat PCA on three splits per dataset. Across 56 matched pairs the correlation with GDSC2 sensitivity was 0.581. Within-drug centering gave 0.100 on 43 pairs. This leaves sensitivity differences between cell lines unresolved.

@@ -1,0 +1,332 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellShift · Drug sensitivity under shift</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;color:#163a33;background:#f6f5ed;font:17px/1.55 system-ui}nav,.switch{display:flex;flex-wrap:wrap;gap:12px}nav{justify-content:space-between;border-bottom:1px solid #b8c7bd;padding-bottom:20px}a{color:#16604e;text-underline-offset:4px}h1,h2{font:normal clamp(40px,6vw,76px)/1.06 Georgia;letter-spacing:-.035em;margin:.4em 0}h2{font-size:34px}p{max-width:75ch}main{background:white;border:1px solid #c4d3c8;padding:clamp(14px,3vw,36px);border-radius:15px;margin:28px 0}button{font:inherit;cursor:pointer;padding:8px 14px;border-radius:28px;border:1px solid #24644d;color:inherit;background:white}button[aria-pressed=true]{background:#165d4c;color:white}label{display:grid;grid-template-columns:6em 1fr 4em;gap:10px;align-items:center;margin:12px 0}meter{width:100%;height:26px}meter::-webkit-meter-optimum-value{background:#236c59}label:last-of-type meter::-webkit-meter-optimum-value{background:#c45c2e}details{border-top:1px solid #b8c7bd;padding:16px 0}summary{cursor:pointer;font-weight:650}.scroll{overflow:auto}table{background:white;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:left;white-space:nowrap;padding:8px}small{color:#496258}</style>
+<nav><strong>CellShift / Satvik Saluja</strong><a href="CellShift.pdf">Eight-page report</a><a href="poster.pdf">Poster</a><a href="../research/">Prediction explorer</a></nav>
+<h1>What happens when the drug is new?</h1>
+<p>On familiar cell lines and drugs, the model cut prediction error by 38% against the training mean. When both were unfamiliar, the improvement fell below 1%.</p>
+<main><small>TWO-MINUTE TOUR · 969 CELL LINES · 232 CHEMICAL GROUPS</small>
+<p>Switch the information available during training. Each seed keeps the same test pairs. Shorter bars indicate lower prediction error (RMSE) for 1 − viability AUC.</p>
+<div class="switch"></div><div id="cards" aria-live="polite"><article><h2>Pair</h2><p>Both identities occur in training. The model can learn how a drug usually performs across familiar lines.</p><label>Mean<meter min="0" max=".16" value="0.14016847210925448"></meter><b>0.1402</b></label><label>Identity<meter min="0" max=".16" value="0.09017690337526993"></meter><b>0.0902</b></label><label>Annotated<meter min="0" max=".16" value="0.08682344601370814"></meter><b>0.0868</b></label><p>Within-drug rank correlation <b>0.336</b><br>90% interval coverage <b>90.9%</b> · mean width <b>0.217</b></p></article><article><h2>New line</h2><p>The cell line is absent from training. Cancer type still offers some context, but within-drug ranking weakens.</p><label>Mean<meter min="0" max=".16" value="0.14016397978098774"></meter><b>0.1402</b></label><label>Identity<meter min="0" max=".16" value="0.09709222491038204"></meter><b>0.0971</b></label><label>Annotated<meter min="0" max=".16" value="0.09239196467049147"></meter><b>0.0924</b></label><p>Within-drug rank correlation <b>0.163</b><br>90% interval coverage <b>91.0%</b> · mean width <b>0.229</b></p></article><article><h2>New drug</h2><p>Training excludes the entire chemical connectivity group. Adding pathway information barely changes error relative to identity ridge.</p><label>Mean<meter min="0" max=".16" value="0.1403692948912359"></meter><b>0.1404</b></label><label>Identity<meter min="0" max=".16" value="0.13593846180595387"></meter><b>0.1359</b></label><label>Annotated<meter min="0" max=".16" value="0.13586636642412414"></meter><b>0.1359</b></label><p>Within-drug rank correlation <b>0.323</b><br>90% interval coverage <b>91.0%</b> · mean width <b>0.333</b></p></article><article><h2>Both new</h2><p>Both identities are unfamiliar. The annotated model approaches the training mean in error, even as its intervals widen.</p><label>Mean<meter min="0" max=".16" value="0.14038423305495937"></meter><b>0.1404</b></label><label>Identity<meter min="0" max=".16" value="0.14028332650685305"></meter><b>0.1403</b></label><label>Annotated<meter min="0" max=".16" value="0.13927398365184657"></meter><b>0.1393</b></label><p>Within-drug rank correlation <b>0.134</b><br>90% interval coverage <b>91.0%</b> · mean width <b>0.335</b></p></article></div>
+<button id="next" hidden>Next comparison →</button>
+<p><small>Identity uses line and drug IDs. Annotated adds cancer type, pathway and their interaction. Values average five splits. Wider intervals can maintain coverage even when predictions worsen.</small></p></main>
+<h2>How much can expression tell us?</h2><p>The direct benchmark uses screening metadata. In a separate analysis of 56 expression predictions matched to GDSC2, the correlation with sensitivity was 0.58. After centering by compound on 43 eligible pairs it was 0.10. The evidence for distinguishing cell lines exposed to the same drug remains weak.</p>
+<a href="../research/validation/">Explore the cross-assay analysis</a> · <a href="../research/reliability/">Check missed failures</a>
+<h2>Evidence and methods</h2><details><summary>Predicting measured drug sensitivity</summary><p>Can a prediction model distinguish responses when the compound or cell line is unfamiliar? Across five matched splits, annotated ridge achieved 0.0868 RMSE for unseen pairs and 0.1393 for unseen lines and drugs together. In the latter setting the training mean scored 0.1404.</p><p>We modeled 1 − fitted viability AUC in GDSC2. Of 242,036 curves, 203,728 had a standard InChIKey. We grouped by the first 14 characters to keep the same molecular connectivity together and averaged repeated line–group measurements. This can merge stereoisomers. The analysis covers 969 cell lines and 232 groups.</p><p>The direct model uses screen annotations. Its performance measures how much information those annotations and known identities provide. The separate transcription analysis on page 4 asks whether predicted gene changes carry sensitivity information.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>Mean</th>
+      <th>Identity</th>
+      <th>Annotated</th>
+    </tr>
+    <tr>
+      <th>mode</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Pair</th>
+      <td>0.1402</td>
+      <td>0.0902</td>
+      <td>0.0868</td>
+    </tr>
+    <tr>
+      <th>New line</th>
+      <td>0.1402</td>
+      <td>0.0971</td>
+      <td>0.0924</td>
+    </tr>
+    <tr>
+      <th>New drug</th>
+      <td>0.1404</td>
+      <td>0.1359</td>
+      <td>0.1359</td>
+    </tr>
+    <tr>
+      <th>Both new</th>
+      <td>0.1404</td>
+      <td>0.1403</td>
+      <td>0.1393</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>What changes with a new compound?</summary><p>For each seed from 41 to 45 we shuffled lines and drug groups separately. The first fifth of each set formed a calibration rectangle at their intersection. The next fifth formed the test rectangle. All four designs evaluated exactly the same test rows. Pair training excludes both rectangles. New-line and new-drug training exclude the corresponding axes. Both-new training excludes both axes.</p><p>Identity ridge uses one-hot line and compound IDs. Annotated ridge adds cancer type, drug pathway and their interaction. Both use penalty 10, fit categories on training rows and clip scores to [0, 1]. Unseen categories contribute zero. The mean predictor uses only training outcomes.</p><p>Within each drug we ranked predicted and observed responses and centered both ranks. Their pooled correlation emphasizes larger groups. Test sets overlap across seeds. Harder designs also have fewer training rows, so differences combine novelty with reduced training support.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Pooled rank correlation</th>
+      <th>Within-drug rank correlation</th>
+    </tr>
+    <tr>
+      <th>mode</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Pair</th>
+      <td>0.7351</td>
+      <td>0.3358</td>
+    </tr>
+    <tr>
+      <th>New line</th>
+      <td>0.7161</td>
+      <td>0.1631</td>
+    </tr>
+    <tr>
+      <th>New drug</th>
+      <td>0.2930</td>
+      <td>0.3226</td>
+    </tr>
+    <tr>
+      <th>Both new</th>
+      <td>0.2292</td>
+      <td>0.1343</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>Coverage comes at a cost</summary><p>For each design we applied split conformal intervals to the annotated model. For nominal coverage p, the radius is the absolute calibration residual at one-based rank ceil((n + 1)p). We clipped each symmetric interval to the feasible response range.</p><p>At 90% nominal coverage, mean interval width grew from 0.217 for pairs to 0.335 when both identities were new. Empirical coverage averaged about 91% in both settings. A wide range can cover the outcome while providing little resolution for ranking responses.</p><p>Lines and drugs repeat within rectangles. Exchangeability of individual residuals is uncertain. These are measured coverage rates, with no guarantee for a specific drug, cell line or future screen. Per-seed files allow inspection of variation around the means.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>target</th>
+      <th>0.8</th>
+      <th>0.9</th>
+      <th>0.95</th>
+    </tr>
+    <tr>
+      <th>mode</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Pair</th>
+      <td>0.8110</td>
+      <td>0.9086</td>
+      <td>0.9548</td>
+    </tr>
+    <tr>
+      <th>New line</th>
+      <td>0.8143</td>
+      <td>0.9098</td>
+      <td>0.9547</td>
+    </tr>
+    <tr>
+      <th>New drug</th>
+      <td>0.8208</td>
+      <td>0.9103</td>
+      <td>0.9495</td>
+    </tr>
+    <tr>
+      <th>Both new</th>
+      <td>0.8222</td>
+      <td>0.9097</td>
+      <td>0.9493</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>Does expression predict sensitivity?</summary><p>We averaged sci-Plex3 gene-change predictions across PCA runs only when the pair was held out. The root mean square of each averaged vector measures predicted response magnitude. Of 339 distinct test pairs, 56 matched usable curves across 32 compounds. Matching normalized formatting and excluded ambiguous identifiers.</p><p>The low-rank ensemble gave a pooled correlation of 0.581. Subtracting each compound mean from both variables gave 0.100 on 43 pairs spanning 19 compounds. Whole-compound bootstrap intervals were [0.297, 0.777] and [−0.213, 0.445]. Observed expression serves as a diagnostic.</p><p>The assays differ. sci-Plex3 measures 24-hour responses at a fixed concentration here. GDSC2 measures viability across dose ranges at 72 hours. Compound-level variation may explain much of the pooled association. Within-compound sensitivity remains unresolved.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>subset</th>
+      <th>All matched pairs</th>
+      <th>Within-compound centered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Ensemble</th>
+      <td>0.5808</td>
+      <td>0.1001</td>
+    </tr>
+    <tr>
+      <th>Observed</th>
+      <td>0.6278</td>
+      <td>0.1638</td>
+    </tr>
+    <tr>
+      <th>Ridge</th>
+      <td>0.2760</td>
+      <td>0.2052</td>
+    </tr>
+    <tr>
+      <th>Shrunk</th>
+      <td>0.4975</td>
+      <td>0.0154</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>Do representation rankings persist?</summary><p>The expression benchmark predicts the mean treated response minus matched vehicle expression. A training-only decomposition estimates gene programs. A perturbation embedding interacts with baseline cellular state to predict changes along those programs. Calibration pairs fit an error score using disagreement, baseline distance and transfer magnitude.</p><p>Each seed from 20261211 through 20261215 uses a shared split and panel across PCA, random projection, an autoencoder and a constant state. The original split showed opposite autoencoder effects on the two datasets. Across five splits the autoencoder beat PCA three times on each.</p><p>The constant state led the four OP3 ensembles on every split. State features can introduce extra variance. This design cannot isolate that explanation because each seed changes both the split and the model fit. Separate expression scales also limit cross-dataset comparisons.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>op3</th>
+      <th>sciplex3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>0.0050</td>
+      <td>-0.0043</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.0003</td>
+      <td>-0.0008</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-0.0028</td>
+      <td>0.0009</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>-0.0009</td>
+      <td>-0.0002</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>-0.0002</td>
+      <td>0.0000</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>Variation within cell populations</summary><p>For each gene, we estimated the fraction of cells with positive expression and subtracted the vehicle fraction, matching batches and weighting by treated group size. The target is the change in detection frequency. This complements the average expression benchmark.</p><p>Transfer averages the same drug’s changes across training contexts. Shrinkage selects a multiplier from 0 to 1 in steps of 0.05 on tuning pairs. Vehicle predicts no change. We averaged absolute errors across 1,000 genes and then equally across held-out pairs on the original split.</p><p>The selected multiplier was 0.50 for OP3 and 0.15 for sci-Plex3. Myeloid cells showed little gain relative to vehicle. Detection depends on sequencing depth and preprocessing. This analysis cannot distinguish technical zeros from biological absence or reconstruct individual cell trajectories.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Vehicle</th>
+      <th>Transfer</th>
+      <th>Shrunk</th>
+    </tr>
+    <tr>
+      <th>context</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A549</th>
+      <td>3.5798</td>
+      <td>4.4590</td>
+      <td>3.5468</td>
+    </tr>
+    <tr>
+      <th>B cells</th>
+      <td>4.4218</td>
+      <td>3.9701</td>
+      <td>3.8678</td>
+    </tr>
+    <tr>
+      <th>K562</th>
+      <td>2.9848</td>
+      <td>3.9187</td>
+      <td>2.9562</td>
+    </tr>
+    <tr>
+      <th>MCF7</th>
+      <td>2.4902</td>
+      <td>3.1024</td>
+      <td>2.4605</td>
+    </tr>
+    <tr>
+      <th>Myeloid cells</th>
+      <td>4.3446</td>
+      <td>5.3689</td>
+      <td>4.3481</td>
+    </tr>
+    <tr>
+      <th>NK cells</th>
+      <td>5.7748</td>
+      <td>4.8566</td>
+      <td>4.8588</td>
+    </tr>
+    <tr>
+      <th>T cells</th>
+      <td>4.5458</td>
+      <td>3.5630</td>
+      <td>3.4344</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>When do warning flags fail?</summary><p>Each donor fold uses only source controls to select genes and fit PCA. Vehicle cells from the held-out donor provide baseline state. Calibration sets define separate upper-quartile cutoffs for predicted and measured error. Precision counts true large errors among flagged predictions. Recall counts flagged cases among all large errors.</p><p>In the original OP3 pair test the score flagged 20 of 23 large errors. Under donor shift recall ranged from 35% to 55% across 1,598 evaluated pairs. Shrinkage baselines achieved the lowest RMSE in all three folds.</p><p>Donor and plate effects are confounded. With three donors, the folds provide limited evidence on generalization to other individuals. The drug sensitivity intervals on page 3 target a different outcome and use a separate calibration procedure.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>precision</th>
+      <th>recall</th>
+      <th>risk_rho</th>
+    </tr>
+    <tr>
+      <th>donor</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Donor 1</th>
+      <td>0.6022</td>
+      <td>0.3478</td>
+      <td>0.4031</td>
+    </tr>
+    <tr>
+      <th>Donor 2</th>
+      <td>0.7253</td>
+      <td>0.4925</td>
+      <td>0.7011</td>
+    </tr>
+    <tr>
+      <th>Donor 3</th>
+      <td>0.3602</td>
+      <td>0.5524</td>
+      <td>0.4368</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>Independent screen and limitations</summary><p>The first 16 Tahoe-100M shards contained three of six candidate lines. We included 43,355 cells from A549, HT-29 and PANC-1 on plate 4. After full-library normalization, control variance selected 1,000 genes. We evaluated 48 combinations and separately held out all 94 eligible A549 responses.</p><p>Ridge led the A549 comparison. The analysis tests a refitted workflow on a different screen. Shared wells and a single plate limit independence. Future validation should hold out replicate wells and evaluate expression and viability at aligned exposures.</p><p>Sources and data credit. Genome Research Limited, GDSC2 release 27Oct23. Srivatsan et al., Science 2020, sci-Plex3. Open Problems, OP3 GSE279945. Tahoe Bio, Tahoe-100M. The companion site links the data records, split files, release hashes and source code.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Control</th>
+      <th>Ridge</th>
+      <th>Ensemble</th>
+      <th>Shrunk</th>
+    </tr>
+    <tr>
+      <th>split</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A549</th>
+      <td>0.1613</td>
+      <td>0.1439</td>
+      <td>0.1518</td>
+      <td>0.1455</td>
+    </tr>
+    <tr>
+      <th>Pairs</th>
+      <td>0.1611</td>
+      <td>0.1124</td>
+      <td>0.1497</td>
+      <td>0.1407</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h2>Download the results</h2><a href="sensitivity.csv">Sensitivity</a> · <a href="intervals.csv">Coverage and width</a> · <a href="detection.csv">Detection by population</a> · <a href="https://github.com/SatvikSaluja/CellShift">Reproduction code</a>
+<p>Data credit · Genome Research Limited, <a href="https://cellmodelpassports.sanger.ac.uk/downloads">GDSC2</a>. See <a href="https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/">assay documentation</a> and <a href="https://depmap.sanger.ac.uk/documentation/data-usage-policy/">data terms</a>.</p>
+<script>
+const cards=[...document.querySelectorAll('article')],next=document.querySelector('#next');let current=0;
+const tabs=cards.map((c,i)=>{const b=document.createElement('button');b.textContent=c.querySelector('h2').textContent;b.onclick=()=>show(i);document.querySelector('.switch').append(b);return b});
+function show(i){current=i;cards.forEach((c,j)=>{c.hidden=i!==j;tabs[j].setAttribute('aria-pressed',String(i===j))});next.textContent=i===3?'Restart tour':'Next comparison →'}
+next.hidden=false;next.onclick=()=>show((current+1)%4);show(0)
+</script></html>
