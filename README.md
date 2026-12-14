@@ -1,17 +1,34 @@
 # CellShift
 
+[Interactive sensitivity study](https://satviksaluja.github.io/CellShift/evidence/) · [Report](docs/evidence/CellShift.pdf) · [Scientific poster](docs/evidence/poster.pdf)
+
+**Predicting drug sensitivity in GDSC2.** We evaluated 196,782 line–compound pairs across 969 cell lines and 232 chemical connectivity groups. The outcome is 1 − fitted viability AUC. The model uses prior screening responses and annotations. The single-cell expression experiments below address a separate question.
+
+| Held out | Annotated ridge RMSE | Kernel RMSE | Error reduction, seeds 41–45 | Error reduction, seeds 46–50 |
+|---|---:|---:|---:|---:|
+| Pair | 0.0866 | 0.0744 | +14.6% | +13.7% |
+| New line | 0.0922 | 0.0871 | +5.8% | +5.2% |
+| New drug | 0.1336 | 0.1322 | +1.8% | +0.1% |
+| Both new | 0.1371 | 0.1395 | -0.2% | -3.3% |
+
+RMSE columns average ten splits. Reductions compare mean RMSE against annotated ridge within each seed range. Each seed uses identical test observations across models and designs. The additional seeds reuse the same screen and can overlap with the original tests.
+
+<details><summary>Model and validation protocol</summary>
+
+Pair similarity is the product of two scores. The line score is 5 plus an identity match plus a weighted cancer-type match. The drug score is 0.25 plus an identity match, a weighted pathway match and weighted cosine similarity of comma-separated target counts. Kernel ridge fits training responses centered on their mean and clips final estimates to [0, 1].
+
+Within each training set, seed 123 repeats the outer holdout design. Minimum validation MSE selects the cancer, pathway, target and penalty weights from (1, 0.1, 3, 5), (0.3, 0.3, 5, 2) and (2, 1, 1, 10), numbered 1–3 in [the results](docs/evidence/sensitivity.csv). The chosen model refits on all outer training rows. Only then do calibration residuals set interval widths. Lines and compounds repeat within splits, so coverage is empirical.
+
+</details>
+
+Run `bash scripts/evidence.sh` from the repository root with the dependencies in requirements-research.txt to test and regenerate the report, poster and interactive tables from tracked summaries. Add `--fit` to rerun the three new benchmarks after the original PCA studies. Missing GDSC2 inputs download automatically. Only aggregate sensitivity scores are distributed. See [Genome Research Limited data terms](https://depmap.sanger.ac.uk/documentation/data-usage-policy/).
+
+
 [Same drug, two cell lines](https://satviksaluja.github.io/CellShift/evidence/paired/) · [Five-seed comparison](docs/evidence/paired/seeds.csv)
 
 Across 31 complete compounds, a ridge model using the third line’s measured expression response reduced sensitivity-gap MAE by 5.7% versus the average gap for the other 30 drugs. Transferring expression first reduced MAE by only 0.9%. The simple average had the highest overall sign accuracy. Both target expression profiles were hidden simultaneously. This follow-up reuses the original assays.
 
 With the sci-Plex3 release in data/, run `python -m cellshift.paired` and then `python scripts/paired-report.py`. All three GDSC2 analyses verify the original workbook and rebuild the CSV cache if missing or damaged. The report rebuild also works directly from the aggregate CSVs.
-
-[Interactive sensitivity study](https://satviksaluja.github.io/CellShift/evidence/) · [Report](docs/evidence/CellShift.pdf) · [Scientific poster](docs/evidence/poster.pdf)
-
-Annotated ridge improved on the training mean by 38% for unseen pairs and less than 1% when both drug and cell line were new. Five seeds use matched evaluation rectangles. The GDSC2 endpoint model uses screen metadata. The expression analysis separately evaluates measured sensitivity associations and population detection frequency changes.
-
-Run `bash scripts/evidence.sh` from the repository root with the dependencies in requirements-research.txt to test and regenerate the report, poster and interactive tables from tracked summaries. Add `--fit` to rerun the three new benchmarks after the original PCA studies. Missing GDSC2 inputs download automatically. Only aggregate sensitivity scores are distributed. See [Genome Research Limited data terms](https://depmap.sanger.ac.uk/documentation/data-usage-policy/).
-
 
 [Five-seed results, measured drug response and Tahoe validation](docs/research/validation/index.html)
 

@@ -14,10 +14,26 @@ v=r/'validation'
 s=pd.read_csv(OUT/'sensitivity.csv')
 c=pd.read_csv(OUT/'intervals.csv')
 d=pd.read_csv(OUT/'detection.csv')
-assert len(s)==60 and len(c)==60 and len(d)==164
+models=['Mean','Identity','Annotated','Kernel']
+assert len(d)==164
+for table,key,levels in [(s,'model',models),(c,'target',[.8,.9,.95])]:
+    expected=pd.MultiIndex.from_product([range(41,51),MODES,levels])
+    actual=table.set_index(['seed','mode',key]).index
+    assert actual.is_unique and actual.sort_values().equals(expected.sort_values())
+assert s.groupby(['seed','mode'])[['train','cal','test']].nunique().eq(1).all().all()
+assert s.loc[s.model=='Kernel','setting'].isin([1,2,3]).all()
 assert s.groupby('seed').test.nunique().max()==1
 assert not s.duplicated(['seed','model','mode']).any()
-mean=s.groupby(['mode','model']).rmse.mean().unstack().loc[MODES,['Mean','Identity','Annotated']]
+def summary(rows):
+    return rows.groupby(['mode','model']).rmse.mean().unstack().loc[MODES,models]
+mean=summary(s)
+def gain(rows):
+    m=summary(rows)
+    return 1-m.Kernel/m.Annotated
+original,repeat=gain(s[s.seed<=45]),gain(s[s.seed>45])
+delta=gain(s)
+headline=f"Relative to annotated ridge, kernel regression reduced RMSE by {delta['Pair']:.1%} for unseen pairs of familiar lines and drugs but raised it by {-delta['Both new']:.1%} when both were new."
+
 cover=c.groupby(['mode','target']).coverage.mean().unstack().loc[MODES]
 width=c[c.target==.9].groupby('mode').width.mean().loc[MODES]
 g=d.groupby('context')[['vehicle','transfer','shrunk']].mean()*100
@@ -31,21 +47,24 @@ end.index=['Ensemble','Observed','Ridge','Shrunk']
 t=pd.read_csv(v/'tahoe.csv')
 t=t[t.method=='pca'].pivot(index='split',columns='model',values='rmse')[['Control','Ridge','Low-rank ensemble','Shrunken transfer']]
 t.columns=['Control','Ridge','Ensemble','Shrunk']
-within=s[s.model=='Annotated'].groupby('mode')[['rho','within']].mean().loc[MODES]
+within=s[s.model=='Kernel'].groupby('mode')[['rho','within']].mean().loc[MODES]
 within.columns=['Pooled rank correlation','Within-drug rank correlation']
 print(mean,cover,width,within,sep='\n')
+interval_text=f"At 90% nominal coverage, mean width rose from {width['Pair']:.3f} for pairs to {width['Both new']:.3f} when both identities were new. Observed coverage was {cover.loc['Pair',.9]:.1%} and {cover.loc['Both new',.9]:.1%}, respectively."
+ranking=f"Within-drug rank correlation fell from {within.iloc[0,1]:.3f} for missing pairs to {within.iloc[3,1]:.3f} when both identities were new."
+
 pages=[
-('Predicting measured drug sensitivity',mean,'Mean RMSE across five splits · lower is better',
-'Can a prediction model distinguish responses when the compound or cell line is unfamiliar? Across five matched splits, annotated ridge achieved 0.0868 RMSE for unseen pairs and 0.1393 for unseen lines and drugs together. In the latter setting the training mean scored 0.1404.',
+('Predicting measured drug sensitivity',mean,'Mean RMSE across ten splits · lower is better',
+headline+f" For familiar identities RMSE fell from {mean.loc['Pair','Annotated']:.4f} to {mean.loc['Pair','Kernel']:.4f}. The reduction was {original['Pair']:.1%} on seeds 41–45 and {repeat['Pair']:.1%} on additional seeds 46–50. Splits overlap.",
 'We modeled 1 − fitted viability AUC in GDSC2. Of 242,036 curves, 203,728 had a standard InChIKey. We grouped by the first 14 characters to keep the same molecular connectivity together and averaged repeated line–group measurements. This can merge stereoisomers. The analysis covers 969 cell lines and 232 groups.',
-'The direct model uses screen annotations. Its performance measures how much information those annotations and known identities provide. The separate transcription analysis on page 4 asks whether predicted gene changes carry sensitivity information.'),
-('What changes with a new compound?',within,'Annotated ridge · average rank correlations',
-'For each seed from 41 to 45 we shuffled lines and drug groups separately. The first fifth of each set formed a calibration rectangle at their intersection. The next fifth formed the test rectangle. All four designs evaluated exactly the same test rows. Pair training excludes both rectangles. New-line and new-drug training exclude the corresponding axes. Both-new training excludes both axes.',
-'Identity ridge uses one-hot line and compound IDs. Annotated ridge adds cancer type, drug pathway and their interaction. Both use penalty 10, fit categories on training rows and clip scores to [0, 1]. Unseen categories contribute zero. The mean predictor uses only training outcomes.',
+'Kernel regression shares information across lines of the same cancer type and drugs with common pathways or target annotations. Each training set contained a separate split of the same design to select one of three regularization and similarity settings by squared error.'),
+('What changes with a new compound?',within,'Kernel · average rank correlations',
+'For seeds 41–50 we shuffled lines and compounds separately. The intersection of the first fifths formed the calibration set and the next fifths formed the test set. Pair training excludes both rectangles. New-line and new-drug training exclude the corresponding rows or columns. Both-new training excludes both axes.',
+'Identity ridge uses one-hot line and drug IDs. Annotated ridge adds cancer type, pathway and their interaction. Both use penalty 10 and ignore unseen categories. Kernel ridge also models interactions between line and drug similarities. All models predict on the same test pairs.',
 'Within each drug we ranked predicted and observed responses and centered both ranks. Their pooled correlation emphasizes larger groups. Test sets overlap across seeds. Harder designs also have fewer training rows, so differences combine novelty with reduced training support.'),
 ('Coverage comes at a cost',cover,'Observed coverage · legend shows nominal target',
-'For each design we applied split conformal intervals to the annotated model. For nominal coverage p, the radius is the absolute calibration residual at one-based rank ceil((n + 1)p). We clipped each symmetric interval to the feasible response range.',
-'At 90% nominal coverage, mean interval width grew from 0.217 for pairs to 0.335 when both identities were new. Empirical coverage averaged about 91% in both settings. A wide range can cover the outcome while providing little resolution for ranking responses.',
+'For each design we applied split conformal intervals to the kernel model. For nominal coverage p, the radius is the absolute calibration residual at one-based rank ceil((n + 1)p). We clipped each symmetric interval to the feasible response range.',
+interval_text+' Wide intervals can cover outcomes even when predictions rank responses poorly.',
 'Lines and drugs repeat within rectangles. Exchangeability of individual residuals is uncertain. These are measured coverage rates, with no guarantee for a specific drug, cell line or future screen. Per-seed files allow inspection of variation around the means.'),
 ('Does expression predict sensitivity?',end,'Spearman correlation with 1 − GDSC2 AUC',
 'We averaged sci-Plex3 gene-change predictions across PCA runs only when the pair was held out. The root mean square of each averaged vector measures predicted response magnitude. Of 339 distinct test pairs, 56 matched usable curves across 32 compounds. Matching normalized formatting and excluded ambiguous identifiers.',
@@ -97,12 +116,12 @@ with PdfPages(OUT/'CellShift.pdf',metadata={'CreationDate':None,'Title':'CellShi
 fig=plt.figure(figsize=(17,11),facecolor='#f7f6ee')
 fig.text(.055,.92,'CELLSHIFT    /    SATVIK SALUJA     •     GDSC2   /   SCI-PLEX3   /   OP3   /   TAHOE',color=ink,weight='bold',size=14)
 fig.text(.055,.84,'Drug sensitivity is harder to predict for unseen compounds',size=29,color=ink,weight='bold')
-fig.text(.055,.785,'Across five matched splits, losing drug identity raised RMSE from 0.087 to 0.136. Losing both identities brought error close to the training mean.',size=14,color=ink)
+fig.text(.055,.785,headline,size=13,color=ink)
 for i in range(3):
     x=.055+.306*i
     chart(fig.add_axes([x+.025,.455,.247,.235]),pages[i])
     fig.text(x,.32,['01   /   Matched test pairs','02   /   Ranking cell lines','03   /   Uncertainty'][i],size=16,color=ink,weight='bold')
-    fig.text(x,.275,fill(['Annotated ridge adds cancer type and pathway to identity features. It nearly ties the mean baseline when both identities are new.','Pooled scores can mask poor discrimination within a compound. Held-out expression changes correlated only weakly with drug-centered sensitivity.','At 90% nominal coverage, average interval width rose from 0.217 to 0.335. Repeated lines and drugs limit coverage guarantees.'][i],49),va='top',size=12,linespacing=1.5,color=ink)
+    fig.text(x,.275,fill(['The kernel combines line and drug identities with cancer type, pathway and shared targets. Model settings were chosen inside each training split.',ranking,interval_text][i],49),va='top',size=12,linespacing=1.5,color=ink)
 fig.text(.055,.067,'Genome Research Limited  /  GDSC2     •     969 lines     •     232 chemical groups     •     satviksaluja.github.io/CellShift/evidence/',color=ink,size=14)
 fig.savefig(OUT/'poster.pdf',metadata={'CreationDate':None})
 plt.close(fig)
@@ -110,10 +129,10 @@ cards=[]
 for mode,blurb in zip(MODES,[
     'Both identities occur in training. The model can learn how a drug usually performs across familiar lines.',
     'The cell line is absent from training. Cancer type still offers some context, but within-drug ranking weakens.',
-    'Training excludes the entire chemical connectivity group. Adding pathway information barely changes error relative to identity ridge.',
-    'Both identities are unfamiliar. The annotated model approaches the training mean in error, even as its intervals widen.']):
+    'Training excludes the entire chemical connectivity group. Pathway and target annotations remain available.',
+    'Both identities are unfamiliar. The model relies on shared annotations.']):
     bars=''.join(f'<label>{k}<meter min="0" max=".16" value="{val}"></meter><b>{val:.4f}</b></label>' for k,val in mean.loc[mode].items())
-    cards.append(f'<article><h2>{mode}</h2><p>{blurb}</p>{bars}<p>Within-drug rank correlation <b>{within.loc[mode].iloc[1]:.3f}</b><br>90% interval coverage <b>{cover.loc[mode,.9]:.1%}</b> · mean width <b>{width.loc[mode]:.3f}</b></p></article>')
+    cards.append(f'<article><h2>{mode}</h2><p>{blurb}</p>{bars}<p>RMSE reduction versus annotated ridge on seeds 41–45 and 46–50 respectively &nbsp;<b>{original[mode]:.1%} and {repeat[mode]:.1%}</b></p><p>Kernel · within-drug rank correlation <b>{within.loc[mode].iloc[1]:.3f}</b><br>90% interval coverage <b>{cover.loc[mode,.9]:.1%}</b> · mean width <b>{width.loc[mode]:.3f}</b></p></article>')
 section=''.join(f'<details><summary>{item[0]}</summary>'+''.join(f'<p>{para}</p>' for para in item[3:])+f'<div class="scroll">{item[1].round(4).to_html(border=0)}</div></details>' for item in pages)
 (OUT/'index.html').write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CellShift · Drug sensitivity under shift</title>
@@ -121,12 +140,12 @@ section=''.join(f'<details><summary>{item[0]}</summary>'+''.join(f'<p>{para}</p>
 *{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;color:#163a33;background:#f6f5ed;font:17px/1.55 system-ui}nav,.switch{display:flex;flex-wrap:wrap;gap:12px}nav{justify-content:space-between;border-bottom:1px solid #b8c7bd;padding-bottom:20px}a{color:#16604e;text-underline-offset:4px}h1,h2{font:normal clamp(40px,6vw,76px)/1.06 Georgia;letter-spacing:-.035em;margin:.4em 0}h2{font-size:34px}p{max-width:75ch}main{background:white;border:1px solid #c4d3c8;padding:clamp(14px,3vw,36px);border-radius:15px;margin:28px 0}button{font:inherit;cursor:pointer;padding:8px 14px;border-radius:28px;border:1px solid #24644d;color:inherit;background:white}button[aria-pressed=true]{background:#165d4c;color:white}label{display:grid;grid-template-columns:6em 1fr 4em;gap:10px;align-items:center;margin:12px 0}meter{width:100%;height:26px}meter::-webkit-meter-optimum-value{background:#236c59}label:last-of-type meter::-webkit-meter-optimum-value{background:#c45c2e}details{border-top:1px solid #b8c7bd;padding:16px 0}summary{cursor:pointer;font-weight:650}.scroll{overflow:auto}table{background:white;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:left;white-space:nowrap;padding:8px}small{color:#496258}</style>
 <nav><strong>CellShift / Satvik Saluja</strong><a href="CellShift.pdf">Eight-page report</a><a href="poster.pdf">Poster</a><a href="../research/">Prediction explorer</a></nav>
 <h1>What happens when the drug is new?</h1>
-<p>On familiar cell lines and drugs, the model cut prediction error by 38% against the training mean. When both were unfamiliar, the improvement fell below 1%.</p>
+<p>"""+headline+"""</p>
 <main><small>TWO-MINUTE TOUR · 969 CELL LINES · 232 CHEMICAL GROUPS</small>
 <p>Switch the information available during training. Each seed keeps the same test pairs. Shorter bars indicate lower prediction error (RMSE) for 1 − viability AUC.</p>
 <div class="switch"></div><div id="cards" aria-live="polite">"""+''.join(cards)+"""</div>
 <button id="next" hidden>Next comparison →</button>
-<p><small>Identity uses line and drug IDs. Annotated adds cancer type, pathway and their interaction. Values average five splits. Wider intervals can maintain coverage even when predictions worsen.</small></p></main>
+<p><small>Identity uses line and drug IDs. Annotated adds cancer type, pathway and their interaction. Kernel shares information by cancer type, pathway and target overlap. Values average ten overlapping splits. Coverage and width refer to Kernel. Wider intervals can maintain coverage even when predictions worsen.</small></p></main>
 <h2>How much can expression tell us?</h2><a href="paired/">New experiment · Compare two cell lines on the same drug →</a><p>The direct benchmark uses screening metadata. In a separate analysis of 56 expression predictions matched to GDSC2, the correlation with sensitivity was 0.58. After centering by compound on 43 eligible pairs it was 0.10. The evidence for distinguishing cell lines exposed to the same drug remains weak.</p>
 <a href="../research/validation/">Explore the cross-assay analysis</a> · <a href="../research/reliability/">Check missed failures</a>
 <h2>Evidence and methods</h2>"""+section+"""
