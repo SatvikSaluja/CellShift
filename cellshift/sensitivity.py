@@ -50,10 +50,10 @@ def radius(errors, coverage):
     return np.inf if k > len(x) else np.partition(x, k - 1)[k - 1]
 
 
-def data():
+def data(screen=None):
     root = Path("data/gdsc")
     meta = verified(root, ANNOTATIONS, ANNOTATION_HASH)
-    f = responses(root).merge(
+    f = (responses(root) if screen is None else screen).merge(
         pd.read_csv(meta)[["DRUG_ID", "INCHI_KEY"]],
         on="DRUG_ID",
         validate="many_to_one",
@@ -61,6 +61,11 @@ def data():
     f = f[f.INCHI_KEY.str.fullmatch("[A-Z]{14}-[A-Z]{10}-[A-Z]", na=False)].copy()
     print("Eligible curves", len(f), flush=True)
     f["drug"] = f.INCHI_KEY.str[:14]
+    if screen is not None:
+        counts = f.groupby("drug")[["PUTATIVE_TARGET", "PATHWAY_NAME"]].nunique(
+            dropna=False
+        )
+        f = f[f.drug.isin(counts.index[counts.eq(1).all(axis=1)])].copy()
     f["line"] = f.SANGER_MODEL_ID
     f["response"] = 1 - f.AUC
     f["interaction"] = f.CANCER_TYPE + " / " + f.PATHWAY_NAME
@@ -71,6 +76,9 @@ def data():
         pathway=("PATHWAY_NAME", "first"),
         interaction=("interaction", "first"),
     )
+
+
+SETTINGS = [(1, 0.1, 3, 5), (0.3, 0.3, 5, 2), (2, 1, 1, 10)]
 
 
 def run():
@@ -84,7 +92,7 @@ def run():
             actual = y[test]
             inner = f.loc[train].reset_index(drop=True)
             learn, _, validation = split(inner, 123, mode)
-            settings = [(1, 0.1, 3, 5), (0.3, 0.3, 5, 2), (2, 1, 1, 10)]
+            settings = SETTINGS
 
             def loss(option):
                 output = fit(inner, learn, option)

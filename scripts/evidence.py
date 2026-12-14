@@ -133,15 +133,53 @@ for mode,blurb in zip(MODES,[
     'Both identities are unfamiliar. The model relies on shared annotations.']):
     bars=''.join(f'<label>{k}<meter min="0" max=".16" value="{val}"></meter><b>{val:.4f}</b></label>' for k,val in mean.loc[mode].items())
     cards.append(f'<article><h2>{mode}</h2><p>{blurb}</p>{bars}<p>RMSE reduction versus annotated ridge on seeds 41–45 and 46–50 respectively &nbsp;<b>{original[mode]:.1%} and {repeat[mode]:.1%}</b></p><p>Kernel · within-drug rank correlation <b>{within.loc[mode].iloc[1]:.3f}</b><br>90% interval coverage <b>{cover.loc[mode,.9]:.1%}</b> · mean width <b>{width.loc[mode]:.3f}</b></p></article>')
+transfer=pd.read_csv(OUT/'transfer.csv')
+pathways=pd.read_csv(OUT/'pathways.csv')
+for table in [transfer,pathways]:
+    assert ((table.rmse**2-table.between_mse-table.within_mse).abs()<1e-10).all()
+    assert table[['rmse','mae']].notna().all().all()
+scores=transfer.pivot(index=['screen','mode','seed'],columns='model',values='rmse')
+assert scores.shape==(22,4) and scores.notna().all().all()
+summary_scores=scores.groupby(['screen','mode']).mean().loc[
+    [(screen,mode) for screen in ['GDSC2','GDSC1'] for mode in MODES[2:]],
+    ['Mean','Annotated','Kernel','Shrunk']]
+summary_scores.index.names=['Screen','Held out']
+summary_scores.columns.name=None
+annotated=pathways.query("mode=='New drug' and model=='Shrunk' and drugs>=5").copy()
+annotated['Drug mean share']=(annotated.between_mse/annotated.rmse**2).map('{:.1%}'.format)
+by_path=annotated.set_index('pathway')[['drugs','rmse','Drug mean share']]
+by_path.columns=['Groups','RMSE','Drug mean share']
+by_path.index.name='Screen annotation'
+def scroll(frame):
+    return '<div class="scroll">'+frame.to_html(border=0,float_format=lambda x:f'{x:.4f}')+'</div>'
+followup="""
+<section id="transfer">
+<h2>Does the improvement transfer to a different screen?</h2>
+<p>For unseen drugs, we reduced the weight the kernel gives to shared cancer types and targets and adjusted regularization. The table shows RMSE for predicting 1 − viability AUC. Lower is better. This revision (Shrunk) lowered RMSE against the original kernel on eight of ten GDSC2 splits in each setting. These are repeat analyses of known splits. On new drugs, mean absolute error rose slightly from 0.0910 to 0.0916.</p>
+"""+scroll(summary_scores)+"""
+<p>We then fit on GDSC2 alone and tested on 181 unseen chemical groups in <a href="https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/">GDSC1</a>. For 145,670 pairs on 961 shared lines, the revised model beat both the original kernel and annotated ridge. For 955 pairs involving nine unseen lines, annotated ridge remained best. The screens share a research program and many lines. This second comparison is exploratory.</p>
+<details><summary>Why does the model struggle when both identities are new?</summary>
+<p>Without a known line or drug, the kernel relies on cancer type, pathway and target overlap. In GDSC2, errors in each drug’s average response accounted for 54.5% of the original kernel’s squared error on average. After revision the share was 50.5%. For GDSC1 it was 63.8% after revision. The rest reflects errors in how individual lines deviate from the drug average.</p>
+<p>For each drug we squared its mean residual and weighted by the number of pairs. Subtracting that mean from each residual gives the remaining component. This diagnostic uses observed test outcomes only after prediction. With few lines per drug, the mean can also reflect sampling noise.</p></details>
+<details><summary>Which biological annotations showed the largest errors?</summary>
+<p>On shared GDSC1 lines, the revised model had the highest RMSE for compounds annotated with histone acetylation among groups with at least five compounds. About 77% of squared error in this group came from drug means. For mitosis, most error came from differences between lines. A pathway label alone cannot establish that two drugs have similar effects. These are descriptive comparisons, and compound selection or differences between screens may contribute.</p>
+"""+scroll(by_path)+"""
+<p>Groups with at least five distinct chemical connectivity groups are shown. The full table includes smaller groups and all models. <a href="pathways.csv">Download pathway results</a></p></details>
+<p><a href="transfer.csv">Download all transfer comparisons</a> · <a href="https://github.com/SatvikSaluja/CellShift/blob/main/RESEARCH.md">Read the protocol</a></p>
+</section>"""
+
 section=''.join(f'<details><summary>{item[0]}</summary>'+''.join(f'<p>{para}</p>' for para in item[3:])+f'<div class="scroll">{item[1].round(4).to_html(border=0)}</div></details>' for item in pages)
 (OUT/'index.html').write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CellShift · Drug sensitivity under shift</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;color:#163a33;background:#f6f5ed;font:17px/1.55 system-ui}nav,.switch{display:flex;flex-wrap:wrap;gap:12px}nav{justify-content:space-between;border-bottom:1px solid #b8c7bd;padding-bottom:20px}a{color:#16604e;text-underline-offset:4px}h1,h2{font:normal clamp(40px,6vw,76px)/1.06 Georgia;letter-spacing:-.035em;margin:.4em 0}h2{font-size:34px}p{max-width:75ch}main{background:white;border:1px solid #c4d3c8;padding:clamp(14px,3vw,36px);border-radius:15px;margin:28px 0}button{font:inherit;cursor:pointer;padding:8px 14px;border-radius:28px;border:1px solid #24644d;color:inherit;background:white}button[aria-pressed=true]{background:#165d4c;color:white}label{display:grid;grid-template-columns:6em 1fr 4em;gap:10px;align-items:center;margin:12px 0}meter{width:100%;height:26px}meter::-webkit-meter-optimum-value{background:#236c59}label:last-of-type meter::-webkit-meter-optimum-value{background:#c45c2e}details{border-top:1px solid #b8c7bd;padding:16px 0}summary{cursor:pointer;font-weight:650}.scroll{overflow:auto}table{background:white;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:left;white-space:nowrap;padding:8px}small{color:#496258}</style>
-<nav><strong>CellShift / Satvik Saluja</strong><a href="CellShift.pdf">Eight-page report</a><a href="poster.pdf">Poster</a><a href="../research/">Prediction explorer</a></nav>
+<nav><strong><a href="../">CellShift</a> / Satvik Saluja</strong><a href="CellShift.pdf">Eight-page report</a><a href="poster.pdf">Poster</a><a href="../research/">Prediction explorer</a></nav>
 <h1>What happens when the drug is new?</h1>
+<p>The revised kernel reduced RMSE versus annotated ridge by 2.5% for unseen drugs and 0.4% when both identities were new. The latter advantage disappeared on a separate screen.</p>
+"""+followup+"""
+<h2>How did the original model perform?</h2>
 <p>"""+headline+"""</p>
-<main><small>TWO-MINUTE TOUR · 969 CELL LINES · 232 CHEMICAL GROUPS</small>
+<main><small>ORIGINAL GDSC2 BENCHMARK · 969 CELL LINES · 232 CHEMICAL GROUPS</small>
 <p>Switch the information available during training. Each seed keeps the same test pairs. Shorter bars indicate lower prediction error (RMSE) for 1 − viability AUC.</p>
 <div class="switch"></div><div id="cards" aria-live="polite">"""+''.join(cards)+"""</div>
 <button id="next" hidden>Next comparison →</button>
@@ -150,7 +188,7 @@ section=''.join(f'<details><summary>{item[0]}</summary>'+''.join(f'<p>{para}</p>
 <a href="../research/validation/">Explore the cross-assay analysis</a> · <a href="../research/reliability/">Check missed failures</a>
 <h2>Evidence and methods</h2>"""+section+"""
 <h2>Download the results</h2><a href="sensitivity.csv">Sensitivity</a> · <a href="intervals.csv">Coverage and width</a> · <a href="detection.csv">Detection by population</a> · <a href="https://github.com/SatvikSaluja/CellShift">Reproduction code</a>
-<p>Data credit · Genome Research Limited, <a href="https://cellmodelpassports.sanger.ac.uk/downloads">GDSC2</a>. See <a href="https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/">assay documentation</a> and <a href="https://depmap.sanger.ac.uk/documentation/data-usage-policy/">data terms</a>.</p>
+<p>Data credit · Genome Research Limited, <a href="https://cellmodelpassports.sanger.ac.uk/downloads">GDSC1 and GDSC2</a>. See <a href="https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/">assay documentation</a> and <a href="https://depmap.sanger.ac.uk/documentation/data-usage-policy/">data terms</a>.</p>
 <script>
 const cards=[...document.querySelectorAll('article')],next=document.querySelector('#next');let current=0;
 const tabs=cards.map((c,i)=>{const b=document.createElement('button');b.textContent=c.querySelector('h2').textContent;b.onclick=()=>show(i);document.querySelector('.switch').append(b);return b});

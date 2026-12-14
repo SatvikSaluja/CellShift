@@ -3,6 +3,7 @@ set -euo pipefail
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
 if [[ ${1:-} == --fit ]]; then
     python -m cellshift.sensitivity
+    python -m cellshift.transfer_check
     python -m cellshift.detection
     python -m cellshift.paired
 fi

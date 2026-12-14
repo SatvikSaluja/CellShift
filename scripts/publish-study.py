@@ -185,7 +185,7 @@ nav{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0}a{color:#105e50;text-unde
 <nav><a href="Study.pdf">Read the study</a><a href="comparison.csv">Download results</a></nav>""" +
 "".join(sections) + "</html>")
 
-landing = Path("docs/index.html")
+landing = Path("docs/sciplex3.html")
 original = landing.read_text()
 if 'href="study/"' not in original:
     landing.write_text(original.replace('<a href="#benchmark">', '<a href="study/">Two-dataset study</a><a href="#benchmark">'))
