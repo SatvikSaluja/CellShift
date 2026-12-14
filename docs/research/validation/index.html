@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>CellShift | Validation</title>
+<style>body{margin:auto;padding:5vw;max-width:1040px;background:#f9f8f2;color:#17372d;font:17px/1.55 system-ui}h1,h2{font:normal 2em/1.15 Georgia}h1{font-size:clamp(40px,6vw,70px)}a{color:#15634c}div{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font:14px system-ui;font-variant-numeric:tabular-nums}th,td{padding:12px;white-space:nowrap;border-bottom:1px solid #dde5db;text-align:left}th{background:#dfebe2}section{border-top:1px solid #b6cabe;margin-top:36px}p{max-width:85ch}</style>
+<a href="../">← CellShift research</a><h1>Which findings hold up?</h1>
+<p>Across five splits, the best representation changed. Across drugs, predicted expression changes tracked sensitivity. Within the same drug, the evidence was much weaker.</p>
+<section><h2>Does the model distinguish cell lines for the same drug?</h2>
+<p>Of 339 unique held-out sci-Plex3 pairs, 56 had usable GDSC2 curves for 32 compounds. We averaged PCA ensemble predictions only over runs where the pair was tested, then took the root mean square across genes. We compared that magnitude with 1 − viability curve AUC using Spearman correlation. No GDSC2 values entered training.</p>
+<p><b>Overall ρ = 0.581.</b> For 19 drugs with multiple matched lines, subtracting each drug’s mean from both measures gave ρ = 0.100 across 43 pairs. The interval spans zero. The pooled result alone cannot establish that the model ranks cell lines by sensitivity to the same drug.</p>
+<div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>subset</th>
+      <th>pairs</th>
+      <th>compounds</th>
+      <th>spearman</th>
+      <th>ci_low</th>
+      <th>ci_high</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All matched pairs</td>
+      <td>56</td>
+      <td>32</td>
+      <td>0.58079</td>
+      <td>0.29706</td>
+      <td>0.77694</td>
+    </tr>
+    <tr>
+      <td>A549</td>
+      <td>16</td>
+      <td>16</td>
+      <td>0.39412</td>
+      <td>-0.25974</td>
+      <td>0.78079</td>
+    </tr>
+    <tr>
+      <td>K562</td>
+      <td>17</td>
+      <td>17</td>
+      <td>0.34314</td>
+      <td>-0.23508</td>
+      <td>0.77498</td>
+    </tr>
+    <tr>
+      <td>MCF7</td>
+      <td>23</td>
+      <td>23</td>
+      <td>0.51285</td>
+      <td>0.15994</td>
+      <td>0.74022</td>
+    </tr>
+    <tr>
+      <td>10 uM within GDSC tested range</td>
+      <td>42</td>
+      <td>23</td>
+      <td>0.61446</td>
+      <td>0.26196</td>
+      <td>0.82034</td>
+    </tr>
+    <tr>
+      <td>Within-compound centered</td>
+      <td>43</td>
+      <td>19</td>
+      <td>0.10012</td>
+      <td>-0.21284</td>
+      <td>0.44500</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The 95% intervals use 2,000 whole-drug bootstrap draws and apply separately to each comparison. Names were matched after formatting normalization and ambiguous drug IDs excluded. The assays differ in exposure and dose. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7289078/">sci-Plex3</a> measures transcription at 24 hours, here at 10 µM. <a href="https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/">GDSC2</a> measures viability at 72 hours across drug-specific concentrations. Source credit goes to Genome Research Limited, <a href="https://cellmodelpassports.sanger.ac.uk/downloads">Cell Model Passports</a>.</p>
+<a href="endpoint-associations.csv">AUC, IC50 and baselines</a> · <a href="compound-matches.csv">Compound matches</a> · <a href="matched-pairs.csv">Pair coverage</a> · <a href="endpoint-manifest.json">Methods</a></section>
+<section><h2>How much does the split matter?</h2>
+<p>In 40 runs, the autoencoder beat PCA on three of five seeds in each dataset. The original reversal appeared on two of five matched seed numbers. PCA led error ranking on one sci-Plex3 split and two OP3 splits. Negative delta means lower autoencoder RMSE than PCA. Winners compare the four ensemble representations.</p>
+<div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>seed</th>
+      <th>delta</th>
+      <th>lowest_rmse</th>
+      <th>best_error_ranking</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>op3</td>
+      <td>20261211</td>
+      <td>0.00502</td>
+      <td>constant</td>
+      <td>pca</td>
+    </tr>
+    <tr>
+      <td>op3</td>
+      <td>20261212</td>
+      <td>0.00029</td>
+      <td>constant</td>
+      <td>autoencoder</td>
+    </tr>
+    <tr>
+      <td>op3</td>
+      <td>20261213</td>
+      <td>-0.00278</td>
+      <td>constant</td>
+      <td>constant</td>
+    </tr>
+    <tr>
+      <td>op3</td>
+      <td>20261214</td>
+      <td>-0.00088</td>
+      <td>constant</td>
+      <td>constant</td>
+    </tr>
+    <tr>
+      <td>op3</td>
+      <td>20261215</td>
+      <td>-0.00024</td>
+      <td>constant</td>
+      <td>pca</td>
+    </tr>
+    <tr>
+      <td>sciplex3</td>
+      <td>20261211</td>
+      <td>-0.00434</td>
+      <td>autoencoder</td>
+      <td>pca</td>
+    </tr>
+    <tr>
+      <td>sciplex3</td>
+      <td>20261212</td>
+      <td>-0.00077</td>
+      <td>autoencoder</td>
+      <td>autoencoder</td>
+    </tr>
+    <tr>
+      <td>sciplex3</td>
+      <td>20261213</td>
+      <td>0.00092</td>
+      <td>pca</td>
+      <td>autoencoder</td>
+    </tr>
+    <tr>
+      <td>sciplex3</td>
+      <td>20261214</td>
+      <td>-0.00018</td>
+      <td>projection</td>
+      <td>autoencoder</td>
+    </tr>
+    <tr>
+      <td>sciplex3</td>
+      <td>20261215</td>
+      <td>0.00001</td>
+      <td>pca</td>
+      <td>autoencoder</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Each seed changes pair assignment and model randomness. Methods share a panel and split within each comparison. Test sets overlap across seeds, so win counts describe stability and cannot establish independent replication.</p>
+<a href="seeds.csv">40 runs and split hashes</a> · <a href="seed-comparison.csv">Seed differences</a></section>
+<section><h2>Does the workflow generalize to a third dataset?</h2>
+<p>We refit on 43,355 cells from A549, HT-29 and PANC-1, the three candidate lines present in the first 16 <a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M">Tahoe-100M</a> shards. Plate 4 used 0.05 µM and matched vehicle controls. The A549 experiment excluded all A549 treated outcomes from fitting, tuning and calibration. Only source controls determined its gene panel and PCA fit.</p>
+<div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>split</th>
+      <th>method</th>
+      <th>pairs</th>
+      <th>Low-rank ensemble</th>
+      <th>Ridge</th>
+      <th>Shrunken transfer</th>
+      <th>Control</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>A549</td>
+      <td>pca</td>
+      <td>94</td>
+      <td>0.15183</td>
+      <td>0.14393</td>
+      <td>0.14547</td>
+      <td>0.16129</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Pairs</td>
+      <td>autoencoder</td>
+      <td>48</td>
+      <td>0.13361</td>
+      <td>0.11241</td>
+      <td>0.14075</td>
+      <td>0.16108</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Pairs</td>
+      <td>constant</td>
+      <td>48</td>
+      <td>0.14363</td>
+      <td>0.13450</td>
+      <td>0.14075</td>
+      <td>0.16108</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Pairs</td>
+      <td>pca</td>
+      <td>48</td>
+      <td>0.14968</td>
+      <td>0.11241</td>
+      <td>0.14075</td>
+      <td>0.16108</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Pairs</td>
+      <td>projection</td>
+      <td>48</td>
+      <td>0.16625</td>
+      <td>0.11241</td>
+      <td>0.14075</td>
+      <td>0.16108</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Lower RMSE is better. Ridge beat the ensemble on the A549 holdout. This evaluates a refitted workflow on one plate. Shared wells limit independence, and the study adds no new human donors.</p>
+<a href="tahoe.csv">All scores</a> · <a href="Pairs-splits.csv">Pair split</a> · <a href="A549-splits.csv">A549 split</a> · <a href="tahoe-coverage.csv">Coverage</a> · <a href="tahoe-preparation.json">Selection</a> · <a href="tahoe-sources.json">Input hashes</a></section></html>

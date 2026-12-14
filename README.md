@@ -1,5 +1,26 @@
 # CellShift
 
+[Five-seed results, measured drug response and Tahoe validation](docs/research/validation/index.html)
+
+The constant-state ensemble had the lowest OP3 ensemble RMSE on all five splits. The autoencoder beat PCA on three splits per dataset. Across 56 matched pairs the correlation with GDSC2 sensitivity was 0.581. Within-drug centering gave 0.100 on 43 pairs. This leaves sensitivity differences between cell lines unresolved.
+
+To reproduce after the original eight runs, install the research dependencies and run from the repository root with fresh Tahoe run directories.
+
+```bash
+python -m pip install -r requirements-research.txt
+export PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu
+python scripts/repeated-seeds.py
+python scripts/drug-response-link.py
+python scripts/fetch-tahoe.py
+python -m cellshift.tahoe
+python -m cellshift.study scripts/tahoe-study.json --out runs/tahoe
+python -m cellshift.study scripts/tahoe-holdout.json --out runs/tahoe-holdout
+python scripts/validation.py
+python scripts/verify-research.py
+```
+
+The sweep reuses the first seed and omits distribution and permutation diagnostics on the additional runs. The GDSC2 workbook and joined measurements stay local. Credit goes to Genome Research Limited, [Sanger](https://depmap.sanger.ac.uk/documentation/data-usage-policy/). The third dataset is a bounded [Tahoe-100M](https://huggingface.co/datasets/tahoebio/Tahoe-100M) subset.
+
 A virtual cell that knows when it is wrong. CellShift predicts the mean transcriptional response for a held-out cell line × perturbation pair and tests whether a pre-outcome risk score identifies large errors.
 
 [Results and interactive failure atlas](https://satviksaluja.github.io/CellShift/) · [Six-page research report](docs/CellShift-report.pdf) · [Fixed split](docs/splits.csv) · [Run manifest](docs/summary.json) · [Nine-run validation](docs/validation.csv)
@@ -50,7 +71,7 @@ The verifier checks pair alignment, donor exclusions, transfer support, benchmar
 
 [Study dashboard](https://satviksaluja.github.io/CellShift/study/) · [Study PDF](docs/study/Study.pdf) · [Paired intervals and CPU timings](docs/study/comparison.csv)
 
-The same representation change had opposite effects across datasets. Relative to PCA, the autoencoder lowered ensemble RMSE by **9.9% on sci-Plex3** and raised it by **4.7% on OP3**. The paired 95% intervals for the absolute differences were [−0.00713, −0.00200] and [+0.00134, +0.00964]. PCA gave the strongest observed error ranking on both datasets. In OP3 it identified **20 of 23** large errors among **22 flagged pairs**. The simplest constant-state ensemble had the lowest OP3 RMSE among the four ensembles. Ridge with a projected baseline achieved lower error still.
+On the original split, the same representation change had opposite effects across datasets. Relative to PCA, the autoencoder lowered ensemble RMSE by **9.9% on sci-Plex3** and raised it by **4.7% on OP3**. The paired 95% intervals for the absolute differences were [−0.00713, −0.00200] and [+0.00134, +0.00964]. PCA gave the strongest observed error ranking on both datasets. In OP3 it identified **20 of 23** large errors among **22 flagged pairs**. The simplest constant-state ensemble had the lowest OP3 RMSE among the four ensembles. Ridge with a projected baseline achieved lower error still.
 
 Each dataset has its own fitted models, matched controls and 1,000-gene panel. OP3 uses four immune cell types and excludes two active positive controls. DMSO controls are matched within donor, plate and cell type. The study compares 93 and 71 held-out pairs respectively. One split per dataset and multiple exploratory comparisons limit inference.
 

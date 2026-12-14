@@ -1,0 +1,36 @@
+{
+  "representations": [
+    "pca",
+    "projection",
+    "autoencoder",
+    "constant"
+  ],
+  "datasets": [
+    {
+      "id": "tahoe",
+      "args": [
+        "--input",
+        "data/tahoe/six-lines.h5",
+        "--context",
+        "cell_type",
+        "--treatment",
+        "drug",
+        "--control",
+        "DMSO_TF",
+        "--scale",
+        "counts",
+        "--batch-column",
+        "plate",
+        "--single-dose-confirmed",
+        "--panel-size",
+        "1000",
+        "--dataset-name",
+        "Tahoe bounded subset",
+        "--source-url",
+        "https://huggingface.co/datasets/tahoebio/Tahoe-100M/tree/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+        "--feature-note",
+        "Three observed lines from six candidates, first 16 shards, plate4, 0.05 uM. Full-library count normalization precedes control-only gene selection. Shared treatment wells and one plate limit independent replication."
+      ]
+    }
+  ]
+}

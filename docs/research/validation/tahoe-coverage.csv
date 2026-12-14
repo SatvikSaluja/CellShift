@@ -1,0 +1,289 @@
+context,perturbation,sample,cells
+A549,(R)-Verapamil (hydrochloride),smp_1799,178
+A549,18β-Glycyrrhetinic acid,smp_1812,113
+A549,8-Hydroxyquinoline,smp_1783,172
+A549,Acetohexamide,smp_1801,134
+A549,Adagrasib,smp_1876,234
+A549,Adenine,smp_1870,209
+A549,Adenosine,smp_1832,145
+A549,Aliskiren,smp_1815,199
+A549,Allantoin,smp_1847,86
+A549,Almonertinib (hydrochloride),smp_1825,112
+A549,Amsacrine,smp_1873,169
+A549,Anethole trithione,smp_1874,193
+A549,Artesunate,smp_1866,205
+A549,Azithromycin (hydrate),smp_1829,120
+A549,Baicalin,smp_1857,168
+A549,Balsalazide (sodium hydrate),smp_1864,170
+A549,Berbamine,smp_1786,198
+A549,Berberine (chloride hydrate),smp_1858,115
+A549,Bergenin,smp_1846,171
+A549,Bimatoprost,smp_1848,154
+A549,Busulfan,smp_1840,133
+A549,Cepharanthine,smp_1841,192
+A549,Chlorhexidine (diacetate),smp_1784,190
+A549,Ciclopirox,smp_1835,97
+A549,Clonidine (hydrochloride),smp_1875,232
+A549,Clotrimazole,smp_1796,148
+A549,Cloxacillin (sodium),smp_1865,204
+A549,Cysteamine (hydrochloride),smp_1788,160
+A549,DMSO_TF,smp_1877,136
+A549,DMSO_TF,smp_1878,181
+A549,Darinaparsin,smp_1826,120
+A549,Demeclocycline,smp_1837,150
+A549,Diammonium Glycyrrhizinate,smp_1804,151
+A549,Docetaxel,smp_1843,29
+A549,Elagolix sodium,smp_1819,148
+A549,Fluvoxamine (maleate),smp_1816,112
+A549,Folic acid,smp_1868,174
+A549,Furosemide,smp_1795,122
+A549,Fusidic acid,smp_1863,222
+A549,Gallic acid,smp_1871,91
+A549,Gallic acid (hydrate),smp_1798,152
+A549,Gemfibrozil,smp_1811,124
+A549,Goserelin (acetate),smp_1862,225
+A549,Hexylresorcinol,smp_1856,199
+A549,Homoharringtonine,smp_1855,157
+A549,Idarubicin (hydrochloride),smp_1818,163
+A549,Isocorydine,smp_1793,162
+A549,L-Thyroxine (sodium salt pentahydrate),smp_1805,129
+A549,Larotrectinib,smp_1839,184
+A549,Lenalidomide (hemihydrate),smp_1828,102
+A549,Lidocaine (hydrochloride),smp_1836,40
+A549,Lipoic acid,smp_1872,176
+A549,Lumateperone (tosylate),smp_1853,186
+A549,Medroxyprogesterone acetate,smp_1859,116
+A549,Megestrol,smp_1803,174
+A549,Mitoxantrone (dihydrochloride),smp_1838,76
+A549,Neratinib (maleate),smp_1860,164
+A549,Norepinephrine (hydrochloride),smp_1834,123
+A549,Olanzapine,smp_1850,175
+A549,Palmatine (chloride),smp_1792,165
+A549,Pasireotide (acetate),smp_1790,193
+A549,Pentagastrin,smp_1852,108
+A549,Pentamidine (isethionate),smp_1831,123
+A549,Pyridoxine,smp_1800,156
+A549,Pyridoxine (hydrochloride),smp_1867,204
+A549,Quinestrol,smp_1808,227
+A549,Radotinib,smp_1842,185
+A549,Raltitrexed,smp_1794,151
+A549,Rapamycin,smp_1821,145
+A549,Relugolix,smp_1854,160
+A549,Resveratrol,smp_1820,117
+A549,Retinoic acid,smp_1787,177
+A549,Riluzole hydrochloride,smp_1791,160
+A549,Rimonabant,smp_1851,209
+A549,Ritonavir,smp_1830,149
+A549,Ropivacaine (hydrochloride monohydrate),smp_1806,120
+A549,S-Adenosyl-L-methionine (disulfate tosylate),smp_1817,137
+A549,Salicylic acid,smp_1807,191
+A549,Saquinavir,smp_1822,100
+A549,Selinexor,smp_1869,237
+A549,Sinomenine,smp_1861,99
+A549,Sodium Salicylate,smp_1797,133
+A549,Sulfisoxazole,smp_1833,144
+A549,Temsirolimus,smp_1802,155
+A549,Terfenadine,smp_1814,172
+A549,Thymol,smp_1824,100
+A549,Tofacitinib,smp_1809,122
+A549,Tofacitinib (citrate),smp_1823,132
+A549,Tolcapone,smp_1813,166
+A549,Triamcinolone,smp_1849,147
+A549,Triclosan,smp_1844,169
+A549,Trifluridine,smp_1785,163
+A549,Trimetrexate,smp_1810,114
+A549,Tucidinostat,smp_1845,190
+A549,Vilanterol,smp_1827,61
+A549,Vinblastine (sulfate),smp_1789,143
+HT-29,(R)-Verapamil (hydrochloride),smp_1799,138
+HT-29,18β-Glycyrrhetinic acid,smp_1812,74
+HT-29,8-Hydroxyquinoline,smp_1783,98
+HT-29,Acetohexamide,smp_1801,87
+HT-29,Adagrasib,smp_1876,205
+HT-29,Adenine,smp_1870,141
+HT-29,Adenosine,smp_1832,81
+HT-29,Aliskiren,smp_1815,171
+HT-29,Allantoin,smp_1847,55
+HT-29,Almonertinib (hydrochloride),smp_1825,84
+HT-29,Amsacrine,smp_1873,109
+HT-29,Anethole trithione,smp_1874,153
+HT-29,Artesunate,smp_1866,136
+HT-29,Azithromycin (hydrate),smp_1829,84
+HT-29,Baicalin,smp_1857,127
+HT-29,Balsalazide (sodium hydrate),smp_1864,124
+HT-29,Berbamine,smp_1786,144
+HT-29,Berberine (chloride hydrate),smp_1858,87
+HT-29,Bergenin,smp_1846,134
+HT-29,Bimatoprost,smp_1848,111
+HT-29,Busulfan,smp_1840,87
+HT-29,Cepharanthine,smp_1841,126
+HT-29,Chlorhexidine (diacetate),smp_1784,138
+HT-29,Ciclopirox,smp_1835,99
+HT-29,Clonidine (hydrochloride),smp_1875,194
+HT-29,Clotrimazole,smp_1796,102
+HT-29,Cloxacillin (sodium),smp_1865,142
+HT-29,Cysteamine (hydrochloride),smp_1788,101
+HT-29,DMSO_TF,smp_1877,128
+HT-29,DMSO_TF,smp_1878,129
+HT-29,Darinaparsin,smp_1826,100
+HT-29,Demeclocycline,smp_1837,114
+HT-29,Diammonium Glycyrrhizinate,smp_1804,93
+HT-29,Docetaxel,smp_1843,35
+HT-29,Elagolix sodium,smp_1819,99
+HT-29,Fluvoxamine (maleate),smp_1816,75
+HT-29,Folic acid,smp_1868,127
+HT-29,Furosemide,smp_1795,85
+HT-29,Fusidic acid,smp_1863,182
+HT-29,Gallic acid,smp_1871,85
+HT-29,Gallic acid (hydrate),smp_1798,95
+HT-29,Gemfibrozil,smp_1811,106
+HT-29,Goserelin (acetate),smp_1862,187
+HT-29,Hexylresorcinol,smp_1856,133
+HT-29,Homoharringtonine,smp_1855,134
+HT-29,Idarubicin (hydrochloride),smp_1818,115
+HT-29,Isocorydine,smp_1793,144
+HT-29,L-Thyroxine (sodium salt pentahydrate),smp_1805,89
+HT-29,Larotrectinib,smp_1839,168
+HT-29,Lenalidomide (hemihydrate),smp_1828,62
+HT-29,Lidocaine (hydrochloride),smp_1836,49
+HT-29,Lipoic acid,smp_1872,113
+HT-29,Lumateperone (tosylate),smp_1853,132
+HT-29,Medroxyprogesterone acetate,smp_1859,99
+HT-29,Megestrol,smp_1803,134
+HT-29,Mitoxantrone (dihydrochloride),smp_1838,74
+HT-29,Neratinib (maleate),smp_1860,114
+HT-29,Norepinephrine (hydrochloride),smp_1834,112
+HT-29,Olanzapine,smp_1850,159
+HT-29,Palmatine (chloride),smp_1792,140
+HT-29,Pasireotide (acetate),smp_1790,165
+HT-29,Pentagastrin,smp_1852,91
+HT-29,Pentamidine (isethionate),smp_1831,87
+HT-29,Pyridoxine,smp_1800,102
+HT-29,Pyridoxine (hydrochloride),smp_1867,137
+HT-29,Quinestrol,smp_1808,188
+HT-29,Radotinib,smp_1842,139
+HT-29,Raltitrexed,smp_1794,131
+HT-29,Rapamycin,smp_1821,110
+HT-29,Relugolix,smp_1854,85
+HT-29,Resveratrol,smp_1820,88
+HT-29,Retinoic acid,smp_1787,159
+HT-29,Riluzole hydrochloride,smp_1791,143
+HT-29,Rimonabant,smp_1851,124
+HT-29,Ritonavir,smp_1830,87
+HT-29,Ropivacaine (hydrochloride monohydrate),smp_1806,97
+HT-29,S-Adenosyl-L-methionine (disulfate tosylate),smp_1817,116
+HT-29,Salicylic acid,smp_1807,121
+HT-29,Saquinavir,smp_1822,85
+HT-29,Selinexor,smp_1869,191
+HT-29,Sinomenine,smp_1861,65
+HT-29,Sodium Salicylate,smp_1797,118
+HT-29,Sulfisoxazole,smp_1833,92
+HT-29,Temsirolimus,smp_1802,146
+HT-29,Terfenadine,smp_1814,120
+HT-29,Thymol,smp_1824,59
+HT-29,Tofacitinib,smp_1809,109
+HT-29,Tofacitinib (citrate),smp_1823,93
+HT-29,Tolcapone,smp_1813,134
+HT-29,Triamcinolone,smp_1849,119
+HT-29,Triclosan,smp_1844,117
+HT-29,Trifluridine,smp_1785,125
+HT-29,Trimetrexate,smp_1810,75
+HT-29,Tucidinostat,smp_1845,125
+HT-29,Vilanterol,smp_1827,45
+HT-29,Vinblastine (sulfate),smp_1789,110
+PANC-1,(R)-Verapamil (hydrochloride),smp_1799,219
+PANC-1,18β-Glycyrrhetinic acid,smp_1812,129
+PANC-1,8-Hydroxyquinoline,smp_1783,218
+PANC-1,Acetohexamide,smp_1801,157
+PANC-1,Adagrasib,smp_1876,307
+PANC-1,Adenine,smp_1870,222
+PANC-1,Adenosine,smp_1832,147
+PANC-1,Aliskiren,smp_1815,253
+PANC-1,Allantoin,smp_1847,116
+PANC-1,Almonertinib (hydrochloride),smp_1825,141
+PANC-1,Amsacrine,smp_1873,161
+PANC-1,Anethole trithione,smp_1874,245
+PANC-1,Artesunate,smp_1866,188
+PANC-1,Azithromycin (hydrate),smp_1829,146
+PANC-1,Baicalin,smp_1857,204
+PANC-1,Balsalazide (sodium hydrate),smp_1864,163
+PANC-1,Berbamine,smp_1786,262
+PANC-1,Berberine (chloride hydrate),smp_1858,163
+PANC-1,Bergenin,smp_1846,216
+PANC-1,Bimatoprost,smp_1848,195
+PANC-1,Busulfan,smp_1840,186
+PANC-1,Cepharanthine,smp_1841,205
+PANC-1,Chlorhexidine (diacetate),smp_1784,237
+PANC-1,Ciclopirox,smp_1835,167
+PANC-1,Clonidine (hydrochloride),smp_1875,269
+PANC-1,Clotrimazole,smp_1796,152
+PANC-1,Cloxacillin (sodium),smp_1865,237
+PANC-1,Cysteamine (hydrochloride),smp_1788,188
+PANC-1,DMSO_TF,smp_1877,204
+PANC-1,DMSO_TF,smp_1878,215
+PANC-1,Darinaparsin,smp_1826,145
+PANC-1,Demeclocycline,smp_1837,154
+PANC-1,Diammonium Glycyrrhizinate,smp_1804,169
+PANC-1,Docetaxel,smp_1843,42
+PANC-1,Elagolix sodium,smp_1819,171
+PANC-1,Fluvoxamine (maleate),smp_1816,137
+PANC-1,Folic acid,smp_1868,176
+PANC-1,Furosemide,smp_1795,159
+PANC-1,Fusidic acid,smp_1863,283
+PANC-1,Gallic acid,smp_1871,108
+PANC-1,Gallic acid (hydrate),smp_1798,185
+PANC-1,Gemfibrozil,smp_1811,161
+PANC-1,Goserelin (acetate),smp_1862,282
+PANC-1,Hexylresorcinol,smp_1856,207
+PANC-1,Homoharringtonine,smp_1855,181
+PANC-1,Idarubicin (hydrochloride),smp_1818,171
+PANC-1,Isocorydine,smp_1793,189
+PANC-1,L-Thyroxine (sodium salt pentahydrate),smp_1805,136
+PANC-1,Larotrectinib,smp_1839,212
+PANC-1,Lenalidomide (hemihydrate),smp_1828,118
+PANC-1,Lidocaine (hydrochloride),smp_1836,48
+PANC-1,Lipoic acid,smp_1872,229
+PANC-1,Lumateperone (tosylate),smp_1853,233
+PANC-1,Medroxyprogesterone acetate,smp_1859,157
+PANC-1,Megestrol,smp_1803,194
+PANC-1,Mitoxantrone (dihydrochloride),smp_1838,91
+PANC-1,Neratinib (maleate),smp_1860,245
+PANC-1,Norepinephrine (hydrochloride),smp_1834,152
+PANC-1,Olanzapine,smp_1850,246
+PANC-1,Palmatine (chloride),smp_1792,240
+PANC-1,Pasireotide (acetate),smp_1790,218
+PANC-1,Pentagastrin,smp_1852,116
+PANC-1,Pentamidine (isethionate),smp_1831,135
+PANC-1,Pyridoxine,smp_1800,195
+PANC-1,Pyridoxine (hydrochloride),smp_1867,166
+PANC-1,Quinestrol,smp_1808,292
+PANC-1,Radotinib,smp_1842,228
+PANC-1,Raltitrexed,smp_1794,192
+PANC-1,Rapamycin,smp_1821,161
+PANC-1,Relugolix,smp_1854,157
+PANC-1,Resveratrol,smp_1820,105
+PANC-1,Retinoic acid,smp_1787,223
+PANC-1,Riluzole hydrochloride,smp_1791,212
+PANC-1,Rimonabant,smp_1851,237
+PANC-1,Ritonavir,smp_1830,191
+PANC-1,Ropivacaine (hydrochloride monohydrate),smp_1806,143
+PANC-1,S-Adenosyl-L-methionine (disulfate tosylate),smp_1817,166
+PANC-1,Salicylic acid,smp_1807,203
+PANC-1,Saquinavir,smp_1822,93
+PANC-1,Selinexor,smp_1869,335
+PANC-1,Sinomenine,smp_1861,108
+PANC-1,Sodium Salicylate,smp_1797,155
+PANC-1,Sulfisoxazole,smp_1833,168
+PANC-1,Temsirolimus,smp_1802,236
+PANC-1,Terfenadine,smp_1814,238
+PANC-1,Thymol,smp_1824,105
+PANC-1,Tofacitinib,smp_1809,129
+PANC-1,Tofacitinib (citrate),smp_1823,122
+PANC-1,Tolcapone,smp_1813,224
+PANC-1,Triamcinolone,smp_1849,180
+PANC-1,Triclosan,smp_1844,170
+PANC-1,Trifluridine,smp_1785,254
+PANC-1,Trimetrexate,smp_1810,163
+PANC-1,Tucidinostat,smp_1845,203
+PANC-1,Vilanterol,smp_1827,87
+PANC-1,Vinblastine (sulfate),smp_1789,183

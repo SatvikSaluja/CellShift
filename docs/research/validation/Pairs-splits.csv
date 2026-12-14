@@ -1,0 +1,283 @@
+context,perturbation,partition,cells
+A549,(R)-Verapamil (hydrochloride),test,178
+A549,18β-Glycyrrhetinic acid,test,113
+A549,8-Hydroxyquinoline,train,172
+A549,Acetohexamide,tune,134
+A549,Adagrasib,train,234
+A549,Adenine,train,209
+A549,Adenosine,train,145
+A549,Aliskiren,train,199
+A549,Allantoin,test,86
+A549,Almonertinib (hydrochloride),test,112
+A549,Amsacrine,tune,169
+A549,Anethole trithione,train,193
+A549,Artesunate,tune,205
+A549,Azithromycin (hydrate),test,120
+A549,Baicalin,train,168
+A549,Balsalazide (sodium hydrate),calibration,170
+A549,Berbamine,train,198
+A549,Berberine (chloride hydrate),train,115
+A549,Bergenin,test,171
+A549,Bimatoprost,train,154
+A549,Busulfan,train,133
+A549,Cepharanthine,test,192
+A549,Chlorhexidine (diacetate),train,190
+A549,Ciclopirox,train,97
+A549,Clonidine (hydrochloride),test,232
+A549,Clotrimazole,train,148
+A549,Cloxacillin (sodium),train,204
+A549,Cysteamine (hydrochloride),train,160
+A549,Darinaparsin,test,120
+A549,Demeclocycline,train,150
+A549,Diammonium Glycyrrhizinate,train,151
+A549,Docetaxel,train,29
+A549,Elagolix sodium,train,148
+A549,Fluvoxamine (maleate),train,112
+A549,Folic acid,train,174
+A549,Furosemide,train,122
+A549,Fusidic acid,train,222
+A549,Gallic acid,train,91
+A549,Gallic acid (hydrate),calibration,152
+A549,Gemfibrozil,train,124
+A549,Goserelin (acetate),tune,225
+A549,Hexylresorcinol,test,199
+A549,Homoharringtonine,test,157
+A549,Idarubicin (hydrochloride),train,163
+A549,Isocorydine,train,162
+A549,L-Thyroxine (sodium salt pentahydrate),calibration,129
+A549,Larotrectinib,train,184
+A549,Lenalidomide (hemihydrate),test,102
+A549,Lidocaine (hydrochloride),train,40
+A549,Lipoic acid,train,176
+A549,Lumateperone (tosylate),train,186
+A549,Medroxyprogesterone acetate,train,116
+A549,Megestrol,calibration,174
+A549,Mitoxantrone (dihydrochloride),train,76
+A549,Neratinib (maleate),test,164
+A549,Norepinephrine (hydrochloride),train,123
+A549,Olanzapine,train,175
+A549,Palmatine (chloride),train,165
+A549,Pasireotide (acetate),train,193
+A549,Pentagastrin,train,108
+A549,Pentamidine (isethionate),train,123
+A549,Pyridoxine,train,156
+A549,Pyridoxine (hydrochloride),train,204
+A549,Quinestrol,train,227
+A549,Radotinib,train,185
+A549,Raltitrexed,test,151
+A549,Rapamycin,calibration,145
+A549,Relugolix,train,160
+A549,Resveratrol,train,117
+A549,Retinoic acid,train,177
+A549,Riluzole hydrochloride,train,160
+A549,Rimonabant,tune,209
+A549,Ritonavir,train,149
+A549,Ropivacaine (hydrochloride monohydrate),train,120
+A549,S-Adenosyl-L-methionine (disulfate tosylate),calibration,137
+A549,Salicylic acid,test,191
+A549,Saquinavir,test,100
+A549,Selinexor,test,237
+A549,Sinomenine,train,99
+A549,Sodium Salicylate,train,133
+A549,Sulfisoxazole,train,144
+A549,Temsirolimus,calibration,155
+A549,Terfenadine,train,172
+A549,Thymol,train,100
+A549,Tofacitinib,tune,122
+A549,Tofacitinib (citrate),test,132
+A549,Tolcapone,test,166
+A549,Triamcinolone,train,147
+A549,Triclosan,test,169
+A549,Trifluridine,train,163
+A549,Trimetrexate,train,114
+A549,Tucidinostat,train,190
+A549,Vilanterol,train,61
+A549,Vinblastine (sulfate),calibration,143
+HT-29,(R)-Verapamil (hydrochloride),train,138
+HT-29,18β-Glycyrrhetinic acid,train,74
+HT-29,8-Hydroxyquinoline,train,98
+HT-29,Acetohexamide,train,87
+HT-29,Adagrasib,train,205
+HT-29,Adenine,train,141
+HT-29,Adenosine,train,81
+HT-29,Aliskiren,train,171
+HT-29,Allantoin,train,55
+HT-29,Almonertinib (hydrochloride),train,84
+HT-29,Amsacrine,train,109
+HT-29,Anethole trithione,calibration,153
+HT-29,Artesunate,train,136
+HT-29,Azithromycin (hydrate),train,84
+HT-29,Baicalin,train,127
+HT-29,Balsalazide (sodium hydrate),train,124
+HT-29,Berbamine,test,144
+HT-29,Berberine (chloride hydrate),train,87
+HT-29,Bergenin,train,134
+HT-29,Bimatoprost,train,111
+HT-29,Busulfan,test,87
+HT-29,Cepharanthine,train,126
+HT-29,Chlorhexidine (diacetate),train,138
+HT-29,Ciclopirox,test,99
+HT-29,Clonidine (hydrochloride),train,194
+HT-29,Clotrimazole,test,102
+HT-29,Cloxacillin (sodium),tune,142
+HT-29,Cysteamine (hydrochloride),train,101
+HT-29,Darinaparsin,train,100
+HT-29,Demeclocycline,tune,114
+HT-29,Diammonium Glycyrrhizinate,train,93
+HT-29,Docetaxel,train,35
+HT-29,Elagolix sodium,test,99
+HT-29,Fluvoxamine (maleate),train,75
+HT-29,Folic acid,train,127
+HT-29,Furosemide,tune,85
+HT-29,Fusidic acid,test,182
+HT-29,Gallic acid,test,85
+HT-29,Gallic acid (hydrate),train,95
+HT-29,Gemfibrozil,train,106
+HT-29,Goserelin (acetate),train,187
+HT-29,Hexylresorcinol,train,133
+HT-29,Homoharringtonine,train,134
+HT-29,Idarubicin (hydrochloride),tune,115
+HT-29,Isocorydine,train,144
+HT-29,L-Thyroxine (sodium salt pentahydrate),train,89
+HT-29,Larotrectinib,train,168
+HT-29,Lenalidomide (hemihydrate),train,62
+HT-29,Lidocaine (hydrochloride),train,49
+HT-29,Lipoic acid,test,113
+HT-29,Lumateperone (tosylate),train,132
+HT-29,Medroxyprogesterone acetate,train,99
+HT-29,Megestrol,train,134
+HT-29,Mitoxantrone (dihydrochloride),tune,74
+HT-29,Neratinib (maleate),train,114
+HT-29,Norepinephrine (hydrochloride),test,112
+HT-29,Olanzapine,train,159
+HT-29,Palmatine (chloride),train,140
+HT-29,Pasireotide (acetate),train,165
+HT-29,Pentagastrin,train,91
+HT-29,Pentamidine (isethionate),calibration,87
+HT-29,Pyridoxine,calibration,102
+HT-29,Pyridoxine (hydrochloride),train,137
+HT-29,Quinestrol,tune,188
+HT-29,Radotinib,train,139
+HT-29,Raltitrexed,train,131
+HT-29,Rapamycin,train,110
+HT-29,Relugolix,train,85
+HT-29,Resveratrol,train,88
+HT-29,Retinoic acid,test,159
+HT-29,Riluzole hydrochloride,train,143
+HT-29,Rimonabant,train,124
+HT-29,Ritonavir,calibration,87
+HT-29,Ropivacaine (hydrochloride monohydrate),train,97
+HT-29,S-Adenosyl-L-methionine (disulfate tosylate),train,116
+HT-29,Salicylic acid,train,121
+HT-29,Saquinavir,train,85
+HT-29,Selinexor,train,191
+HT-29,Sinomenine,tune,65
+HT-29,Sodium Salicylate,train,118
+HT-29,Sulfisoxazole,train,92
+HT-29,Temsirolimus,train,146
+HT-29,Terfenadine,train,120
+HT-29,Thymol,train,59
+HT-29,Tofacitinib,train,109
+HT-29,Tofacitinib (citrate),train,93
+HT-29,Tolcapone,train,134
+HT-29,Triamcinolone,tune,119
+HT-29,Triclosan,train,117
+HT-29,Trifluridine,calibration,125
+HT-29,Trimetrexate,test,75
+HT-29,Tucidinostat,tune,125
+HT-29,Vilanterol,test,45
+HT-29,Vinblastine (sulfate),train,110
+PANC-1,(R)-Verapamil (hydrochloride),train,219
+PANC-1,18β-Glycyrrhetinic acid,train,129
+PANC-1,8-Hydroxyquinoline,calibration,218
+PANC-1,Acetohexamide,train,157
+PANC-1,Adagrasib,tune,307
+PANC-1,Adenine,test,222
+PANC-1,Adenosine,test,147
+PANC-1,Aliskiren,test,253
+PANC-1,Allantoin,train,116
+PANC-1,Almonertinib (hydrochloride),train,141
+PANC-1,Amsacrine,train,161
+PANC-1,Anethole trithione,train,245
+PANC-1,Artesunate,train,188
+PANC-1,Azithromycin (hydrate),train,146
+PANC-1,Baicalin,test,204
+PANC-1,Balsalazide (sodium hydrate),train,163
+PANC-1,Berbamine,train,262
+PANC-1,Berberine (chloride hydrate),test,163
+PANC-1,Bergenin,train,216
+PANC-1,Bimatoprost,test,195
+PANC-1,Busulfan,train,186
+PANC-1,Cepharanthine,train,205
+PANC-1,Chlorhexidine (diacetate),test,237
+PANC-1,Ciclopirox,train,167
+PANC-1,Clonidine (hydrochloride),train,269
+PANC-1,Clotrimazole,train,152
+PANC-1,Cloxacillin (sodium),train,237
+PANC-1,Cysteamine (hydrochloride),calibration,188
+PANC-1,Darinaparsin,train,145
+PANC-1,Demeclocycline,train,154
+PANC-1,Diammonium Glycyrrhizinate,tune,169
+PANC-1,Docetaxel,calibration,42
+PANC-1,Elagolix sodium,train,171
+PANC-1,Fluvoxamine (maleate),test,137
+PANC-1,Folic acid,calibration,176
+PANC-1,Furosemide,train,159
+PANC-1,Fusidic acid,train,283
+PANC-1,Gallic acid,train,108
+PANC-1,Gallic acid (hydrate),train,185
+PANC-1,Gemfibrozil,test,161
+PANC-1,Goserelin (acetate),train,282
+PANC-1,Hexylresorcinol,train,207
+PANC-1,Homoharringtonine,train,181
+PANC-1,Idarubicin (hydrochloride),train,171
+PANC-1,Isocorydine,tune,189
+PANC-1,L-Thyroxine (sodium salt pentahydrate),train,136
+PANC-1,Larotrectinib,tune,212
+PANC-1,Lenalidomide (hemihydrate),train,118
+PANC-1,Lidocaine (hydrochloride),tune,48
+PANC-1,Lipoic acid,train,229
+PANC-1,Lumateperone (tosylate),calibration,233
+PANC-1,Medroxyprogesterone acetate,tune,157
+PANC-1,Megestrol,train,194
+PANC-1,Mitoxantrone (dihydrochloride),train,91
+PANC-1,Neratinib (maleate),train,245
+PANC-1,Norepinephrine (hydrochloride),train,152
+PANC-1,Olanzapine,calibration,246
+PANC-1,Palmatine (chloride),test,240
+PANC-1,Pasireotide (acetate),test,218
+PANC-1,Pentagastrin,calibration,116
+PANC-1,Pentamidine (isethionate),train,135
+PANC-1,Pyridoxine,train,195
+PANC-1,Pyridoxine (hydrochloride),tune,166
+PANC-1,Quinestrol,train,292
+PANC-1,Radotinib,test,228
+PANC-1,Raltitrexed,train,192
+PANC-1,Rapamycin,train,161
+PANC-1,Relugolix,test,157
+PANC-1,Resveratrol,calibration,105
+PANC-1,Retinoic acid,train,223
+PANC-1,Riluzole hydrochloride,calibration,212
+PANC-1,Rimonabant,train,237
+PANC-1,Ritonavir,train,191
+PANC-1,Ropivacaine (hydrochloride monohydrate),test,143
+PANC-1,S-Adenosyl-L-methionine (disulfate tosylate),train,166
+PANC-1,Salicylic acid,train,203
+PANC-1,Saquinavir,train,93
+PANC-1,Selinexor,train,335
+PANC-1,Sinomenine,train,108
+PANC-1,Sodium Salicylate,test,155
+PANC-1,Sulfisoxazole,tune,168
+PANC-1,Temsirolimus,train,236
+PANC-1,Terfenadine,test,238
+PANC-1,Thymol,calibration,105
+PANC-1,Tofacitinib,train,129
+PANC-1,Tofacitinib (citrate),train,122
+PANC-1,Tolcapone,train,224
+PANC-1,Triamcinolone,train,180
+PANC-1,Triclosan,train,170
+PANC-1,Trifluridine,train,254
+PANC-1,Trimetrexate,train,163
+PANC-1,Tucidinostat,train,203
+PANC-1,Vilanterol,train,87
+PANC-1,Vinblastine (sulfate),train,183

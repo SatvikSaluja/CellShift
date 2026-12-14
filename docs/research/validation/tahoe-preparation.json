@@ -1,0 +1,26 @@
+{
+  "source_revision": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+  "source_shards": 16,
+  "source_cells_scanned": 451600,
+  "selected_cells": 43355,
+  "genes": 62710,
+  "cell_lines": [
+    "A549",
+    "HT-29",
+    "PANC-1"
+  ],
+  "plate": "plate4",
+  "dose_uM": 0.05,
+  "normalization": "Raw counts retained across the full gene vocabulary. CLI normalizes per cell before selecting source-control genes.",
+  "sha256": "4ce4188ca6606c7bccdc29a2dacfbc3ddebe22c9f675ebf6a74ef30d930c0d65",
+  "selection": "First 16 numbered shards; six predeclared candidate cell lines, three observed in these shards; one fixed dose. No outcome-based filtering.",
+  "limitations": "Bounded subset, one plate. Cell lines share treatment wells. No independent-well or new-donor claim.",
+  "candidate_cell_lines": [
+    "A549",
+    "MCF-7",
+    "HT-29",
+    "DLD-1",
+    "BxPC-3",
+    "PANC-1"
+  ]
+}

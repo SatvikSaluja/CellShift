@@ -1,0 +1,27 @@
+{
+  "source_url": "https://cmp.cog.sanger.ac.uk/download/GDSC2_fitted_dose_response_27Oct23.xlsx",
+  "source_sha256": "0e99120a14a003dcbd3c27c020f1cfd35e38ee091067a2406f66c0d4dbc1c899",
+  "attribution": "Genome Research Limited / Wellcome Sanger Institute, GDSC2 release 27Oct23",
+  "source_policy": "https://depmap.sanger.ac.uk/documentation/data-usage-policy/",
+  "primary_endpoint": "1 - GDSC2 dose-response AUC; larger values indicate greater sensitivity",
+  "secondary_endpoint": "-ln(IC50)",
+  "matching": "Case, whitespace and hyphen normalization only; multiple GDSC drug IDs excluded; explicit cell-line mapping; no fuzzy or salt-stripping matches",
+  "pairs": 56,
+  "compounds": 32,
+  "candidate_pairs": 339,
+  "missing_endpoint_pairs": 2,
+  "dose_in_range_pairs": 42,
+  "inputs": {
+    "runs/full/sciplex3-pca/test_predictions.npz": "39db0b0026027688eb4fdfefdc0b59ddf3337c7fe0de64d376f1e0aef9ee5a4e",
+    "runs/repeated/sciplex3-pca-20261212/test_predictions.npz": "2b30b3af5b36f7c97d9221de7185b759c6c7696b5090a3382b50764dc998139f",
+    "runs/repeated/sciplex3-pca-20261213/test_predictions.npz": "a5ad6d0f217a493e9b7ea41f7640ceadfd1bf4b700a008f6b33217251f215327",
+    "runs/repeated/sciplex3-pca-20261214/test_predictions.npz": "f40297b721f0f64ef7b0b833dc245bfab9b0b09de6e2e5b6667fc64ddf26dbfe",
+    "runs/repeated/sciplex3-pca-20261215/test_predictions.npz": "79cd5c2221e550d7d62f4b78ecc0e5124c5933af6521a94fd0edcfe29c337c14"
+  },
+  "bootstrap_draws": 2000,
+  "bootstrap_cluster": "DRUG_ID",
+  "seed": 20261213,
+  "method": "Average gene-expression predictions only across runs where the pair was held out; RMS magnitude of averaged response; no GDSC outcome used in fitting or feature selection",
+  "limitations": "Exploratory cross-assay association. sci-Plex at 24 h and 10 uM versus GDSC2 viability at 72 h over drug-specific dose ranges. Three shared cell lines; name-based compound identity; not calibrated viability prediction or clinical resistance classification. Pointwise intervals are not multiplicity-adjusted.",
+  "raw_response_redistribution": false
+}

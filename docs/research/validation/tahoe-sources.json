@@ -1,0 +1,119 @@
+{
+  "revision": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+  "files": [
+    {
+      "path": "metadata/sample_metadata.parquet",
+      "sha256": "33167f0ce28cff8357c503cda67d1c7fea200bff6918ee1de3c4f3549175b9d3",
+      "bytes": 65636,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/sample_metadata.parquet"
+    },
+    {
+      "path": "metadata/gene_metadata.parquet",
+      "sha256": "d6104d1ca570d94832be0d27ffe8b7e4e54cfd366c9080239219f9c406eb751c",
+      "bytes": 1326799,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/gene_metadata.parquet"
+    },
+    {
+      "path": "metadata/cell_line_metadata.parquet",
+      "sha256": "67641f5bdd3fb077978ff1fec4d0d617490674bcd42850515ae3997194c29d4d",
+      "bytes": 19040,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/cell_line_metadata.parquet"
+    },
+    {
+      "path": "data/train-00000-of-03388.parquet",
+      "sha256": "50c176f5986283a54a9dddab232b291328b6a906b2f2651534618692e03714a1",
+      "bytes": 71186527,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00000-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00001-of-03388.parquet",
+      "sha256": "965d456df7afac82273b273f5fd3ed671682aade1747822dcab86b6af90b7b60",
+      "bytes": 75022018,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00001-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00002-of-03388.parquet",
+      "sha256": "341ec820d783f8ef6826273ac176abad802586d1553fc13dfdd1b9c480593bfe",
+      "bytes": 75217720,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00002-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00003-of-03388.parquet",
+      "sha256": "9587618a49a434fb0933abe36865d6b57ed61a08c8da8ff7359934ee29fd6aeb",
+      "bytes": 78587021,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00003-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00004-of-03388.parquet",
+      "sha256": "24ef697bb7431170646ae902c3b942808fa1dea8992ae054409e109773c2accd",
+      "bytes": 78097814,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00004-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00005-of-03388.parquet",
+      "sha256": "ac00dbff4c722ffd34d0bf1587e97cc43299e14b39af50f97800773b07aec286",
+      "bytes": 83670406,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00005-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00006-of-03388.parquet",
+      "sha256": "07a4a1808585d4879d6ad9ec962bd310da6709bd3c74a3973ef9437c4c7b746d",
+      "bytes": 86362096,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00006-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00007-of-03388.parquet",
+      "sha256": "50c5e5bc4fb45f2f54fbc42a8091127ad496e5fa7dca8abea8d772d470d28050",
+      "bytes": 85822562,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00007-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00008-of-03388.parquet",
+      "sha256": "f2b0826e212cbc9ea0663d322b41d0e351af4c8b167a93e060bc0cd03ef56497",
+      "bytes": 88938092,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00008-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00009-of-03388.parquet",
+      "sha256": "c9d9aff50083055b36d1f692085f91929105e4a990d60f787a50be01eb2a32f1",
+      "bytes": 80342898,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00009-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00010-of-03388.parquet",
+      "sha256": "b31195f84170c72ed6e375f104d554d890638a15902fe0cb37f0b5fb342c2637",
+      "bytes": 84181042,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00010-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00011-of-03388.parquet",
+      "sha256": "6e133038b232f8155a29438e93229063458e0c328d89f3e2cbc7760786d58629",
+      "bytes": 78424121,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00011-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00012-of-03388.parquet",
+      "sha256": "5fb25340420cf71f98121b3322a65b190fed580a7a0e3ccd229ac49dbc65a8dc",
+      "bytes": 82452125,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00012-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00013-of-03388.parquet",
+      "sha256": "e8196e256640748d372b78063293f68d5c2928cdf5be488c0fbcbbac96c4c577",
+      "bytes": 79407430,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00013-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00014-of-03388.parquet",
+      "sha256": "0a03ca56d9483519c391803885d6dfdb771b46e522bf1b1da218058b542108c6",
+      "bytes": 76210282,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00014-of-03388.parquet"
+    },
+    {
+      "path": "data/train-00015-of-03388.parquet",
+      "sha256": "cbbf35be671de4ca4859bdfc9bec5a5805dfd86246ba81762020d8fed87bdf70",
+      "bytes": 75700831,
+      "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/data/train-00015-of-03388.parquet"
+    }
+  ]
+}
